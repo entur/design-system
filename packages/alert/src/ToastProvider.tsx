@@ -94,8 +94,29 @@ export const ToastProvider = ({
   style,
 }: ToastProviderProps) => {
   const [toasts, dispatch] = React.useReducer(toastReducer, []);
-  const [hoveringId, setHovering] = React.useState<string>();
   const timeoutIdRefs = React.useRef<{ [key: string]: number }>({});
+  const isHovering = React.useRef(false);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  // Where keyboard focus came from before it entered the toasts
+  const returnFocusRef = React.useRef<HTMLElement | null>(null);
+  // Whether the last input inside the toasts was a pointer, not a key
+  const usedPointer = React.useRef(false);
+
+  // Only watches which kind of input was used, so the container gets plain
+  // listeners instead of handlers that would make it look interactive
+  const hasToasts = toasts.length > 0;
+  React.useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const onPointerDown = () => (usedPointer.current = true);
+    const onKeyDown = () => (usedPointer.current = false);
+    container.addEventListener('pointerdown', onPointerDown);
+    container.addEventListener('keydown', onKeyDown);
+    return () => {
+      container.removeEventListener('pointerdown', onPointerDown);
+      container.removeEventListener('keydown', onKeyDown);
+    };
+  }, [hasToasts]);
 
   const removeToast = React.useCallback((id: ToastId) => {
     window.clearTimeout(timeoutIdRefs.current[id]);
@@ -133,25 +154,93 @@ export const ToastProvider = ({
     [delay, removeToastWithAnimationAfterDelay],
   );
 
-  const handleMouseEnter = (toast: ToastType) => () => {
+  // A toast that is already sliding out keeps its timer, so it is removed on time
+  const clearTimers = () => {
+    toasts
+      .filter(toast => !toast.isBeingRemoved)
+      .forEach(toast => {
+        for (const key of [toast.id, toast.id + 'animation']) {
+          window.clearTimeout(timeoutIdRefs.current[key]);
+          delete timeoutIdRefs.current[key];
+        }
+      });
+  };
+
+  const pauseToasts = (toast: ToastType) => {
     if (toast.isBeingRemoved) return;
-    setHovering(toast.id);
-    Object.values(timeoutIdRefs.current).forEach(timeoutId => {
-      window.clearTimeout(timeoutId);
-    });
-    timeoutIdRefs.current = {};
+    clearTimers();
+  };
+
+  const resumeToasts = () => {
+    clearTimers();
+    toasts
+      .filter(toast => !toast.isBeingRemoved)
+      .forEach(toast => {
+        removeToastWithAnimationAfterDelay(toast.id, delay);
+      });
+  };
+
+  const handleFocus = (
+    toast: ToastType,
+    event: React.FocusEvent<HTMLDivElement>,
+  ) => {
+    const from = event.relatedTarget;
+    if (from instanceof HTMLElement && !containerRef.current?.contains(from))
+      returnFocusRef.current = from;
+    pauseToasts(toast);
+  };
+
+  const toastIdWithFocus = () =>
+    document.activeElement
+      ?.closest('[data-toast-id]')
+      ?.getAttribute('data-toast-id');
+
+  // Closing the toast that has focus would drop focus to <body>, so move it to
+  // the nearest other toast, or back to where the user came from
+  const moveFocusFromClosingToast = (toastId: ToastId) => {
+    const active = document.activeElement;
+    // A mouse click can leave the close button focused, but not :focus-visible,
+    // and only a keyboard user should have focus moved for them
+    if (!active?.matches(':focus-visible')) return;
+    if (!active.closest(`[data-toast-id="${toastId}"]`)) return;
+    const closeButtons = Array.from(
+      containerRef.current?.querySelectorAll<HTMLElement>(
+        '[data-toast-id]:not(.eds-alert-box--toast--exit-animation) .eds-alert-box__close-button',
+      ) ?? [],
+    );
+    const index = closeButtons.findIndex(button => button.contains(active));
+    const nearest = closeButtons[index + 1] ?? closeButtons[index - 1];
+    const returnTo = returnFocusRef.current?.isConnected
+      ? returnFocusRef.current
+      : undefined;
+    (nearest ?? returnTo)?.focus();
+  };
+
+  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    if (containerRef.current?.contains(event.relatedTarget)) return;
+    if (isHovering.current) return;
+    resumeToasts();
+  };
+
+  const handleMouseEnter = (toast: ToastType) => {
+    isHovering.current = true;
+    pauseToasts(toast);
   };
 
   const handleMouseLeave = () => {
-    setHovering(undefined);
-    toasts.forEach(toast => {
-      removeToastWithAnimationAfterDelay(toast.id, delay);
-    });
+    isHovering.current = false;
+    if (containerRef.current?.contains(document.activeElement)) return;
+    resumeToasts();
   };
 
   const handleClose = (toastId: ToastId) => () => {
+    moveFocusFromClosingToast(toastId);
     removeToast(toastId);
-    handleMouseLeave();
+    isHovering.current = false;
+    // Focus moved to another toast keeps the countdown paused
+    const focused = toastIdWithFocus();
+    if (focused && focused !== toastId) return;
+    resumeToasts();
   };
 
   const contextValue = React.useMemo(
@@ -169,15 +258,21 @@ export const ToastProvider = ({
             className,
           )}
           style={style}
+          ref={containerRef}
         >
           {toasts.slice(0, 3).map(toastToShow => (
             <ToastAlertBox
+              data-toast-id={toastToShow.id}
               variant={toastToShow.variant}
               title={toastToShow.title}
               onClose={handleClose(toastToShow.id)}
-              onMouseEnter={handleMouseEnter(toastToShow)}
+              onMouseEnter={() => handleMouseEnter(toastToShow)}
               onMouseLeave={handleMouseLeave}
-              closable={hoveringId === toastToShow.id}
+              onFocus={(event: React.FocusEvent<HTMLDivElement>) =>
+                handleFocus(toastToShow, event)
+              }
+              onBlur={handleBlur}
+              closable
               toastIsBeingRemoved={toastToShow.isBeingRemoved}
               key={toastToShow.id}
             >
