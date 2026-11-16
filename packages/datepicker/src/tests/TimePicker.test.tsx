@@ -18,9 +18,11 @@ expect.extend(toHaveNoViolations);
 function Consumer({
   initialTime = new Time(10, 0),
   onChange,
+  selectedTimeAriaLabel,
 }: {
   initialTime?: Time | null;
   onChange?: (time: Time | null) => void;
+  selectedTimeAriaLabel?: string;
 }) {
   const [time, setTime] = React.useState<Time | null>(initialTime);
   return (
@@ -33,6 +35,7 @@ function Consumer({
       }}
       locale="en-GB"
       forcedReturnType="Time"
+      selectedTimeAriaLabel={selectedTimeAriaLabel}
     />
   );
 }
@@ -431,6 +434,17 @@ describe('TimePicker', () => {
 
       await user.click(addButton);
       expect(getAnnouncement()).toHaveTextContent('valgt tid: 10:30');
+    });
+
+    test('announce the time with selectedTimeAriaLabel', async () => {
+      const user = userEvent.setup();
+      render(<Consumer selectedTimeAriaLabel="selected time" />);
+
+      await user.click(
+        screen.getByRole('button', { name: 'Legg til 30 minutter' }),
+      );
+
+      expect(getAnnouncement()).toHaveTextContent('selected time: 10:30');
     });
   });
 

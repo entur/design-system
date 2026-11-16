@@ -80,6 +80,10 @@ type BaseTimePickerProps<TimeType extends TimeValue> = {
    * @default `Legg til ${minuteIncrementForArrowButtons} minutter`
    */
   rightArrowButtonAriaLabel?: string;
+  /** Tekst foran valgt tid, som skjermlesere leser opp
+   * @default 'valgt tid'
+   */
+  selectedTimeAriaLabel?: string;
   /** Varselmelding, som vil komme under TimePicker */
   feedback?: string;
   /** Valideringsvariant*/
@@ -107,8 +111,13 @@ type BaseTimePickerProps<TimeType extends TimeValue> = {
 const timeKey = (time: TimeValue) =>
   `${time.hour}:${time.minute}:${time.second}`;
 
-const formatSelectedTime = (time: TimeValue, showSeconds: boolean) =>
-  'valgt tid: ' +
+const formatSelectedTime = (
+  time: TimeValue,
+  showSeconds: boolean,
+  ariaLabel: string,
+) =>
+  ariaLabel +
+  ': ' +
   time.hour.toString().padStart(2, '0') +
   ':' +
   time.minute.toString().padStart(2, '0') +
@@ -136,6 +145,7 @@ export const TimePicker = <TimeType extends TimeValue>({
   minuteIncrementForArrowButtons = 30,
   leftArrowButtonAriaLabel = `Trekk fra ${minuteIncrementForArrowButtons} minutter`,
   rightArrowButtonAriaLabel = `Legg til ${minuteIncrementForArrowButtons} minutter`,
+  selectedTimeAriaLabel = 'valgt tid',
   inputRef,
   forcedReturnType,
   forcedTimeZone,
@@ -205,7 +215,9 @@ export const TimePicker = <TimeType extends TimeValue>({
   const selectedTimeKey = selectedTime === null ? null : timeKey(selectedTime);
   const formatAnnouncement = useRef<() => string>(() => '');
   formatAnnouncement.current = () =>
-    selectedTime === null ? '' : formatSelectedTime(selectedTime, showSeconds);
+    selectedTime === null
+      ? ''
+      : formatSelectedTime(selectedTime, showSeconds, selectedTimeAriaLabel);
   // The text is kept as it was announced, so a later prop change does not
   // announce it again
   const [announcement, setAnnouncement] = useState<{
@@ -310,7 +322,11 @@ export const TimePicker = <TimeType extends TimeValue>({
         </span>
         <VisuallyHidden id={timePickerId + 'description'}>
           {selectedTime !== null
-            ? formatSelectedTime(selectedTime, showSeconds)
+            ? formatSelectedTime(
+                selectedTime,
+                showSeconds,
+                selectedTimeAriaLabel,
+              )
             : ''}
         </VisuallyHidden>
         <VisuallyHidden role="status">{arrowButtonAnnouncement}</VisuallyHidden>
