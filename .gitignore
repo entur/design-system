@@ -66,3 +66,6 @@ ds-bundle/
 .design-sync/learnings/
 .design-sync/node_modules
 .design-sync/overrides/dts.mjs
+
+# uu-audit reports
+/.uu-audit/
