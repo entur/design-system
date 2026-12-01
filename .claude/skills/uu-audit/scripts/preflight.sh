@@ -28,10 +28,12 @@ for p in "$@"; do
   esac
 done
 
-for b in chromium firefox webkit; do
-  exe=$(node -e "console.log(require('playwright-core').$b.executablePath())" 2>/dev/null)
-  [ -n "$exe" ] && [ -e "$exe" ] && ok "Playwright $b" || req "Playwright $b mangler" "npx playwright install $b"
-done
+# Start each browser: an installed binary can still fail to launch on some OS versions.
+launch() {
+  node -e "require('playwright-core').$1.launch({timeout:30000}).then(b=>b.close(),e=>{console.error(e.message.split('\\n')[0]);process.exit(1)})" 2>&1
+}
+if err=$(launch chromium); then ok "Playwright chromium starter"
+else req "Playwright chromium starter ikke: $err" "npx playwright install chromium"; fi
 
 if npm view axe-core version >/dev/null 2>&1; then ok "npm-registeret svarer"
 else req "når ikke npm-registeret" "axe-core og Guidepup installeres derfra; sjekk nettverket"; fi
@@ -39,7 +41,12 @@ else req "når ikke npm-registeret" "axe-core og Guidepup installeres derfra; sj
 echo "Valgfritt"
 [ -f "$HOME/.config/uu-audit/jira.json" ] && ok "jira.json" \
   || opt "~/.config/uu-audit/jira.json mangler" "skillen spør om å hente Jira-ID-ene i Chrome, ellers gir den teksten"
-command -v java >/dev/null && ok "java (lokal W3C-validator)" || opt "java mangler" "4.1.1 sjekkes med W3Cs nettvalidator i stedet"
+for b in firefox webkit; do
+  if err=$(launch $b); then ok "Playwright $b starter"
+  else opt "Playwright $b starter ikke: $err" "npx playwright install $b; ellers kjøres $b-sjekkene ikke, og rapporten sier det"; fi
+done
+# macOS has a /usr/bin/java stub without a JDK, so run it.
+java -version >/dev/null 2>&1 && ok "java (lokal W3C-validator)" || opt "java virker ikke" "4.1.1 sjekkes med W3Cs nettvalidator i stedet"
 command -v open >/dev/null && ok "open" || opt "open mangler (ikke macOS)" "skillen skriver stien til HTML-rapporten i stedet"
 command -v pbcopy >/dev/null && ok "pbcopy" || opt "pbcopy mangler (ikke macOS)" "kopier teksten fra HTML-rapporten"
 [ "$(uname)" = Darwin ] && opt "VoiceOver må settes opp for Guidepup for ekte skjermlesertest" "uten det brukes virtuell skjermleser" \

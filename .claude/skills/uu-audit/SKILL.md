@@ -22,12 +22,14 @@ Input: one package name (`button`, `form`, …), a path or `website`. The report
 
 ## Forutsetninger
 
-Before step 1, run `scripts/preflight.sh <audited paths>` (for `website`, `apps/documentation`) and call Kompass `whoami`. The script checks that the paths equal `origin/main`, `node_modules`, built packages, Playwright browsers, the npm registry, `jira.json`, `open` and `pbcopy`.
+Before step 1, run `scripts/preflight.sh <audited paths>` (for `website`, `apps/documentation`) and call Kompass `whoami`. The script checks that the paths equal `origin/main`, `node_modules`, built packages, that the Playwright browsers start, the npm registry, Java, `jira.json`, `open` and `pbcopy`.
 
-- **Required – stop and say what to do:** Kompass logged in; the audited code equal to `origin/main` (otherwise suggest a fresh worktree of `origin/main` – the audit reports errors users meet today, never unmerged code); `yarn install`, `yarn build:packages`, `npx playwright install`; the npm registry, for axe and Guidepup.
+- **Required – stop and say what to do:** Kompass logged in; the audited code equal to `origin/main` (otherwise suggest a fresh worktree of `origin/main` – the audit reports errors users meet today, never unmerged code); `yarn install`, `yarn build:packages`, Chromium starting (`npx playwright install chromium`); the npm registry, for axe and Guidepup.
 - **Optional – continue and note it under Grunnlag:**
   - no PostHog: rank interactive components first;
   - no `~/.config/uu-audit/jira.json`: ask before using Chrome (see [Jira links](#jira-links)); if refused, the plain create link and the text;
+  - Firefox or WebKit won't start: run their checks in the browsers that do, and name the skipped browser;
+  - no working Java: the W3C online validator for 4.1.1;
   - no VoiceOver set up for Guidepup: virtual screen reader only;
   - no `open` or `pbcopy` (not macOS): print the HTML report's path, and point to the text in the report instead of the clipboard.
 
