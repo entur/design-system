@@ -29,6 +29,121 @@ const Example = ({ delay }: Pick<ToastProviderProps, 'delay'>) => {
   );
 };
 
+// The announcer has no role, so getByRole('status') keeps finding the toasts.
+// Find it by its class instead.
+const announcer = () =>
+  document.querySelector<HTMLElement>('.eds-toast-announcer');
+
+test('announces a new toast through a live region that exists before the toast', async () => {
+  const user = setupUserWithFakeTimers();
+  render(<Example />);
+  const region = announcer();
+  expect(region).toHaveAttribute('aria-live', 'polite');
+  expect(region).toBeEmptyDOMElement();
+  expect(screen.queryByRole('status')).not.toBeInTheDocument();
+
+  await user.click(
+    screen.getByRole('button', { name: 'Click to toggle toast' }),
+  );
+
+  expect(announcer()).toBe(region);
+  expect(region).toHaveTextContent('toast 1');
+});
+
+test('keeps the toasts as statuses that are not read on their own', async () => {
+  const user = setupUserWithFakeTimers();
+  render(<Example />);
+  const trigger = screen.getByRole('button', { name: 'Click to toggle toast' });
+  await user.click(trigger);
+  await user.click(trigger);
+
+  const toasts = screen.getAllByRole('status');
+  expect(toasts).toHaveLength(2);
+  toasts.forEach(toast => expect(toast).toHaveAttribute('aria-live', 'off'));
+});
+
+test('announces the title and content as plain text, without the close button', async () => {
+  const user = setupUserWithFakeTimers();
+  const Trigger = () => {
+    const { addToast } = useToast();
+    return (
+      <button
+        type="button"
+        onClick={() =>
+          addToast({
+            title: 'Lagret',
+            content: (
+              <>
+                Se <a href="/endringer">endringene</a>
+              </>
+            ),
+          })
+        }
+      >
+        Save
+      </button>
+    );
+  };
+  render(
+    <ToastProvider>
+      <Trigger />
+    </ToastProvider>,
+  );
+
+  await user.click(screen.getByRole('button', { name: 'Save' }));
+
+  const region = announcer()!;
+  expect(region).toHaveTextContent('Lagret Se endringene');
+  expect(within(region).queryByRole('button')).not.toBeInTheDocument();
+  expect(within(region).queryByRole('link')).not.toBeInTheDocument();
+});
+
+test('announces each block of the content as its own words', async () => {
+  const user = setupUserWithFakeTimers();
+  const Trigger = () => {
+    const { addToast } = useToast();
+    return (
+      <button
+        type="button"
+        onClick={() =>
+          addToast({
+            title: 'T',
+            content: (
+              <>
+                <p>A</p>
+                <p>B</p>
+              </>
+            ),
+          })
+        }
+      >
+        Save
+      </button>
+    );
+  };
+  render(
+    <ToastProvider>
+      <Trigger />
+    </ToastProvider>,
+  );
+
+  await user.click(screen.getByRole('button', { name: 'Save' }));
+
+  expect(announcer()!.textContent).toBe('T A B');
+});
+
+test('stops announcing toasts once they are removed', async () => {
+  const user = setupUserWithFakeTimers();
+  render(<Example delay={3000} />);
+  await user.click(
+    screen.getByRole('button', { name: 'Click to toggle toast' }),
+  );
+  expect(announcer()).toHaveTextContent('toast 1');
+
+  act(() => jest.advanceTimersByTime(3000));
+  expect(announcer()).toBeEmptyDOMElement();
+});
+
 test('renders the three newest toasts', async () => {
   const user = setupUserWithFakeTimers();
   const { getByRole, getAllByRole, queryByText } = render(<Example />);

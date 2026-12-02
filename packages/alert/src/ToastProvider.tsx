@@ -58,6 +58,36 @@ const toastReducer = (
 
 const createUniqueId = () => Math.random().toString().substring(2);
 
+// innerText keeps nested blocks apart; jsdom lacks it, so fall back to textContent
+const toastText = (container: HTMLElement | null, toast: ToastType) => {
+  const content =
+    typeof toast.content === 'string'
+      ? toast.content
+      : Array.from(
+          container?.querySelector(
+            `[data-toast-id="${toast.id}"] .eds-alert-box__content`,
+          )?.childNodes ?? [],
+        )
+          .filter(
+            node =>
+              !(
+                node instanceof Element &&
+                node.classList.contains('eds-alert-box__title')
+              ),
+          )
+          .map(node =>
+            node instanceof HTMLElement
+              ? node.innerText ?? node.textContent
+              : node.textContent,
+          )
+          .join(' ');
+  return [toast.title, content]
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+};
+
 const createToast = (
   toast: AddToastPayload | string,
   id: ToastId,
@@ -101,6 +131,27 @@ export const ToastProvider = ({
   const returnFocusRef = React.useRef<HTMLElement | null>(null);
   // Whether the last input inside the toasts was a pointer, not a key
   const usedPointer = React.useRef(false);
+  const [announcements, setAnnouncements] = React.useState<
+    { id: ToastId; text: string }[]
+  >([]);
+
+  // Screen readers only read changes in a live region that already exists, so
+  // a new toast is read through this always-mounted region, not the toast.
+  // It gets the toast as plain text, without the close button or any links.
+  React.useEffect(() => {
+    setAnnouncements(previous =>
+      toasts
+        .slice(0, 3)
+        .filter(toast => !toast.isBeingRemoved)
+        .map(
+          toast =>
+            previous.find(announcement => announcement.id === toast.id) ?? {
+              id: toast.id,
+              text: toastText(containerRef.current, toast),
+            },
+        ),
+    );
+  }, [toasts]);
 
   // Only watches which kind of input was used, so the container gets plain
   // listeners instead of handlers that would make it look interactive
@@ -263,6 +314,9 @@ export const ToastProvider = ({
           {toasts.slice(0, 3).map(toastToShow => (
             <ToastAlertBox
               data-toast-id={toastToShow.id}
+              // Keeps role="status", but the announcer below reads the toast,
+              // so it is not read twice or with its close button
+              aria-live="off"
               variant={toastToShow.variant}
               title={toastToShow.title}
               onClose={handleClose(toastToShow.id)}
@@ -282,6 +336,12 @@ export const ToastProvider = ({
         </div>
       )}
       {children}
+      {/* No role, so getByRole('status') still finds only the toasts */}
+      <div aria-live="polite" className="eds-toast-announcer">
+        {announcements.map(announcement => (
+          <div key={announcement.id}>{announcement.text}</div>
+        ))}
+      </div>
     </ToastContext.Provider>
   );
 };
