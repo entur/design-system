@@ -219,7 +219,7 @@ test('resets the removal countdown if a toast is hovered', async () => {
   expect(queryAllByRole('status')).toHaveLength(0);
 });
 
-test('dismissing a hovered toast promotes the queued toast and restarts expiry', async () => {
+test('dismissing a hovered toast promotes the queued toast and restarts expiry once the mouse leaves', async () => {
   const user = setupUserWithFakeTimers();
   render(<Example delay={3000} />);
   const trigger = screen.getByRole('button', { name: 'Click to toggle toast' });
@@ -240,10 +240,73 @@ test('dismissing a hovered toast promotes the queued toast and restarts expiry',
     'toast 2',
     'toast 1',
   ]);
+  act(() => jest.advanceTimersByTime(10000));
+  expect(screen.getAllByRole('status')).toHaveLength(3);
+
+  fireEvent.mouseLeave(screen.getAllByRole('status')[0]);
   act(() => jest.advanceTimersByTime(2999));
   expect(screen.getAllByRole('status')).toHaveLength(3);
   act(() => jest.advanceTimersByTime(1));
   expect(screen.queryAllByRole('status')).toHaveLength(0);
+});
+
+test('sets no timers for a toast that has been closed', async () => {
+  const user = setupUserWithFakeTimers();
+  render(<Example delay={3000} />);
+  const trigger = screen.getByRole('button', { name: 'Click to toggle toast' });
+  await user.click(trigger);
+  const timersForOneToast = jest.getTimerCount();
+
+  await user.click(trigger);
+  const [, older] = screen.getAllByRole('status');
+  // user.click would hover the toast and focus its close button, which pauses
+  // the countdown; fireEvent closes it without either, so the timers restart
+  fireEvent.click(within(older).getByRole('button', { name: 'Lukk' }));
+
+  expect(screen.getAllByRole('status')).toHaveLength(1);
+  expect(jest.getTimerCount()).toBe(timersForOneToast);
+});
+
+test('keeps the countdown paused while the pointer is over a toast after another is closed', async () => {
+  const user = setupUserWithFakeTimers();
+  render(<Example delay={3000} />);
+  const trigger = screen.getByRole('button', { name: 'Click to toggle toast' });
+  await user.click(trigger);
+  await user.click(trigger);
+  const [newest, older] = screen.getAllByRole('status');
+
+  // user-event moves the pointer through jsdom's empty layout, so the hover is
+  // set with fireEvent
+  fireEvent.mouseEnter(older);
+  fireEvent.click(within(older).getByRole('button', { name: 'Lukk' }));
+
+  act(() => jest.advanceTimersByTime(10000));
+  expect(screen.getByRole('status')).toHaveTextContent('toast 2');
+
+  // The toast moved under the pointer, so the mouse leaves from there
+  fireEvent.mouseLeave(newest);
+  act(() => jest.advanceTimersByTime(3000));
+  expect(screen.queryByRole('status')).not.toBeInTheDocument();
+});
+
+test('resumes a later toast after blur when the last toast was closed under the mouse', async () => {
+  const user = setupUserWithFakeTimers();
+  render(<Example delay={3000} />);
+  const trigger = screen.getByRole('button', { name: 'Click to toggle toast' });
+  await user.click(trigger);
+
+  // The container unmounts with the last toast, so no mouseleave fires
+  const first = screen.getByRole('status');
+  fireEvent.mouseEnter(first);
+  fireEvent.click(within(first).getByRole('button', { name: 'Lukk' }));
+  expect(screen.queryByRole('status')).not.toBeInTheDocument();
+
+  fireEvent.click(trigger);
+  const close = screen.getByRole('button', { name: 'Lukk' });
+  act(() => close.focus());
+  act(() => trigger.focus());
+  act(() => jest.advanceTimersByTime(3000));
+  expect(screen.queryByRole('status')).not.toBeInTheDocument();
 });
 
 test('allows keyboard users to reach and dismiss a toast without hovering', async () => {
