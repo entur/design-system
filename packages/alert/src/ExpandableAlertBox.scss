@@ -22,8 +22,8 @@
     line-height: t.$line-heights-extra-large;
     padding: 0 t.$space-extra-small2;
     flex-shrink: 0;
-    
-    .eds-alert-box--small &{
+
+    :where(.eds-alert-box--small) & {
       @include breakpoint.for-desktop {
         line-height: t.$line-heights-large;
       }
