@@ -196,6 +196,11 @@ describe('BigQuery export', () => {
     );
   });
 
+  it('writes an empty required table as a zero-byte file', () => {
+    const filePath = path.join(outDir, 'repo_workspaces.ndjson');
+    expect(fs.readFileSync(filePath, 'utf-8')).toBe('');
+  });
+
   it('emits catalog zero rows per entry point', () => {
     const zero = readRows(outDir, 'repo_symbol_usage.ndjson').filter(
       r => r.finding_source === 'catalog-zero',
