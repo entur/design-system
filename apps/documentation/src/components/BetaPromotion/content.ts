@@ -86,14 +86,6 @@ export const phases: Phase[] = [
         status: 'ikke-startet',
       },
       {
-        id: 'a3',
-        title: 'Flex, Grid og Footer ut av beta',
-        description:
-          'De flyttes til hovedinngangen i @entur/layout og @entur/menu. /beta virker fortsatt.',
-        roles: ['utvikling'],
-        status: 'ikke-startet',
-      },
-      {
         id: 'a4',
         title: 'Dokumentasjonssiden bruker /legacy',
         description:
@@ -146,14 +138,6 @@ export const phases: Phase[] = [
         title: 'Sju pakker til 1.0.0',
         description:
           'a11y, alert, chip, fileupload, loader, tab og utils. useRandomId fjernes. Variantene info og error i alert blir værende.',
-        roles: ['utvikling'],
-        status: 'ikke-startet',
-      },
-      {
-        id: 'b3',
-        title: '@entur/grid avvikles',
-        description:
-          'Pakken fjernes fra repoet og merkes som avviklet på npm. Bruk Grid fra @entur/layout.',
         roles: ['utvikling'],
         status: 'ikke-startet',
       },
@@ -212,12 +196,36 @@ export const phases: Phase[] = [
         roles: ['design'],
         status: 'ikke-startet',
       },
+    ],
+  },
+  {
+    id: 'egen-oppgave',
+    title: 'Egen oppgave – Flex, Grid og Footer ut av beta',
+    summary:
+      'Mindre versjon som kan tas når som helst, og som ikke holder igjen typografien. Lite brukt: Flex i 4 repoer, Grid i 3, Footer i 2.',
+    steps: [
+      {
+        id: 'a3',
+        title: 'Flex, Grid og Footer ut av beta',
+        description:
+          'De flyttes til hovedinngangen i @entur/layout og @entur/menu. /beta virker fortsatt.',
+        roles: ['utvikling', 'design'],
+        status: 'ikke-startet',
+      },
       {
         id: 'f3',
-        title: 'Footer',
+        title: 'Footer i Figma',
         description:
           'Fjerne beta-merket i Figma, hvis den har det. Flex og Grid har ingen egen komponent i Figma.',
         roles: ['design'],
+        status: 'ikke-startet',
+      },
+      {
+        id: 'b3',
+        title: '@entur/grid avvikles',
+        description:
+          'Pakken fjernes fra repoet og merkes som avviklet på npm. Bruk Grid fra @entur/layout.',
+        roles: ['utvikling'],
         status: 'ikke-startet',
       },
     ],
@@ -309,6 +317,10 @@ export const decisions: Decision[] = [
     },
   },
   {
+    title: 'Flex, Grid og Footer er en egen oppgave',
+    why: 'Det er en mindre versjon uten 0.x-pakker, så den trenger ikke holde igjen typografien.',
+  },
+  {
     title: 'Ingen pakker på 0.x',
     why: 'Versjonsnummeret skal bety det samme i alle pakker. Ustabile komponenter legges i /beta.',
     source: {
@@ -334,7 +346,6 @@ export type VersionRow = { phase: string; packages: string; version: string };
 
 export const versions: VersionRow[] = [
   { phase: 'A', packages: 'typography', version: '3.3.0 – ny /legacy' },
-  { phase: 'A', packages: 'layout, menu', version: 'Mindre versjon' },
   {
     phase: 'A',
     packages: 'Pakker som bruker gammel typografi',
@@ -347,7 +358,6 @@ export const versions: VersionRow[] = [
     version: '1.0.0',
   },
   { phase: 'B', packages: 'Andre pakker', version: 'Feilretting' },
-  { phase: 'B', packages: 'grid', version: 'Avvikles' },
 ];
 
 export const legacyImport =
@@ -375,8 +385,8 @@ export const roleInfo: RoleInfo[] = [
     role: 'utvikling',
     next: 'Avklare hvordan vi slipper 1.0.0 (B0), og lage /legacy i @entur/typography 3.3 (A1).',
     points: [
-      'Fase A: /legacy-inngangen, våre egne komponenter over på /legacy, Flex, Grid og Footer ut av beta, og to nye moduser i migreringsskillen.',
-      'Fase B: hovedinngangen bytter til ny typografi, sju pakker til 1.0.0, @entur/grid fjernes, og skanneren og skillsene oppdateres.',
+      'Fase A: /legacy-inngangen, våre egne komponenter over på /legacy, og to nye moduser i migreringsskillen.',
+      'Fase B: hovedinngangen bytter til ny typografi, sju pakker til 1.0.0, og skanneren og skillsene oppdateres.',
       'Alt verifiseres lokalt med pakkede tarballer og to ekte repoer før vi slipper.',
       'Den tekniske planen med filer og rekkefølge ligger i repoet.',
     ],
@@ -387,7 +397,7 @@ export const roleInfo: RoleInfo[] = [
     points: [
       'Fjerne «Beta» fra navn på komponenter, sider og variabelfilen før 4.0.',
       'Publisere Tokens-Component, typografivariablene og UI Beta, og godta oppdateringene i UI-biblioteket.',
-      'Fjerne beta-merket fra Footer i Figma hvis den har det. Flex og Grid finnes ikke som komponenter i Figma.',
+      'Egen oppgave senere: fjerne beta-merket fra Footer i Figma hvis den har det. Flex og Grid finnes ikke i Figma.',
       'Etter 4.0: bestemme margene inne i komponentene våre når de migreres.',
     ],
   },

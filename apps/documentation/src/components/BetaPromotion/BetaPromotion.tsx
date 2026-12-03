@@ -66,8 +66,8 @@ export const BetaPromotion = () => {
         </Heading>
         <Text variant="leading">
           Oversikt over hva vi skal gjøre, i hvilken rekkefølge, og hvor vi
-          står. Den nye typografien blir standard i @entur/typography 4.0, Flex,
-          Grid og Footer går ut av beta, og ingen pakker blir værende på 0.x.
+          står. Den nye typografien blir standard i @entur/typography 4.0, og
+          ingen pakker blir værende på 0.x.
         </Text>
         <Text variant="caption">
           Sist oppdatert {lastUpdated}.{' '}
