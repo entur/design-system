@@ -12,6 +12,11 @@
     z-index: 2;
   }
 
+  &__heading {
+    margin: 0;
+    font: inherit;
+  }
+
   &__grid {
     display: grid;
     grid-template-columns: auto 2rem;

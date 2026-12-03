@@ -112,6 +112,21 @@
       "type": {
         "name": "boolean | undefined"
       }
+    },
+    "headingLevel": {
+      "defaultValue": null,
+      "description": "Gjør tittelen til en overskrift på dette nivået, uten å endre utseendet. Velg nivået som passer i overskriftsstrukturen på siden. Uten headingLevel er tittelen ikke en overskrift.",
+      "name": "headingLevel",
+      "declarations": [
+        {
+          "fileName": "packages/expand/src/ExpandablePanel.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | undefined"
+      }
     }
   }
 }
