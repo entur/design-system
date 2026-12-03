@@ -110,6 +110,9 @@ Chained PRs, one commit per package.
   `Pagination.tsx:6`.
 - datepicker has no typography import in `src`. Remove the unused dependency in its own
   commit.
+- **Commit bodies.** Each package's `fix` commit says that the package now imports
+  `@entur/typography/legacy`, so tests need Jest 28 or newer, or Vitest. Consumers get this
+  through a patch, not through the typography changelog.
 - Add a `start:legacy` watch script. `yarn start` empties `dist`, which removes
   `dist/legacy` while the docs site imports from it.
 
