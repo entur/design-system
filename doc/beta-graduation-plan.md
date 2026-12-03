@@ -1,4 +1,4 @@
-# Plan: graduate the new typography and other long-lived betas
+# Plan: graduate the new typography and leave no package on 0.x
 
 Epic ETU-82053, with ETU-82055 for the deprecation of the legacy typography. Temporary
 document: delete it when the work is done. The decisions are recorded as ADRs 6–8 in
@@ -12,8 +12,8 @@ The legacy typography cannot simply be removed: consumers must be able to upgrad
 migrate gradually.
 
 In the same round we leave no package on 0.x and keep the number of majors as low as we can.
-Graduating layout `Flex`/`Grid` and menu `Footer` needs no major, so it is a separate task
-(see the end of this document).
+Other betas (layout `Flex`/`Grid`, menu `Footer`) are out of scope: they need no major and
+change no 0.x package, so they can graduate later following ADR 6.
 
 Earlier input: `packages/typography/src/beta/README.md` (checklist) and the plan in the
 `<details>` block of PR 505.
@@ -43,12 +43,11 @@ Scanner data from 2026-12-02 (130 repos scanned):
    - Partial migration: one folder or screen at a time.
 5. **Our own components switch to `/legacy`,** with no visual change. The real migration
    comes after 4.0. Dev console warnings wait until that is done.
-6. **Flex, Grid and Footer are a separate task.** Their graduation is a minor and can happen
-   any time, so it stays off this round's critical path. It is little used (Flex in 4 repos,
-   Grid in 3, Footer in 2) and changes no 0.x package.
+6. **No other betas graduate in this round.** Flex, Grid and Footer need no major and change
+   no 0.x package, so they can graduate any time as a minor.
 7. **0.x packages go to 1.0.0:** a11y, alert, chip, fileupload, loader, tab and utils.
-8. **`@entur/grid` is left as it is in this round.** It is removed and deprecated on npm in the
-   separate task, once layout `Grid` is stable to point to.
+8. **`@entur/grid` is left as it is.** It stays on 0.x until layout `Grid` graduates, and is
+   then removed and deprecated on npm.
 9. **Deprecated APIs removed in this round.**
    - `useRandomId` (utils, 0 uses).
    - Not the alert variants `info`/`error`: they are used 465 times in 51 repos (scan from
@@ -251,35 +250,6 @@ Drafts are written in Norwegian (Bokmål).
 - **New-app template.** Update it.
 - **`/legacy` usage.** Track it in the scanner.
 - **Next typography major.** Remove `/legacy` and `/beta`.
-
-## Separate task: graduate Flex, Grid and Footer (minor, any time)
-
-Follows ADR 6. Needs no major, so it is not tied to this round.
-
-- **Move the files.** Move `Flex`, `FlexSpacer`, `Grid`, `GridItem` and `Footer` out of
-  `src/beta/`. `MAIN_DECLARATION_EXCLUDE` excludes `src/beta/**`, so without the move the
-  main entry ships without types.
-- **Main entry.** Export them from the package's main entry.
-- **`/beta`.** It re-exports from the package itself (`@entur/layout`, `@entur/menu`), using
-  `@deprecated` aliases. This avoids duplicate modules and CSS.
-- **Code playground.** `apps/code-playground/src/components.ts:14-15` uses `export *` from
-  both layout and layout/beta. Check for TS2308 and silently dropped names.
-- **Commits.** `feat(layout): …`, `feat(menu): …`.
-
-- **Docs and Sanity.** Remove `tag: "beta"` and redirect the `/beta` URLs. Point the old
-  Footer redirect (`gatsby-node.js:381-384`) at the new URL.
-- **Figma.** Remove the beta mark in Figma if it has one. Flex and Grid have no component
-  in Figma, so nothing to change there.
-
-- **Remove `@entur/grid`** afterwards. Delete `packages/grid` and update its users:
-  - `apps/documentation/package.json`
-  - `packages-scope.ts`
-  - `apps/code-playground` (`package.json` and `src/index.scss:9`)
-  - the skills
-  - `tools/verify-skills`
-  - `.design-sync`
-- **Scanner.** It keeps `@entur/grid` so it can track consumers moving off it.
-- **npm.** After the release, run `npm deprecate @entur/grid "…"`.
 
 ## Data notes
 

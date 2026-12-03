@@ -2,7 +2,7 @@
 
 Date: 2026-12-03
 
-Applies to: the `beta` entry points (`src/beta/`, `./beta` exports) in every package, first used for `@entur/typography`, `@entur/layout` and `@entur/menu`
+Applies to: the `beta` entry points (`src/beta/`, `./beta` exports) in every package, first used for `@entur/typography`
 
 Revisit when: a package has no components left in beta, or consumers keep importing from `/beta` long after a graduation.
 
