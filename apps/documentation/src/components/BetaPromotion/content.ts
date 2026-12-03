@@ -113,18 +113,10 @@ export const phases: Phase[] = [
   },
   {
     id: 'fase-b',
-    title: 'Fase B – nye hovedversjoner',
+    title: 'Fase B – ny typografi blir standard (egen PR)',
     summary:
-      'Ny typografi blir standard, og ingen pakker er lenger på 0.x. Slippes samlet når alt er verifisert.',
+      'Hovedinngangen i @entur/typography bytter til ny typografi. Uavhengig av fase C, så den kan slippes så snart den er verifisert.',
     steps: [
-      {
-        id: 'b0',
-        title: 'Avklare hvordan vi slipper 1.0.0',
-        description:
-          'Verktøyet vårt hopper ikke fra 0.x til 1.0.0 av seg selv. Vi tester en løsning før vi slipper.',
-        roles: ['utvikling'],
-        status: 'ikke-startet',
-      },
       {
         id: 'b1',
         title: 'Ny typografi blir standard (4.0)',
@@ -135,14 +127,6 @@ export const phases: Phase[] = [
       },
       {
         id: 'b2',
-        title: 'Sju pakker til 1.0.0',
-        description:
-          'a11y, alert, chip, fileupload, loader, tab og utils. useRandomId fjernes. Variantene info og error i alert blir værende.',
-        roles: ['utvikling'],
-        status: 'ikke-startet',
-      },
-      {
-        id: 'b4',
         title: 'Dokumentasjon og migreringsguide',
         description:
           'Typografidokumentasjonen skrives om, beta-merkene fjernes, gamle adresser videresendes, og eksemplene oppdateres.',
@@ -150,7 +134,7 @@ export const phases: Phase[] = [
         status: 'ikke-startet',
       },
       {
-        id: 'b5',
+        id: 'b3',
         title: 'Skills oppdateres',
         description:
           'Skillsene anbefaler ny typografi, og migreringsskillen kommer i pluginen.',
@@ -158,7 +142,7 @@ export const phases: Phase[] = [
         status: 'ikke-startet',
       },
       {
-        id: 'b6',
+        id: 'b4',
         title: 'Skanneren teller riktig',
         description:
           'Skanneren må kjenne igjen /legacy og /beta etter flyttingen.',
@@ -166,7 +150,7 @@ export const phases: Phase[] = [
         status: 'ikke-startet',
       },
       {
-        id: 'b7',
+        id: 'b5',
         title: 'Lansering',
         description:
           'Vi tester lokalt med to ekte repoer, slipper stabilt og publiserer dokumentasjonen samme dag.',
@@ -176,9 +160,41 @@ export const phases: Phase[] = [
     ],
   },
   {
+    id: 'fase-c',
+    title: 'Fase C – ingen pakker på 0.x (egen PR)',
+    summary:
+      'Sju pakker går til 1.0.0. Uavhengig av fase B, så den kan slippes før eller etter.',
+    steps: [
+      {
+        id: 'c1',
+        title: 'Avklare hvordan vi slipper 1.0.0',
+        description:
+          'Verktøyet vårt hopper ikke fra 0.x til 1.0.0 av seg selv. Vi tester en løsning før vi slipper.',
+        roles: ['utvikling'],
+        status: 'ikke-startet',
+      },
+      {
+        id: 'c2',
+        title: 'Sju pakker til 1.0.0',
+        description:
+          'a11y, alert, chip, fileupload, loader, tab og utils. useRandomId fjernes. Variantene info og error i alert blir værende.',
+        roles: ['utvikling'],
+        status: 'ikke-startet',
+      },
+      {
+        id: 'c3',
+        title: 'Lansering',
+        description:
+          'Vi sjekker versjonene med en prøvekjøring, slipper stabilt og forteller det på Slack.',
+        roles: ['utvikling', 'produkt'],
+        status: 'ikke-startet',
+      },
+    ],
+  },
+  {
     id: 'figma',
     title: 'Figma',
-    summary: 'Gjøres før 4.0, og hver endring godkjennes først.',
+    summary: 'Gjøres før 4.0 (fase B), og hver endring godkjennes først.',
     steps: [
       {
         id: 'f1',
@@ -297,6 +313,10 @@ export const decisions: Decision[] = [
     },
   },
   {
+    title: 'Ny typografi og 1.0.0 er to separate PR-er',
+    why: 'De henger ikke sammen. Typografien skal ikke vente på arbeidet med 1.0.0, og hver pakke får fortsatt bare én hovedversjon.',
+  },
+  {
     title: 'Ingen ekstern testversjon før lansering',
     why: 'Ny typografi er allerede i bruk, og fase A tester oppgraderingen. Vi verifiserer selv og slipper raskere.',
   },
@@ -320,12 +340,13 @@ export const versions: VersionRow[] = [
     version: 'Feilretting',
   },
   { phase: 'B', packages: 'typography', version: '4.0.0' },
+  { phase: 'B', packages: 'Andre pakker', version: 'Feilretting' },
   {
-    phase: 'B',
+    phase: 'C',
     packages: 'a11y, alert, chip, fileupload, loader, tab, utils',
     version: '1.0.0',
   },
-  { phase: 'B', packages: 'Andre pakker', version: 'Feilretting' },
+  { phase: 'C', packages: 'Andre pakker', version: 'Feilretting' },
 ];
 
 export const legacyImport =
@@ -351,10 +372,11 @@ export type RoleInfo = { role: Role; next: string; points: string[] };
 export const roleInfo: RoleInfo[] = [
   {
     role: 'utvikling',
-    next: 'Avklare hvordan vi slipper 1.0.0 (B0), og lage /legacy i @entur/typography 3.3 (A1).',
+    next: 'Lage /legacy i @entur/typography 3.3 (A1). Avklaringen av 1.0.0 (C1) kan gå parallelt.',
     points: [
       'Fase A: /legacy-inngangen, våre egne komponenter over på /legacy, og to nye moduser i migreringsskillen.',
-      'Fase B: hovedinngangen bytter til ny typografi, sju pakker til 1.0.0, og skanneren og skillsene oppdateres.',
+      'Fase B (egen PR): hovedinngangen bytter til ny typografi, og skanneren og skillsene oppdateres.',
+      'Fase C (egen PR): sju pakker til 1.0.0. Uavhengig av fase B.',
       'Alt verifiseres lokalt med pakkede tarballer og to ekte repoer før vi slipper.',
       'Den tekniske planen med filer og rekkefølge ligger i repoet.',
     ],
@@ -372,8 +394,8 @@ export const roleInfo: RoleInfo[] = [
     role: 'produkt',
     next: 'Avtale datoer for fase A og 4.0, så Slack-varselet kan si når.',
     points: [
-      'To lanseringer: fase A uten brudd, så fase B med nye hovedversjoner.',
-      'Varsel på Slack ved fase A og ved 4.0. Vi skriver utkastene.',
+      'Tre lanseringer: fase A uten brudd, så ny typografi (B) og 1.0.0 (C) hver for seg, i den rekkefølgen som passer.',
+      'Varsel på Slack ved fase A, ved 4.0 og ved 1.0.0. Vi skriver utkastene.',
       'Kontakte team med egne CSS-overstyringer etter 4.0.',
       'Følge bruken av /legacy i skanneren. Den fjernes når høyst fem aktive repoer bruker den, eller etter tolv måneder.',
     ],
@@ -384,6 +406,7 @@ export const consumerExperience: string[] = [
   'Fase A: ingenting brytes. Team kan bytte importene til /legacy med ett søk-og-erstatt, uten synlig endring.',
   'Fase B: team som har byttet til /legacy, oppgraderer til 4.0 uten flere kodeendringer. Team på /beta merker ingenting.',
   'Team som ikke har byttet, må gjøre søk-og-erstatt når de oppgraderer. Migreringsskillen gjør det.',
+  'Fase C: pakkene går fra 0.x til 1.0.0. Team må oppdatere versjonsområdet, men ingen kode endres utenom useRandomId, som ingen bruker.',
   'Tester må kjøre på Jest 28 eller nyere, eller Vitest.',
   'Migreringen til ny typografi kan tas én mappe eller skjerm om gangen.',
 ];
@@ -393,6 +416,6 @@ export type OpenQuestion = { title: string; body: string };
 export const openQuestions: OpenQuestion[] = [
   {
     title: 'Hvordan slipper vi 1.0.0?',
-    body: 'Verktøyet vårt gjør en hovedversjon på 0.x om til en mindre versjon. Vi tester tre løsninger før fase B.',
+    body: 'Verktøyet vårt gjør en hovedversjon på 0.x om til en mindre versjon. Vi tester tre løsninger før fase C. Fase B trenger ikke svaret.',
   },
 ];
