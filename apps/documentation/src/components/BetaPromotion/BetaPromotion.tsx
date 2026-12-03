@@ -159,6 +159,14 @@ export const BetaPromotion = () => {
                           <Text variant="label" as="span">
                             {step.title}
                           </Text>
+                          {step.nonBlocking && (
+                            <>
+                              {' '}
+                              <Tag variant="lilac" size="small">
+                                Blokkerer ikke
+                              </Tag>
+                            </>
+                          )}
                           <Text variant="subparagraph">
                             {step.description}
                             {step.jira && ` (${step.jira})`}

@@ -10,6 +10,8 @@ export type Step = {
   roles: Role[];
   status: Status;
   jira?: string;
+  /** Runs in parallel or after the release, and never holds it back. */
+  nonBlocking?: boolean;
 };
 
 export type Phase = {
@@ -129,9 +131,18 @@ export const phases: Phase[] = [
         id: 'b2',
         title: 'Dokumentasjon og migreringsguide',
         description:
-          'Typografidokumentasjonen skrives om, beta-merkene fjernes, gamle adresser videresendes, og eksemplene oppdateres.',
+          'Typografidokumentasjonen skrives om, beta-merkene fjernes, og gamle adresser videresendes. Eksempler som gir Link eller Label props bare den gamle har, rettes før lansering.',
         roles: ['utvikling', 'design', 'produkt'],
         status: 'ikke-startet',
+      },
+      {
+        id: 'b2-eksempler',
+        title: 'Eksemplene i Sanity over på ny typografi',
+        description:
+          'Gamle eksempler virker fortsatt, så de kan oppdateres etter lansering.',
+        roles: ['utvikling'],
+        status: 'ikke-startet',
+        nonBlocking: true,
       },
       {
         id: 'b3',
@@ -145,9 +156,10 @@ export const phases: Phase[] = [
         id: 'b4',
         title: 'Skanneren teller riktig',
         description:
-          'Skanneren må kjenne igjen /legacy og /beta etter flyttingen.',
+          'Skanneren må kjenne igjen /legacy og /beta etter flyttingen. Trengs før vi følger med på bruken av /legacy, ikke før lansering.',
         roles: ['utvikling'],
         status: 'ikke-startet',
+        nonBlocking: true,
       },
       {
         id: 'b5',
@@ -194,7 +206,8 @@ export const phases: Phase[] = [
   {
     id: 'figma',
     title: 'Figma',
-    summary: 'Gjøres før 4.0 (fase B), og hver endring godkjennes først.',
+    summary:
+      'Går parallelt med fase B og holder ikke igjen 4.0. Hver endring godkjennes først.',
     steps: [
       {
         id: 'f1',
@@ -203,6 +216,7 @@ export const phases: Phase[] = [
           'Text, Heading, Body text, Label text og sidenavnene. Variabelfilen «Βeta Typography variables» får nytt navn.',
         roles: ['design'],
         status: 'ikke-startet',
+        nonBlocking: true,
       },
       {
         id: 'f2',
@@ -211,6 +225,7 @@ export const phases: Phase[] = [
           'Tokens-Component, typografivariablene og UI Beta publiseres, og oppdateringene godtas i UI-biblioteket.',
         roles: ['design'],
         status: 'ikke-startet',
+        nonBlocking: true,
       },
     ],
   },
@@ -385,7 +400,7 @@ export const roleInfo: RoleInfo[] = [
     role: 'design',
     next: 'Gå gjennom Figma-stegene og godkjenne hver endring.',
     points: [
-      'Fjerne «Beta» fra navn på komponenter, sider og variabelfilen før 4.0.',
+      'Fjerne «Beta» fra navn på komponenter, sider og variabelfilen. Holder ikke igjen 4.0.',
       'Publisere Tokens-Component, typografivariablene og UI Beta, og godta oppdateringene i UI-biblioteket.',
       'Etter 4.0: bestemme margene inne i komponentene våre når de migreres.',
     ],
