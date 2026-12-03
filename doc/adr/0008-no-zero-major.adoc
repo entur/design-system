@@ -24,7 +24,9 @@ package into a minor on the stable path, so a `BREAKING CHANGE` never reaches
   beta rules in xref:0005-public-interface.adoc[ADR 5], never with a 0.x
   version. A package with only experimental components ships them under
   `/beta`, with a minimal main entry.
-* The existing 0.x packages go to 1.0.0 in one round. The release command
+* The existing 0.x packages go to 1.0.0 in one round. `@entur/grid` is the
+  exception: it is to be replaced by `Grid` in `@entur/layout`, and is
+  deprecated instead of bumped. The release command
   documents how to bump a 0.x package to 1.0.0 past Lerna's rule.
 
 == Consequences

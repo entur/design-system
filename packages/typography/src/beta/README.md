@@ -1,7 +1,7 @@
 # Typography (beta): before graduation
 
 Temporary checklist for moving the new typography out of beta (epic ETU-65393). Delete this file
-when it graduates. The full plan, including the other betas and the 0.x packages, is in
+when it graduates. The full plan, including the 0.x packages, is in
 [doc/beta-graduation-plan.md](../../../../doc/beta-graduation-plan.md) (epic ETU-82053), and the
 decisions on legacy typography are in
 [ADR 7](../../../../doc/adr/0007-legacy-typography-entry.adoc).
