@@ -1,0 +1,44 @@
+== 8. Packages are published from 1.0.0, never on 0.x
+
+Date: 2026-12-03
+
+Applies to: the version of every package in `packages/`, and new packages
+
+Revisit when: Lerna or the release tooling changes how it bumps 0.x versions.
+
+== Status
+Accepted
+
+== Context
+Eight packages were still on 0.x, some for years, although consumers use them
+in production. On 0.x, semver gives consumers no signal: a caret range such as
+`^0.22.0` takes no minors, and a breaking change looks like a minor.
+
+The release tooling keeps packages there. Lerna turns a major on a 0.x
+package into a minor on the stable path, so a `BREAKING CHANGE` never reaches
+1.0.0 on its own.
+
+== Decision
+* Packages are published from 1.0.0. A new package starts at 1.0.0.
+* Instability is expressed with a `beta` entry (`/beta`), which follows the
+  beta rules in xref:0005-public-interface.adoc[ADR 5], never with a 0.x
+  version. A package with only experimental components ships them under
+  `/beta`, with a minimal main entry.
+* The existing 0.x packages go to 1.0.0 in one round. The release command
+  documents how to bump a 0.x package to 1.0.0 past Lerna's rule.
+
+== Consequences
+=== Positive
+* The version number means the same in every package.
+* Consumers' caret ranges take minors and patches as expected.
+
+=== Negative
+* The move to 1.0.0 is a breaking release for each of these packages, and
+  every package that depends on them needs a release with the new range.
+* Bumping past Lerna's 0.x rule needs a manual step.
+
+== Alternatives
+* *Leave existing 0.x packages as they are*: no release work now, but the
+  versions keep telling consumers nothing.
+* *Start new packages at 0.x until they settle*: the old pattern, and how
+  packages got stuck there.

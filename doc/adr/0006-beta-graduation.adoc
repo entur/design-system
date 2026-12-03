@@ -1,0 +1,60 @@
+== 6. How a beta component graduates
+
+Date: 2026-12-03
+
+Applies to: the `beta` entry points (`src/beta/`, `./beta` exports) in every package, first used for `@entur/typography`, `@entur/layout` and `@entur/menu`
+
+Revisit when: a package has no components left in beta, or consumers keep importing from `/beta` long after a graduation.
+
+== Status
+Accepted
+
+== Context
+Packages ship unstable components in a separate `beta` entry, such as
+`@entur/layout/beta`. xref:0005-public-interface.adoc[ADR 5] keeps that entry
+outside the public interface, so it can break in a minor.
+
+How a component leaves beta was never written down. Consumers import
+graduated components from `/beta`, so removing the export from `/beta` at
+graduation would break their code. The beta rules would allow that in a minor.
+Keeping a second copy in `/beta` would ship the code and CSS twice. The
+declaration build also leaves `src/beta/**` out of the main entry's types, so a
+main entry exporting code that is still under `beta/` ships without types.
+
+== Decision
+When a component graduates:
+
+* Its files move out of `src/beta/` into the package's normal source tree, and
+  the main entry exports it.
+* `/beta` keeps exporting it as a re-export from the package's own main entry
+  (`export { Flex } from '@entur/layout'`), so there is one copy of the code
+  and the CSS. The re-export is marked `@deprecated`, pointing to the main
+  entry. The deprecation must reach consumers, so use
+  `export const X = _X` and type aliases, not `export *`.
+* From graduation on, that name in `/beta` is a deprecated public API under
+  ADR 5. It is removed only in a major, announced with a `DEPRECATED:` footer.
+  Components still in beta in the same entry keep the beta rules.
+* Graduation is a minor when the name is new in the main entry. It is a major
+  when it replaces a stable component with the same name, such as the
+  typography components.
+
+== Consequences
+=== Positive
+* Consumers on `/beta` keep working after graduation, with an editor warning
+  pointing them to the main entry.
+* One copy of each component and its CSS.
+* Every graduation follows the same steps.
+
+=== Negative
+* `/beta` lives on as an alias until the package's next major, even when no
+  components are left in beta.
+* The scanner sees `/beta` imports of graduated components as beta use until
+  consumers switch.
+
+== Alternatives
+* *Remove from `/beta` at graduation*: allowed by the beta rules, but it
+  breaks working code in a minor for components we call stable.
+* *Keep a copy under `beta/`*: no move, but two copies of code and CSS that
+  can drift.
+* *Rename the beta export* (`*Beta`, `*Old`): consumers do the work twice to
+  end up where the main entry already is.

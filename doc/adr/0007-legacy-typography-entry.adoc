@@ -1,0 +1,82 @@
+== 7. The legacy typography moves to a `/legacy` entry
+
+Date: 2026-12-03
+
+Applies to: `@entur/typography` (its main, `beta` and `legacy` entries), and every `@entur/*` package that imports the legacy typography
+
+Revisit when: `/legacy` meets its removal criteria below, or another redesign replaces a group of components whose names clash with the current ones.
+
+== Status
+Accepted
+
+== Context
+The new typography (`Heading`, `Text`, `TextContainer` and others) is to
+replace the legacy components (`Heading1`–`6`, `Paragraph` and others) in the
+main entry of `@entur/typography`. Five names exist in both: `Label`, `Link`,
+`ListItem`, `UnorderedList` and `NumberedList`, with different APIs.
+
+The legacy typography is in wide use: about 78 repos and 2 300 files in the
+latest scan. Most teams can't migrate all their text at once. At the same time,
+the old components should not keep showing up as normal choices in new code,
+or hang around for years.
+
+Several of our own packages render legacy typography inside their components,
+so they have to keep working through the switch.
+
+== Decision
+* All legacy typography gets its own entry, `@entur/typography/legacy`, shared
+  names included. Every export there is `@deprecated`.
+* `/legacy` ships first in a minor, next to the unchanged main entry. Since
+  everything in the main entry is legacy before the switch, consumers can move
+  with one find-and-replace and no visual change.
+* In the next major, the main entry exports only the new typography. `/beta`
+  becomes a deprecated alias for it
+  (xref:0006-beta-graduation.adoc[ADR 6]).
+* Our own packages import from `/legacy` until they are migrated. Console
+  warnings for `/legacy` wait until they are.
+* `/legacy` is removed in the first major after whichever comes first: it is
+  used in at most 5 active repos (pushed within 6 months), or 12 months have
+  passed since the major that switched the main entry. The date is announced
+  with that major. `/beta` goes with it.
+* A stable package may import another package's subpath. Consumers' tools
+  must support `package.json` `exports`, which means Jest 28 or newer, or
+  Vitest. There is no `typesVersions` fallback: our declaration files don't
+  reference the typography, and bundlers resolve `exports` whatever
+  `moduleResolution` says.
+
+This is a decision for the typography, not a general rule. For a later
+redesign, `/legacy` is one option next to renaming the new components or
+keeping both under different names.
+
+== Consequences
+=== Positive
+* The main entry offers only the new typography, so new code uses it by
+  default.
+* The first upgrade is mechanical, and teams can then migrate one folder or
+  screen at a time.
+* The scanner can count `/legacy` imports, which drives the removal.
+
+=== Negative
+* Every repo using legacy typography has to touch its imports, also those that
+  don't plan to migrate yet. About 3.5 times as many files change as when only
+  the five shared names move.
+* `/legacy` still shows up in auto-import suggestions, marked deprecated.
+* Both generations ship in the same stylesheet until `/legacy` is removed.
+* Repos with Jest below 28 can't run tests that render our components.
+
+== Alternatives
+* *Only the five shared names move to `/legacy`*: fewer files change (about
+  650), but `Heading1` and friends stay in the main entry next to the new
+  components.
+* *Remove the legacy typography in the major*: forces every consumer to
+  migrate all text at once.
+* *Rename the new components*: avoids a breaking change, but the new names
+  stay second-best forever.
+* *Keep the new typography under `/beta` or a new entry*: no breaking change,
+  but it never becomes the default.
+
+Why `/legacy` is not a general rule: it fits leaf components. For foundations
+other components build on, such as form fields, it leaves dependent components
+looking old next to new ones. For a single component it costs an entry point
+and two majors. A package can only hold one legacy generation at a time.
+Larger families are also more likely to share CSS class names.
