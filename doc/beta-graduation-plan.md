@@ -11,8 +11,9 @@ migration skill is in `skills/migrate-typography/`. It is to become the official
 The legacy typography cannot simply be removed: consumers must be able to upgrade first and
 migrate gradually.
 
-In the same round we graduate other long-lived betas, leave no package on 0.x, and keep the
-number of majors as low as we can.
+In the same round we leave no package on 0.x and keep the number of majors as low as we can.
+Graduating layout `Flex`/`Grid` and menu `Footer` needs no major, so it is a separate task
+(see the end of this document).
 
 Earlier input: `packages/typography/src/beta/README.md` (checklist) and the plan in the
 `<details>` block of PR 505.
@@ -42,11 +43,12 @@ Scanner data from 2026-12-02 (130 repos scanned):
    - Partial migration: one folder or screen at a time.
 5. **Our own components switch to `/legacy`,** with no visual change. The real migration
    comes after 4.0. Dev console warnings wait until that is done.
-6. **Promotions:** layout `Flex`, `FlexSpacer`, `Grid` and `GridItem`, and menu `Footer`,
-   move to their package's main entry (minor). `Template`/`Portal` and `SideNavigation` stay
-   in beta.
+6. **Flex, Grid and Footer are a separate task.** Their graduation is a minor and can happen
+   any time, so it stays off this round's critical path. It is little used (Flex in 4 repos,
+   Grid in 3, Footer in 2) and changes no 0.x package.
 7. **0.x packages go to 1.0.0:** a11y, alert, chip, fileupload, loader, tab and utils.
-8. **`@entur/grid` is removed from the monorepo** and deprecated on npm, not bumped.
+8. **`@entur/grid` is left as it is in this round.** It is removed and deprecated on npm in the
+   separate task, once layout `Grid` is stable to point to.
 9. **Deprecated APIs removed in this round.**
    - `useRandomId` (utils, 0 uses).
    - Not the alert variants `info`/`error`: they are used 465 times in 51 repos (scan from
@@ -68,12 +70,10 @@ Scanner data from 2026-12-02 (130 repos scanned):
 | Phase | Package                                           | Version                       |
 | ----- | ------------------------------------------------- | ----------------------------- |
 | A     | typography                                        | 3.3.0 (`/legacy`)             |
-| A     | layout, menu                                      | minor (promotions)            |
 | A     | packages using legacy typography                  | patch (import path)           |
 | B     | typography                                        | 4.0.0                         |
 | B     | a11y, alert, chip, fileupload, loader, tab, utils | 1.0.0                         |
 | B     | other packages                                    | patch (new dependency ranges) |
-| B     | grid                                              | removed, `npm deprecate`      |
 
 Both phases are released stable from main.
 
@@ -101,24 +101,12 @@ Chained PRs, one commit per package.
 - datepicker has no typography import in `src`. Remove the unused dependency in its own
   commit.
 
-### A3. Promotions in layout and menu (minor)
-
-- **Move the files.** Move `Flex`, `FlexSpacer`, `Grid`, `GridItem` and `Footer` out of
-  `src/beta/`. `MAIN_DECLARATION_EXCLUDE` excludes `src/beta/**`, so without the move the
-  main entry ships without types.
-- **Main entry.** Export them from the package's main entry.
-- **`/beta`.** It re-exports from the package itself (`@entur/layout`, `@entur/menu`), using
-  `@deprecated` aliases. This avoids duplicate modules and CSS.
-- **Code playground.** `apps/code-playground/src/components.ts:14-15` uses `export *` from
-  both layout and layout/beta. Check for TS2308 and silently dropped names.
-- **Commits.** `feat(layout): …`, `feat(menu): …`.
-
-### A4. Docs site and code playground on `/legacy`
+### A3. Docs site and code playground on `/legacy`
 
 Legacy imports in `apps/documentation` and `apps/code-playground` move to `/legacy`. Where
 the docs site already uses the new components, keep them.
 
-### A5. Migration skill
+### A4. Migration skill
 
 - **"Upgrade only" mode** covers:
   - imports
@@ -132,7 +120,7 @@ the docs site already uses the new components, keep them.
 - **Compatibility.** The skill works against both 3.3 and 4.0, and `tools/verify-skills`
   passes.
 
-### A6. Release phase A
+### A5. Release phase A
 
 Normal stable release, followed by the heads-up on Slack (see "Communication").
 
@@ -175,7 +163,8 @@ Merge the B PRs one after another without releasing in between, then release the
   - Make the CSS self-contained (`beta/index.tsx:7-8`).
 - **Paths.** Keep `./fonts/*` and `./dist/*`.
 - **Cleanup.** Remove `@beta Experimental`. `lint:styles` covers only the new SCSS.
-- **Footer.** `Footer.tsx:4` imports `Link` from the main entry.
+- **menu.** `src/beta/Footer/Footer.tsx:4` imports `Link` from `/beta`; switch it to the main
+  entry.
 - **Playground.** In `packages-scope.ts`, drop the `*Beta` aliases and expose the legacy
   names under their own aliases for the Sanity examples. Update `.design-sync/umbrella.mjs`.
 - **Docs files.** Delete `src/beta/README.md` and update `README.md`.
@@ -188,25 +177,11 @@ Merge the B PRs one after another without releasing in between, then release the
 CHANGE` footer and a file change in the package (for example its README: "Stable API from
   1.0.0").
 
-### B3. Remove grid
-
-- **Delete `packages/grid` and update its users:**
-  - `apps/documentation/package.json`
-  - `packages-scope.ts`
-  - `apps/code-playground` (`package.json` and `src/index.scss:9`)
-  - the skills
-  - `tools/verify-skills`
-  - `.design-sync`
-- **Scanner.** It keeps `@entur/grid` so it can track consumers moving off it.
-- **npm.** After the release, run `npm deprecate @entur/grid "…"`.
-
-### B4. Docs and Sanity (published with the release)
+### B3. Docs and Sanity (published with the release)
 
 - **Typography.** There are two published `componentDoc` documents named "Typography"
   (`3bb3e5cd…` legacy, `6aa8883a…` beta). Unpublish or redirect the legacy one, then remove
   `tag: "beta"` from the new one.
-- **Flex, Grid, Footer.** Remove `tag: "beta"` and redirect the `/beta` URLs. Point the old
-  Footer redirect (`gatsby-node.js:381-384`) at the new URL.
 - **Live examples in Sanity:** about 26 `Heading1`–`6`, 49 `Paragraph`, 88 `Link` and 11
   `Label`, plus 39 `/beta` imports.
 - **Typography docs.** Rewrite them (see the "To document" list in PR 505).
@@ -217,7 +192,7 @@ CHANGE` footer and a file change in the package (for example its README: "Stable
   - Jest 28+ or Vitest
   - the removal criteria and date
 
-### B5. Skills for 4.0
+### B4. Skills for 4.0
 
 - **Consumer skills.** Update `entur-web-development`, `entur-linje`,
   `entur-accessibility` and `entur-brand-design` to the main entry.
@@ -225,7 +200,7 @@ CHANGE` footer and a file change in the package (for example its README: "Stable
 - **Plugin marketplace.** Add `migrate-typography` to it, and move the pin when 4.0 is
   released (ADR 4).
 
-### B6. Scanner
+### B5. Scanner
 
 - **Subpaths after the move.** `generate-catalog.ts:165-199` finds subpaths through
   `src/<subpath>/index.tsx`. Check that it still finds `/legacy` and `/beta`, and give
@@ -233,7 +208,7 @@ CHANGE` footer and a file change in the package (for example its README: "Stable
 - **Legacy counts.** Check that 3.x consumers' legacy names are still counted.
 - **`scanner-data` skill.** Update its rule "filter beta on `/beta`".
 
-### B7. Release phase B
+### B6. Release phase B
 
 1. **Verify locally.** Use packed tarballs in a scratch app and in two consumer repos: one
    heavy legacy user and one beta user.
@@ -242,7 +217,6 @@ CHANGE` footer and a file change in the package (for example its README: "Stable
    - publish the docs and Sanity changes
    - move the skills pin
    - post on Slack
-   - run `npm deprecate @entur/grid`
 
 ## Communication (Slack)
 
@@ -252,7 +226,7 @@ Drafts are written in Norwegian (Bokmål).
   - what is coming, and when
   - `/legacy` exists now, so the replace can be done today with no visual change
   - the migration skill with partial migration
-  - Flex, Grid and Footer are out of beta; there are no more 0.x packages; grid is deprecated
+  - there are no more 0.x packages
   - upgrade all `@entur/*` together
   - Jest 28+ or Vitest
   - where to ask questions
@@ -267,8 +241,6 @@ Drafts are written in Norwegian (Bokmål).
   names.
 - **Library updates.** Publish Tokens-Component, the typography variables and UI Beta, and
   accept the updates in the UI library.
-- **Footer.** Remove the beta mark in Figma if it has one. Flex and Grid have no component
-  in Figma, so nothing to change there.
 
 ## Afterwards (separate tasks)
 
@@ -279,6 +251,35 @@ Drafts are written in Norwegian (Bokmål).
 - **New-app template.** Update it.
 - **`/legacy` usage.** Track it in the scanner.
 - **Next typography major.** Remove `/legacy` and `/beta`.
+
+## Separate task: graduate Flex, Grid and Footer (minor, any time)
+
+Follows ADR 6. Needs no major, so it is not tied to this round.
+
+- **Move the files.** Move `Flex`, `FlexSpacer`, `Grid`, `GridItem` and `Footer` out of
+  `src/beta/`. `MAIN_DECLARATION_EXCLUDE` excludes `src/beta/**`, so without the move the
+  main entry ships without types.
+- **Main entry.** Export them from the package's main entry.
+- **`/beta`.** It re-exports from the package itself (`@entur/layout`, `@entur/menu`), using
+  `@deprecated` aliases. This avoids duplicate modules and CSS.
+- **Code playground.** `apps/code-playground/src/components.ts:14-15` uses `export *` from
+  both layout and layout/beta. Check for TS2308 and silently dropped names.
+- **Commits.** `feat(layout): …`, `feat(menu): …`.
+
+- **Docs and Sanity.** Remove `tag: "beta"` and redirect the `/beta` URLs. Point the old
+  Footer redirect (`gatsby-node.js:381-384`) at the new URL.
+- **Figma.** Remove the beta mark in Figma if it has one. Flex and Grid have no component
+  in Figma, so nothing to change there.
+
+- **Remove `@entur/grid`** afterwards. Delete `packages/grid` and update its users:
+  - `apps/documentation/package.json`
+  - `packages-scope.ts`
+  - `apps/code-playground` (`package.json` and `src/index.scss:9`)
+  - the skills
+  - `tools/verify-skills`
+  - `.design-sync`
+- **Scanner.** It keeps `@entur/grid` so it can track consumers moving off it.
+- **npm.** After the release, run `npm deprecate @entur/grid "…"`.
 
 ## Data notes
 
@@ -306,7 +307,7 @@ Drafts are written in Norwegian (Bokmål).
   is set.
 - **Lerna.** A dry run gives the versions in the table, and the changelog for the stable
   version contains the BREAKING notes.
-- **Docs site.** Check the typography, Flex, Grid and Footer pages, the old `/beta` URLs and
+- **Docs site.** Check the typography pages, the old `/beta` URL and
   the Sanity examples in Chrome, once per phase.
 - **Visual check.** FileUpload, SegmentedControl, MediaCard and Pagination are unchanged
   after A2.
