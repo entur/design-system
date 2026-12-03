@@ -57,9 +57,9 @@ export const phases: Phase[] = [
         id: 'prop-verdier',
         title: 'Data om varianter i alert',
         description:
-          'Få verdiene til props inn i analyseverktøyet, så vi ser om noen fortsatt bruker variantene info og error.',
+          'Verdiene til props er nå i analyseverktøyet. Variantene info og error brukes 465 ganger i 51 repoer, så de blir værende.',
         roles: ['utvikling', 'produkt'],
-        status: 'pagar',
+        status: 'ferdig',
       },
     ],
   },
@@ -145,7 +145,7 @@ export const phases: Phase[] = [
         id: 'b2',
         title: 'Sju pakker til 1.0.0',
         description:
-          'a11y, alert, chip, fileupload, loader, tab og utils. useRandomId fjernes, og varianter i alert hvis dataene tillater det.',
+          'a11y, alert, chip, fileupload, loader, tab og utils. useRandomId fjernes. Variantene info og error i alert blir værende.',
         roles: ['utvikling'],
         status: 'ikke-startet',
       },
@@ -323,6 +323,10 @@ export const decisions: Decision[] = [
     title: 'Avviklede API-er fjernes bare der det blir hovedversjon uansett',
     why: 'Å fjerne resten ville gitt flere hovedversjoner og arbeid for rundt 25 repoer.',
   },
+  {
+    title: 'Variantene info og error i alert blir værende i 1.0.0',
+    why: 'De brukes 465 ganger i 51 repoer, og error er vanligere enn negative i BannerAlertBox.',
+  },
 ];
 
 export type VersionRow = { phase: string; packages: string; version: string };
@@ -399,10 +403,6 @@ export const roleInfo: RoleInfo[] = [
 export type OpenQuestion = { title: string; body: string };
 
 export const openQuestions: OpenQuestion[] = [
-  {
-    title: 'Kan variantene info og error i alert fjernes?',
-    body: 'Skanneren registrerer verdiene, men tabellen er ikke koblet til analyseverktøyet ennå. Når den er det, ser vi hvor mye de brukes.',
-  },
   {
     title: 'Hvordan slipper vi 1.0.0?',
     body: 'Verktøyet vårt gjør en hovedversjon på 0.x om til en mindre versjon. Vi tester tre løsninger før fase B.',
