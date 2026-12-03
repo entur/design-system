@@ -63,6 +63,12 @@ Scanner data from 2026-12-02 (130 repos scanned):
       regardless of `moduleResolution`.
     - The only known risk is Jest below 28. Tests need Jest 28+ or Vitest, and the
       changelog says so.
+12. **The majors ship as two separate PRs:** one for typography 4.0 (phase B) and one for
+    the 0.x packages (phase C).
+    - They do not depend on each other, so either can be released first.
+    - Typography 4.0 is not held back by the Lerna work the 0.x bumps need.
+    - Each package still gets exactly one major. The cost is that dependent packages get
+      a patch with new dependency ranges twice.
 
 ## Expected versions
 
@@ -71,10 +77,11 @@ Scanner data from 2026-12-02 (130 repos scanned):
 | A     | typography                                        | 3.3.0 (`/legacy`)             |
 | A     | packages using legacy typography                  | patch (import path)           |
 | B     | typography                                        | 4.0.0                         |
-| B     | a11y, alert, chip, fileupload, loader, tab, utils | 1.0.0                         |
 | B     | other packages                                    | patch (new dependency ranges) |
+| C     | a11y, alert, chip, fileupload, loader, tab, utils | 1.0.0                         |
+| C     | other packages                                    | patch (new dependency ranges) |
 
-Both phases are released stable from main.
+All phases are released stable from main.
 
 ## Phase A: non-breaking groundwork
 
@@ -123,30 +130,9 @@ the docs site already uses the new components, keep them.
 
 Normal stable release, followed by the heads-up on Slack (see "Communication").
 
-## Phase B: majors
+## Phase B: typography 4.0 (one PR)
 
-Merge the B PRs one after another without releasing in between, then release them together.
-
-### B0. Release mechanics spike
-
-**What we know:**
-
-- On the stable path, Lerna turns a major on a 0.x package into a minor
-  (`node_modules/lerna/dist/index.js:3858-3862`).
-- An empty commit does not count as a change. Each 0.x package needs a commit that changes
-  a file in its folder.
-
-**What a dry run must settle** (`--no-git-tag-version --no-push`, in a scratch worktree):
-
-- **How the 0.x packages reach 1.0.0, with a changelog.** The options:
-  - a small script after `lerna version`
-  - a `patch-package` patch of Lerna's 0.x rule
-  - a one-off prerelease plus graduate
-- **Documentation.** Write the chosen method into `.claude/commands/publish.md`. Align or
-  remove the `prerelease-packages*` scripts.
-- **Commit scopes.** Beta-scoped commits only produce a minor
-  (`tools/conventional-changelog-entur/index.js:136-162`, ADR 5). Use the scope
-  `typography` and a `BREAKING CHANGE` footer.
+One PR with one commit per package. It needs nothing from phase C.
 
 ### B1. typography 4.0.0
 
@@ -168,15 +154,10 @@ Merge the B PRs one after another without releasing in between, then release the
   names under their own aliases for the Sanity examples. Update `.design-sync/umbrella.mjs`.
 - **Docs files.** Delete `src/beta/README.md` and update `README.md`.
 - **Commit.** `feat(typography)!: …`, with the replace command in the BREAKING body.
+  Beta-scoped commits only produce a minor (`tools/conventional-changelog-entur/index.js:136-162`,
+  ADR 5), so use the scope `typography`.
 
-### B2. 0.x to 1.0.0
-
-- **utils.** Remove `useRandomId`.
-- **a11y, chip, fileupload, loader, tab.** One commit per package, each with a `BREAKING
-CHANGE` footer and a file change in the package (for example its README: "Stable API from
-  1.0.0").
-
-### B3. Docs and Sanity (published with the release)
+### B2. Docs and Sanity (published with the release)
 
 - **Typography.** There are two published `componentDoc` documents named "Typography"
   (`3bb3e5cd…` legacy, `6aa8883a…` beta). Unpublish or redirect the legacy one, then remove
@@ -191,7 +172,7 @@ CHANGE` footer and a file change in the package (for example its README: "Stable
   - Jest 28+ or Vitest
   - the removal criteria and date
 
-### B4. Skills for 4.0
+### B3. Skills for 4.0
 
 - **Consumer skills.** Update `entur-web-development`, `entur-linje`,
   `entur-accessibility` and `entur-brand-design` to the main entry.
@@ -199,7 +180,7 @@ CHANGE` footer and a file change in the package (for example its README: "Stable
 - **Plugin marketplace.** Add `migrate-typography` to it, and move the pin when 4.0 is
   released (ADR 4).
 
-### B5. Scanner
+### B4. Scanner
 
 - **Subpaths after the move.** `generate-catalog.ts:165-199` finds subpaths through
   `src/<subpath>/index.tsx`. Check that it still finds `/legacy` and `/beta`, and give
@@ -207,15 +188,50 @@ CHANGE` footer and a file change in the package (for example its README: "Stable
 - **Legacy counts.** Check that 3.x consumers' legacy names are still counted.
 - **`scanner-data` skill.** Update its rule "filter beta on `/beta`".
 
-### B6. Release phase B
+### B5. Release phase B
 
 1. **Verify locally.** Use packed tarballs in a scratch app and in two consumer repos: one
    heavy legacy user and one beta user.
-2. **Release stable,** using the method from B0.
+2. **Release stable.** 3 to 4 is a normal major for Lerna.
 3. **The same day:**
    - publish the docs and Sanity changes
    - move the skills pin
    - post on Slack
+
+## Phase C: no 0.x packages (one PR)
+
+One PR with one commit per package. It can be released before or after phase B.
+
+### C1. Release mechanics spike
+
+**What we know:**
+
+- On the stable path, Lerna turns a major on a 0.x package into a minor
+  (`node_modules/lerna/dist/index.js:3858-3862`).
+- An empty commit does not count as a change. Each 0.x package needs a commit that changes
+  a file in its folder.
+
+**What a dry run must settle** (`--no-git-tag-version --no-push`, in a scratch worktree):
+
+- **How the 0.x packages reach 1.0.0, with a changelog.** The options:
+  - a small script after `lerna version`
+  - a `patch-package` patch of Lerna's 0.x rule
+  - a one-off prerelease plus graduate
+- **Documentation.** Write the chosen method into `.claude/commands/publish.md`. Align or
+  remove the `prerelease-packages*` scripts.
+
+### C2. 0.x to 1.0.0
+
+- **utils.** Remove `useRandomId`.
+- **a11y, alert, chip, fileupload, loader, tab.** One commit per package, each with a `BREAKING
+CHANGE` footer and a file change in the package (for example its README: "Stable API from
+  1.0.0").
+
+### C3. Release phase C
+
+1. **Dry run.** It gives 1.0.0 for every package in the table.
+2. **Release stable,** using the method from C1.
+3. **Post on Slack.**
 
 ## Communication (Slack)
 
@@ -225,13 +241,13 @@ Drafts are written in Norwegian (Bokmål).
   - what is coming, and when
   - `/legacy` exists now, so the replace can be done today with no visual change
   - the migration skill with partial migration
-  - there are no more 0.x packages
   - upgrade all `@entur/*` together
   - Jest 28+ or Vitest
   - where to ask questions
 - **With 4.0:**
   - the changelog and migration guide
   - the removal criteria and date for `/legacy` and `/beta`
+- **With 1.0.0:** no packages are left on 0.x, and `useRandomId` is gone.
 
 ## Figma (each change approved first, done before 4.0)
 
@@ -275,10 +291,10 @@ Drafts are written in Norwegian (Bokmål).
   - 3.3 to 4.0 looks identical
 - **CSS.** `./styles` has one `@font-face` set and one `:root` block, and `--eds-typography`
   is set.
-- **Lerna.** A dry run gives the versions in the table, and the changelog for the stable
+- **Lerna (phase C).** A dry run gives the versions in the table, and the changelog for the stable
   version contains the BREAKING notes.
 - **Docs site.** Check the typography pages, the old `/beta` URL and
-  the Sanity examples in Chrome, once per phase.
+  the Sanity examples in Chrome, after phases A and B.
 - **Visual check.** FileUpload, SegmentedControl, MediaCard and Pagination are unchanged
   after A2.
 - **Migration skill.** Run it in both modes on a consumer repo in a worktree.
