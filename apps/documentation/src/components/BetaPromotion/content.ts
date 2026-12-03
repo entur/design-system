@@ -90,7 +90,7 @@ export const phases: Phase[] = [
         title: 'Flex, Grid og Footer ut av beta',
         description:
           'De flyttes til hovedinngangen i @entur/layout og @entur/menu. /beta virker fortsatt.',
-        roles: ['utvikling', 'design'],
+        roles: ['utvikling'],
         status: 'ikke-startet',
       },
       {
@@ -214,8 +214,9 @@ export const phases: Phase[] = [
       },
       {
         id: 'f3',
-        title: 'Flex, Grid og Footer',
-        description: 'Fjerne beta-merket også i Figma, hvis de har det.',
+        title: 'Footer',
+        description:
+          'Fjerne beta-merket i Figma, hvis den har det. Flex og Grid har ingen egen komponent i Figma.',
         roles: ['design'],
         status: 'ikke-startet',
       },
@@ -386,7 +387,7 @@ export const roleInfo: RoleInfo[] = [
     points: [
       'Fjerne «Beta» fra navn på komponenter, sider og variabelfilen før 4.0.',
       'Publisere Tokens-Component, typografivariablene og UI Beta, og godta oppdateringene i UI-biblioteket.',
-      'Fjerne beta-merket fra Flex, Grid og Footer i Figma hvis de har det.',
+      'Fjerne beta-merket fra Footer i Figma hvis den har det. Flex og Grid finnes ikke som komponenter i Figma.',
       'Etter 4.0: bestemme margene inne i komponentene våre når de migreres.',
     ],
   },
