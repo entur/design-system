@@ -267,8 +267,8 @@ Drafts are written in Norwegian (Bokmål).
   names.
 - **Library updates.** Publish Tokens-Component, the typography variables and UI Beta, and
   accept the updates in the UI library.
-- **Other promoted components.** Do the same for Flex, Grid and Footer if they are marked
-  beta in Figma.
+- **Footer.** Remove the beta mark in Figma if it has one. Flex and Grid have no component
+  in Figma, so nothing to change there.
 
 ## Afterwards (separate tasks)
 
