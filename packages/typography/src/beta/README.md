@@ -1,12 +1,15 @@
 # Typography (beta): before graduation
 
 Temporary checklist for moving the new typography out of beta (epic ETU-65393). Delete this file
-when it graduates.
+when it graduates. The full plan, including the other betas and the 0.x packages, is in
+[doc/beta-graduation-plan.md](../../../../doc/beta-graduation-plan.md) (epic ETU-82053), and the
+decisions on legacy typography are in
+[ADR 7](../../../../doc/adr/0007-legacy-typography-entry.adoc).
 
 ## Decide first
 
-- [ ] What happens to the legacy typography (`Heading1`–`6`, `Paragraph`, stable `Link` with
-      `external` …): deprecate, remove or keep, the timeline, and how consumers are told.
+- [x] What happens to the legacy typography: it moves to `@entur/typography/legacy`
+      ([ADR 7](../../../../doc/adr/0007-legacy-typography-entry.adoc)).
 - [ ] Fixed line heights per size, or support for own `font-size` (unitless line heights or display
       sizes above `2xl`).
 
