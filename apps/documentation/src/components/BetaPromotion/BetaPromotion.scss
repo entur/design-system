@@ -15,6 +15,15 @@
     gap: var(--spacing-m);
   }
 
+  // The role choice stays in reach while scrolling, since it filters the whole page
+  &__filter {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: var(--spacing-s);
+    background: var(--basecolors-frame-default);
+  }
+
   &__phase {
     display: flex;
     flex-direction: column;

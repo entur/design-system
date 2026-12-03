@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ChoiceChip, ChoiceChipGroup } from '@entur/chip';
 import { Tag, TagVariant } from '@entur/layout';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@entur/tab';
 import {
   DataCell,
   HeaderCell,
@@ -78,40 +77,10 @@ export const BetaPromotion = () => {
         </Text>
       </TextContainer>
 
-      <section aria-labelledby="hva-betyr-det">
-        <Heading as="h2" id="hva-betyr-det">
-          Hva gjør vi?
-        </Heading>
-        <Tabs>
-          <TabList aria-label="Velg rolle">
-            {roleInfo.map(info => (
-              <Tab key={info.role}>{roleLabels[info.role]}</Tab>
-            ))}
-          </TabList>
-          <TabPanels>
-            {roleInfo.map(info => (
-              <TabPanel key={info.role}>
-                <Text>
-                  <strong>Neste steg:</strong> {info.next}
-                </Text>
-                <UnorderedList>
-                  {info.points.map(point => (
-                    <ListItem key={point}>{point}</ListItem>
-                  ))}
-                </UnorderedList>
-              </TabPanel>
-            ))}
-          </TabPanels>
-        </Tabs>
-      </section>
-
-      <section aria-labelledby="fremdrift">
-        <Heading as="h2" id="fremdrift">
-          Fremdrift
-        </Heading>
+      <div className="beta-promotion__filter">
         <ChoiceChipGroup
           name="rolle"
-          label="Vis steg for"
+          label="Vis for"
           value={role}
           onChange={event => setRole(event.target.value as Role | 'alle')}
         >
@@ -120,6 +89,37 @@ export const BetaPromotion = () => {
           <ChoiceChip value="design">Design</ChoiceChip>
           <ChoiceChip value="produkt">Produkt</ChoiceChip>
         </ChoiceChipGroup>
+      </div>
+
+      <section aria-labelledby="hva-gjor-vi">
+        <Heading as="h2" id="hva-gjor-vi">
+          Hva gjør vi?
+        </Heading>
+        {roleInfo
+          .filter(info => role === 'alle' || info.role === role)
+          .map(info => (
+            <TextContainer key={info.role}>
+              {role === 'alle' && (
+                <Heading as="h3" variant="subtitle-1">
+                  {roleLabels[info.role]}
+                </Heading>
+              )}
+              <Text>
+                <strong>Neste steg:</strong> {info.next}
+              </Text>
+              <UnorderedList>
+                {info.points.map(point => (
+                  <ListItem key={point}>{point}</ListItem>
+                ))}
+              </UnorderedList>
+            </TextContainer>
+          ))}
+      </section>
+
+      <section aria-labelledby="fremdrift">
+        <Heading as="h2" id="fremdrift">
+          Fremdrift
+        </Heading>
 
         {phases.map(phase => {
           const steps = phase.steps.filter(
