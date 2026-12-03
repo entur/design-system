@@ -134,6 +134,8 @@ Normal stable release, followed by the heads-up on Slack (see "Communication").
 
 One PR with one commit per package. It needs nothing from phase C.
 
+Steps marked **non-blocking** run in parallel or after the release. They never hold back 4.0.
+
 ### B1. typography 4.0.0
 
 - **Move the files.** Legacy `src/*.tsx` moves to `src/legacy/`, and `src/beta/*` moves to
@@ -162,8 +164,10 @@ One PR with one commit per package. It needs nothing from phase C.
 - **Typography.** There are two published `componentDoc` documents named "Typography"
   (`3bb3e5cd…` legacy, `6aa8883a…` beta). Unpublish or redirect the legacy one, then remove
   `tag: "beta"` from the new one.
-- **Live examples in Sanity:** about 26 `Heading1`–`6`, 49 `Paragraph`, 88 `Link` and 11
-  `Label`, plus 39 `/beta` imports.
+- **Live examples in Sanity (non-blocking):** about 26 `Heading1`–`6`, 49 `Paragraph`,
+  88 `Link` and 11 `Label`, plus 39 `/beta` imports. The playground's legacy aliases keep
+  the old examples rendering, so they can be migrated after the release. Only examples
+  that pass legacy-only props to `Link` or `Label` must be fixed before it.
 - **Typography docs.** Rewrite them (see the "To document" list in PR 505).
 - **Migration guide:**
   - the replace command and its edge cases
@@ -180,7 +184,9 @@ One PR with one commit per package. It needs nothing from phase C.
 - **Plugin marketplace.** Add `migrate-typography` to it, and move the pin when 4.0 is
   released (ADR 4).
 
-### B4. Scanner
+### B4. Scanner (non-blocking)
+
+Needed before we track the `/legacy` removal criteria, not before the release.
 
 - **Subpaths after the move.** `generate-catalog.ts:165-199` finds subpaths through
   `src/<subpath>/index.tsx`. Check that it still finds `/legacy` and `/beta`, and give
@@ -249,7 +255,9 @@ Drafts are written in Norwegian (Bokmål).
   - the removal criteria and date for `/legacy` and `/beta`
 - **With 1.0.0:** no packages are left on 0.x, and `useRandomId` is gone.
 
-## Figma (each change approved first, done before 4.0)
+## Figma (non-blocking, each change approved first)
+
+Runs in parallel with phase B. Figma may lag behind the code for a while.
 
 - **Variables file.** Rename "Βeta Typography variables" (it starts with a Greek Β).
 - **"Beta" in names.** Remove it from Text, Heading, Body text, Label text and the page
