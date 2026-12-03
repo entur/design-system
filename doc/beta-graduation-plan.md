@@ -49,8 +49,8 @@ Scanner data from 2026-12-02 (130 repos scanned):
 8. **`@entur/grid` is removed from the monorepo** and deprecated on npm, not bumped.
 9. **Deprecated APIs removed in this round.**
    - `useRandomId` (utils, 0 uses).
-   - The alert variants `info`/`error`, but only if prop value data shows little use (see
-     "Open questions").
+   - Not the alert variants `info`/`error`: they are used 465 times in 51 repos (scan from
+     2026-12-02), and `error` is more common than `negative` in `BannerAlertBox`.
    - Nothing else. Layout's deprecations hit about 25 repos and would force a layout major.
 10. **No external release candidate.**
     - The new typography is already in use through `/beta`.
@@ -184,7 +184,6 @@ Merge the B PRs one after another without releasing in between, then release the
 ### B2. 0.x to 1.0.0
 
 - **utils.** Remove `useRandomId`.
-- **alert.** Remove `info`/`error`, if the data allows it.
 - **a11y, chip, fileupload, loader, tab.** One commit per package, each with a `BREAKING
 CHANGE` footer and a file change in the package (for example its README: "Stable API from
   1.0.0").
@@ -281,14 +280,12 @@ Drafts are written in Norwegian (Bokmål).
 - **`/legacy` usage.** Track it in the scanner.
 - **Next typography major.** Remove `/legacy` and `/beta`.
 
-## Open questions
+## Data notes
 
-- **alert `info`/`error`.**
-  - The scanner records prop values (`repo_prop_values`), but the table is not yet synced
-    to the analytics warehouse.
-  - Once it is, count `info`/`error`/`danger` per component and repo, including the
-    `(expression)` share.
-  - Then decide B2.
+- **alert `info`/`error` stay.** They are used 465 times in 51 repos (`repo_prop_values`,
+  2026-12-02). Revisit with a migration skill or a console warning before removing them.
+- **The other deprecated values are also in use:** about 30 in form (`FeedbackText`,
+  `TextField`) and about 20 in layout `Badge` (`info`/`danger`).
 
 ## Verification
 
