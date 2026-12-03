@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import { Heading5 } from '@entur/typography';
 import { BaseExpand } from './BaseExpand';
 import { ExpandArrow } from './ExpandArrow';
+import { TriggerHeading } from './TriggerHeading';
 
 import './BaseExpandablePanel.scss';
 
@@ -28,6 +29,8 @@ type BaseExpandablePanelProps = Omit<
    * @default false
    */
   unmountOnClose?: boolean;
+  /** Gjør tittelen til en overskrift på dette nivået, uten å endre utseendet. Velg nivået som passer i overskriftsstrukturen på siden. Uten headingLevel er tittelen ikke en overskrift. */
+  headingLevel?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 };
 export const BaseExpandablePanel = React.forwardRef<
   HTMLDivElement,
@@ -44,6 +47,7 @@ export const BaseExpandablePanel = React.forwardRef<
       contentStyle,
       disableAnimation,
       unmountOnClose = false,
+      headingLevel,
       ...rest
     },
     ref,
@@ -55,23 +59,28 @@ export const BaseExpandablePanel = React.forwardRef<
           'eds-expandable-panel--disable-animation': disableAnimation,
         })}
       >
-        <button
-          type="button"
-          className="eds-expandable-panel__trigger"
-          onClick={onToggle}
-          aria-expanded={open}
-          aria-controls={open || !unmountOnClose ? id : undefined}
-          {...rest}
+        <TriggerHeading
+          level={headingLevel}
+          className="eds-expandable-panel__heading"
         >
-          <span className="eds-expandable-panel__grid">
-            <Heading5 margin="none" as="span">
-              {title}
-            </Heading5>
-            <span className="eds-expandable-panel__icon-container">
-              <ExpandArrow open={open} />
+          <button
+            type="button"
+            className="eds-expandable-panel__trigger"
+            onClick={onToggle}
+            aria-expanded={open}
+            aria-controls={open || !unmountOnClose ? id : undefined}
+            {...rest}
+          >
+            <span className="eds-expandable-panel__grid">
+              <Heading5 margin="none" as="span">
+                {title}
+              </Heading5>
+              <span className="eds-expandable-panel__icon-container">
+                <ExpandArrow open={open} />
+              </span>
             </span>
-          </span>
-        </button>
+          </button>
+        </TriggerHeading>
         <BaseExpand
           className="eds-expandable-panel__content"
           id={id}

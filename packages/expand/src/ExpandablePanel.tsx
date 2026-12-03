@@ -25,6 +25,8 @@ export type ExpandablePanelProps = Omit<
    * @default false
    */
   unmountOnClose?: boolean;
+  /** Gjør tittelen til en overskrift på dette nivået, uten å endre utseendet. Velg nivået som passer i overskriftsstrukturen på siden. Uten headingLevel er tittelen ikke en overskrift. */
+  headingLevel?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 };
 export const ExpandablePanel = React.forwardRef<
   HTMLDivElement,

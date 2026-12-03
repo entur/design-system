@@ -114,6 +114,24 @@ Component-specific checklists and code examples. The component handles interacti
 
 ---
 
+## Accordions and expandable panels
+
+- [ ] When the title of an `AccordionItem`, `ExpandablePanel` or `ExpandableText` names a section of the page, set `headingLevel` so screen reader users find it in the heading list
+- [ ] Choose the level from the page outline: one level below the heading the component is in. The level does not change how the title looks
+- [ ] Leave `headingLevel` out when the title is a control and not a section title, such as "Vis filtre"
+- [ ] On `ExpandableText` used as a control, also set `titleElement="Paragraph"` or `"SubParagraph"`. Without `headingLevel`, the default `titleElement="Heading5"` renders an `<h5>` inside the button
+
+```tsx
+// Good — the items are sections under an h2, so their titles are h3
+<Heading2>Om reisen</Heading2>
+<Accordion headingLevel="h3">
+  <AccordionItem title="Bagasje">…</AccordionItem>
+  <AccordionItem title="Refusjon">…</AccordionItem>
+</Accordion>
+```
+
+---
+
 ## Tables
 
 - [ ] Use `<caption>` or `aria-label` on `<Table>` to describe the data

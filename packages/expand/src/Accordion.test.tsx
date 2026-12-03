@@ -1,6 +1,7 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
-import { Accordion, AccordionItem } from '.';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import { Accordion, AccordionItem, useAccordion } from '.';
 import {
   runAllTimers,
   setupUserWithFakeTimers,
@@ -13,6 +14,7 @@ import {
 } from '../../../tests/jest/disclosure';
 
 useFakeTimersInSuite();
+expect.extend(toHaveNoViolations);
 
 test('renders a single accordion item', async () => {
   const user = setupUserWithFakeTimers();
@@ -320,4 +322,69 @@ test('AccordionItem splits consumer props between the panel and its trigger', ()
   const trigger = screen.getByRole('button', { name: 'Trains' });
   expect(trigger).toHaveAttribute('data-consumer', 'value');
   expect(getControlledElement(trigger)).toHaveStyle({ marginTop: '7px' });
+});
+
+test('Accordion headingLevel makes every item title a heading, and an item can override it', () => {
+  render(
+    <Accordion headingLevel="h3">
+      <AccordionItem title="Trains">Trains go choo choo</AccordionItem>
+      <AccordionItem title="Boats" headingLevel="h4">
+        Boats go toot toot
+      </AccordionItem>
+    </Accordion>,
+  );
+  const trains = screen.getByRole('heading', { level: 3, name: 'Trains' });
+  expect(trains).toHaveClass('eds-expandable-panel__heading');
+  expect(trains).toContainElement(
+    screen.getByRole('button', { name: 'Trains' }),
+  );
+  expect(
+    screen.getByRole('heading', { level: 4, name: 'Boats' }),
+  ).toContainElement(screen.getByRole('button', { name: 'Boats' }));
+});
+
+test('renders no headings when no headingLevel is set', () => {
+  render(
+    <Accordion>
+      <AccordionItem title="Trains">Trains go choo choo</AccordionItem>
+    </Accordion>,
+  );
+  expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+});
+
+const HeadingLevelProbe = () => {
+  const { headingLevel } = useAccordion({ id: 'probe' });
+  return <span>{headingLevel ?? 'none'}</span>;
+};
+
+test('useAccordion returns the headingLevel of the Accordion', () => {
+  const { rerender } = render(
+    <Accordion headingLevel="h3">
+      <HeadingLevelProbe />
+    </Accordion>,
+  );
+  expect(screen.getByText('h3')).toBeInTheDocument();
+  rerender(
+    <Accordion>
+      <HeadingLevelProbe />
+    </Accordion>,
+  );
+  expect(screen.getByText('none')).toBeInTheDocument();
+});
+
+describe('with real timers, because axe waits on setTimeout', () => {
+  beforeAll(() => jest.useRealTimers());
+  afterAll(() => jest.useFakeTimers());
+
+  test('Accordion with headingLevel has no axe violations', async () => {
+    const { container } = render(
+      <Accordion headingLevel="h2" defaultOpenId="trains">
+        <AccordionItem id="trains" title="Trains">
+          Trains go choo choo
+        </AccordionItem>
+        <AccordionItem title="Boats">Boats go toot toot</AccordionItem>
+      </Accordion>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
 });
