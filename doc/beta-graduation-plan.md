@@ -28,8 +28,10 @@ Scanner data from 2026-12-02 (130 repos scanned):
 
 1. **New typography in the main entry.** In 4.0.0, the main entry of `@entur/typography`
    exports only the new typography.
-2. **All legacy typography moves to `@entur/typography/legacy`,** shared names included. Every
-   export is `@deprecated`.
+2. **All legacy typography moves to `@entur/typography/legacy`,** shared names included.
+   - Nothing is deprecated in 3.x: there is no stable replacement yet. The 3.3 changelog
+     announces that the main entry's legacy exports are removed in 4.0.0.
+   - In 4.0, every `/legacy` export becomes `@deprecated`, pointing to `Heading` and `Text`.
    - `/legacy` ships first, in 3.x, without breaking anything. Consumers can do the
      find-and-replace before 4.0 exists.
    - `/legacy` is documented only in the migration guide and the skill.
@@ -95,8 +97,8 @@ Chained PRs, one commit per package.
   `/legacy` re-exports the main entry: one copy of code and CSS. `vite.utils.ts` keeps
   `src/legacy/**` out of the main entry's types.
 - **Exports.** `./legacy` and `"./dist/legacy": null`.
-- **Deprecation.** `@deprecated` must reach consumers. Use `export const X = _X` and type
-  aliases, not `export *`.
+- **No deprecation yet.** `/legacy` re-exports the main entry by name, with no `@deprecated`
+  notes. The commit has a `DEPRECATED` footer for the main entry's removal in 4.0.0.
 - **Verify.** Use a scratch app with Vite and Jest 29.
 - **Commit.** `feat(typography): …`, telling consumers they can move legacy imports to
   `/legacy` now.
@@ -144,6 +146,9 @@ Steps marked **non-blocking** run in parallel or after the release. They never h
 
 - **Move the files.** Legacy `src/*.tsx` moves to `src/legacy/`, and `src/beta/*` moves to
   `src/`. `/beta` becomes a `@deprecated` re-export.
+- **Deprecate `/legacy`.** Mark every export `@deprecated`, naming its replacement in the new
+  typography. Use `export const X = _X` and type aliases, not `export *`, so the note
+  reaches consumers.
 - **One stylesheet with both new and legacy CSS** while `/legacy` exists. It covers
   `./styles`, `./dist/styles.css`, `./styles/no-base-tokens`,
   `./dist/styles.no-base-tokens.css` and `./beta/styles`.

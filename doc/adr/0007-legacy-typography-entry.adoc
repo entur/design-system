@@ -25,7 +25,11 @@ so they have to keep working through the switch.
 
 == Decision
 * All legacy typography gets its own entry, `@entur/typography/legacy`, shared
-  names included. Every export there is `@deprecated`.
+  names included.
+* Nothing is deprecated in the minor, since there is no stable replacement
+  yet. Its changelog announces that the main entry's legacy exports are
+  removed in the next major. From that major, every `/legacy` export is
+  `@deprecated` and points to the new typography in the main entry.
 * `/legacy` ships first in a minor, next to the unchanged main entry. Since
   everything in the main entry is legacy before the switch, consumers can move
   with one find-and-replace and no visual change.
@@ -60,7 +64,10 @@ keeping both under different names.
 * Every repo using legacy typography has to touch its imports, also those that
   don't plan to migrate yet. About 3.5 times as many files change as when only
   the five shared names move.
-* `/legacy` still shows up in auto-import suggestions, marked deprecated.
+* `/legacy` still shows up in auto-import suggestions, marked deprecated
+  from the major on.
+* Before the major, nothing in the editor warns a team that the main entry's
+  legacy exports will go. The changelog and the announcement carry that.
 * Both generations ship in the same stylesheet until `/legacy` is removed.
 * Repos with Jest below 28 can't run tests that render our components.
 
