@@ -9,7 +9,7 @@ export default BetaPromotionPage;
 
 export const Head = () => (
   <SEO
-    title="Ny typografi og komponenter ut av beta"
+    title="Ny typografi ut av beta, og ingen 0.x-pakker"
     pathname="/beta-promotering"
   >
     <meta name="robots" content="noindex" />

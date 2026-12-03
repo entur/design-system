@@ -199,38 +199,6 @@ export const phases: Phase[] = [
     ],
   },
   {
-    id: 'egen-oppgave',
-    title: 'Egen oppgave – Flex, Grid og Footer ut av beta',
-    summary:
-      'Mindre versjon som kan tas når som helst, og som ikke holder igjen typografien. Lite brukt: Flex i 4 repoer, Grid i 3, Footer i 2.',
-    steps: [
-      {
-        id: 'a3',
-        title: 'Flex, Grid og Footer ut av beta',
-        description:
-          'De flyttes til hovedinngangen i @entur/layout og @entur/menu. /beta virker fortsatt.',
-        roles: ['utvikling', 'design'],
-        status: 'ikke-startet',
-      },
-      {
-        id: 'f3',
-        title: 'Footer i Figma',
-        description:
-          'Fjerne beta-merket i Figma, hvis den har det. Flex og Grid har ingen egen komponent i Figma.',
-        roles: ['design'],
-        status: 'ikke-startet',
-      },
-      {
-        id: 'b3',
-        title: '@entur/grid avvikles',
-        description:
-          'Pakken fjernes fra repoet og merkes som avviklet på npm. Bruk Grid fra @entur/layout.',
-        roles: ['utvikling'],
-        status: 'ikke-startet',
-      },
-    ],
-  },
-  {
     id: 'etterpa',
     title: 'Etterpå',
     summary: 'Egne oppgaver etter 4.0.',
@@ -317,8 +285,8 @@ export const decisions: Decision[] = [
     },
   },
   {
-    title: 'Flex, Grid og Footer er en egen oppgave',
-    why: 'Det er en mindre versjon uten 0.x-pakker, så den trenger ikke holde igjen typografien.',
+    title: 'Ingen andre betaer i denne runden',
+    why: 'Flex, Grid og Footer trenger ingen hovedversjon og påvirker ingen 0.x-pakke, så de kan tas når som helst.',
   },
   {
     title: 'Ingen pakker på 0.x',
@@ -397,7 +365,6 @@ export const roleInfo: RoleInfo[] = [
     points: [
       'Fjerne «Beta» fra navn på komponenter, sider og variabelfilen før 4.0.',
       'Publisere Tokens-Component, typografivariablene og UI Beta, og godta oppdateringene i UI-biblioteket.',
-      'Egen oppgave senere: fjerne beta-merket fra Footer i Figma hvis den har det. Flex og Grid finnes ikke i Figma.',
       'Etter 4.0: bestemme margene inne i komponentene våre når de migreres.',
     ],
   },
