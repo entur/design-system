@@ -62,7 +62,7 @@ export const BetaPromotion = () => {
       <TextContainer as="header">
         <Text variant="overline">Internt for designsystemteamet</Text>
         <Heading as="h1" variant="title-1">
-          Ny typografi og komponenter ut av beta
+          Ny typografi ut av beta, og ingen 0.x-pakker
         </Heading>
         <Text variant="leading">
           Oversikt over hva vi skal gjøre, i hvilken rekkefølge, og hvor vi
