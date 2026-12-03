@@ -9,6 +9,7 @@ const CUSTOM_LAYOUT_PAGES = [
   '/',
   '/stand',
   '/ressurser/innsikt/brukerundersokelse',
+  '/beta-promotering',
 ];
 
 /** Shared by gatsby-ssr and gatsby-browser so the two cannot drift apart.
