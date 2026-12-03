@@ -85,4 +85,16 @@ What other options were considered and why were they rejected?
 |5
 |xref:0005-public-interface.adoc[What counts as a breaking change]
 |Accepted
+
+|6
+|xref:0006-beta-graduation.adoc[How a beta component graduates]
+|Accepted
+
+|7
+|xref:0007-legacy-typography-entry.adoc[The legacy typography moves to a `/legacy` entry]
+|Accepted
+
+|8
+|xref:0008-no-zero-major.adoc[Packages are published from 1.0.0, never on 0.x]
+|Accepted
 |===
