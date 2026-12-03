@@ -91,7 +91,9 @@ Chained PRs, one commit per package.
 
 - **New entry.** Add `src/legacy/index.tsx`, which re-exports the legacy components. The main
   entry is unchanged in 3.x.
-- **Build.** Build `/legacy` like `/beta` (`vite.config.beta.ts`, `vite.utils.ts:41`).
+- **Build.** A separate `vite.config.legacy.ts` that keeps the package's own name external, so
+  `/legacy` re-exports the main entry: one copy of code and CSS. `vite.utils.ts` keeps
+  `src/legacy/**` out of the main entry's types.
 - **Exports.** `./legacy` and `"./dist/legacy": null`.
 - **Deprecation.** `@deprecated` must reach consumers. Use `export const X = _X` and type
   aliases, not `export *`.
@@ -106,6 +108,8 @@ Chained PRs, one commit per package.
   `Pagination.tsx:6`.
 - datepicker has no typography import in `src`. Remove the unused dependency in its own
   commit.
+- Add a `start:legacy` watch script. `yarn start` empties `dist`, which removes
+  `dist/legacy` while the docs site imports from it.
 
 ### A3. Docs site and code playground on `/legacy`
 
@@ -148,7 +152,7 @@ Steps marked **non-blocking** run in parallel or after the release. They never h
     block.
   - Keep `--eds-typography` set, because `warnAboutMissingStyles` reads it.
   - Make the CSS self-contained (`beta/index.tsx:7-8`).
-- **Paths.** Keep `./fonts/*` and `./dist/*`.
+- **Paths.** Keep `./fonts/*`, `./dist/styles.css` and `./dist/styles.no-base-tokens.css`.
 - **Cleanup.** Remove `@beta Experimental`. `lint:styles` covers only the new SCSS.
 - **menu.** `src/beta/Footer/Footer.tsx:4` imports `Link` from `/beta`; switch it to the main
   entry.

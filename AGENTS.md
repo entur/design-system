@@ -92,6 +92,7 @@ package.json
 - **Internal exports:** A building block only other `@entur/*` packages use starts its JSDoc with `Internal: only for @entur/* packages, no semver guarantee.` Don't use `@internal` for it: `stripInternal` hides it from our other packages too ([ADR 3](doc/adr/0003-internal-exports.adoc))
 - **Skill links:** Skill files link to each other with relative paths only, never to a branch on GitHub or to `llms-full.txt`. After a merge that changes `skills/`, move the `entur-linje` pin in entur/ai ([ADR 4](doc/adr/0004-skills-pinned-plugin.adoc))
 - **Beta graduation:** A graduating component moves out of `src/beta/` into the main entry, and `/beta` keeps it as a `@deprecated` re-export until the next major ([ADR 6](doc/adr/0006-beta-graduation.adoc))
+- **Legacy typography:** Our packages and apps import the old typography components from `@entur/typography/legacy`, never from the main entry ([ADR 7](doc/adr/0007-legacy-typography-entry.adoc))
 - **No 0.x versions:** Packages are published from 1.0.0. Put unstable components in the `/beta` entry instead of a 0.x version ([ADR 8](doc/adr/0008-no-zero-major.adoc))
 - **Prop unions stay inline:** Write literal unions directly in the props type. `react-docgen-typescript` does not expand named aliases, so the props table on the docs site would show the alias name instead of the values. Derive the alias from the props type afterwards: `type TagVariant = NonNullable<TagOwnProps['variant']>`
 
