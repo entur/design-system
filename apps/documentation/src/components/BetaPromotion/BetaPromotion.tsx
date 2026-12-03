@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { CopyableText } from '@entur/alert';
 import { ChoiceChip, ChoiceChipGroup } from '@entur/chip';
 import { Tag, TagVariant } from '@entur/layout';
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@entur/tab';
@@ -33,8 +32,9 @@ import {
   roleLabels,
   Status,
   statusLabels,
-  upgradeStep1,
-  upgradeStep2,
+  consumerExperience,
+  legacyImport,
+  newImport,
   versions,
 } from './content';
 
@@ -61,15 +61,14 @@ export const BetaPromotion = () => {
   return (
     <main className="beta-promotion">
       <TextContainer as="header">
-        <Text variant="overline">Plan for designsystemet</Text>
+        <Text variant="overline">Internt for designsystemteamet</Text>
         <Heading as="h1" variant="title-1">
           Ny typografi og komponenter ut av beta
         </Heading>
         <Text variant="leading">
-          Den nye typografien blir standard i @entur/typography 4.0. Flex, Grid
-          og Footer går ut av beta, og ingen pakker blir værende på 0.x. Gammel
-          typografi flytter til en egen inngang, så team kan oppgradere først og
-          migrere i sitt eget tempo.
+          Oversikt over hva vi skal gjøre, i hvilken rekkefølge, og hvor vi
+          står. Den nye typografien blir standard i @entur/typography 4.0, Flex,
+          Grid og Footer går ut av beta, og ingen pakker blir værende på 0.x.
         </Text>
         <Text variant="caption">
           Sist oppdatert {lastUpdated}.{' '}
@@ -81,7 +80,7 @@ export const BetaPromotion = () => {
 
       <section aria-labelledby="hva-betyr-det">
         <Heading as="h2" id="hva-betyr-det">
-          Hva betyr det for deg?
+          Hva gjør vi?
         </Heading>
         <Tabs>
           <TabList aria-label="Velg rolle">
@@ -92,6 +91,9 @@ export const BetaPromotion = () => {
           <TabPanels>
             {roleInfo.map(info => (
               <TabPanel key={info.role}>
+                <Text>
+                  <strong>Neste steg:</strong> {info.next}
+                </Text>
                 <UnorderedList>
                   {info.points.map(point => (
                     <ListItem key={point}>{point}</ListItem>
@@ -178,20 +180,31 @@ export const BetaPromotion = () => {
         })}
       </section>
 
-      <TextContainer as="section" aria-labelledby="oppgradering">
-        <Heading as="h2" id="oppgradering">
-          Slik oppgraderer team
+      <TextContainer as="section" aria-labelledby="konsumentene">
+        <Heading as="h2" id="konsumentene">
+          Hva konsumentene opplever
         </Heading>
         <Text>
-          Steg 1 kan gjøres så snart fase A er sluppet. Det er et søk-og-erstatt
-          som ikke endrer noe visuelt:
+          Slik skal det føles for team som bruker designsystemet. Hvis et steg
+          gjør det vanskeligere enn dette, må vi justere planen.
         </Text>
-        <CopyableText>{upgradeStep1}</CopyableText>
+        <UnorderedList>
+          {consumerExperience.map(point => (
+            <ListItem key={point}>{point}</ListItem>
+          ))}
+        </UnorderedList>
         <Text>
-          Steg 2 er å ta i bruk ny typografi, én mappe eller skjerm om gangen.
-          Migreringsskillen gjør det meste:
+          Gammel typografi etter fase A:{' '}
+          <Text variant="code" as="code">
+            {legacyImport}
+          </Text>
         </Text>
-        <CopyableText>{upgradeStep2}</CopyableText>
+        <Text>
+          Ny typografi etter 4.0:{' '}
+          <Text variant="code" as="code">
+            {newImport}
+          </Text>
+        </Text>
         <Heading as="h3" variant="subtitle-1">
           Versjoner
         </Heading>

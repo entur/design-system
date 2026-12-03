@@ -349,10 +349,9 @@ export const versions: VersionRow[] = [
   { phase: 'B', packages: 'grid', version: 'Avvikles' },
 ];
 
-export const upgradeStep1 =
+export const legacyImport =
   "import { Heading1, Paragraph } from '@entur/typography/legacy';";
-export const upgradeStep2 =
-  "import { Heading, Text } from '@entur/typography';";
+export const newImport = "import { Heading, Text } from '@entur/typography';";
 
 export type Fact = { value: string; label: string };
 
@@ -368,36 +367,47 @@ export const facts: Fact[] = [
   { value: '19', label: 'repoer bruker allerede en /beta-inngang' },
 ];
 
-export type RoleInfo = { role: Role; points: string[] };
+export type RoleInfo = { role: Role; next: string; points: string[] };
 
 export const roleInfo: RoleInfo[] = [
   {
     role: 'utvikling',
+    next: 'Avklare hvordan vi slipper 1.0.0 (B0), og lage /legacy i @entur/typography 3.3 (A1).',
     points: [
-      'Fase A: bytt importene til @entur/typography/legacy, eller bruk migreringsskillens «bare oppgrader». Ingenting endrer seg visuelt.',
-      'Fase B: oppgrader alle @entur/*-pakker samtidig. Importer fra /legacy virker fortsatt.',
-      'Tester må kjøre på Jest 28 eller nyere, eller Vitest.',
-      'Migrer til ny typografi én mappe eller skjerm om gangen.',
+      'Fase A: /legacy-inngangen, våre egne komponenter over på /legacy, Flex, Grid og Footer ut av beta, og to nye moduser i migreringsskillen.',
+      'Fase B: hovedinngangen bytter til ny typografi, sju pakker til 1.0.0, @entur/grid fjernes, og skanneren og skillsene oppdateres.',
+      'Alt verifiseres lokalt med pakkede tarballer og to ekte repoer før vi slipper.',
+      'Den tekniske planen med filer og rekkefølge ligger i repoet.',
     ],
   },
   {
     role: 'design',
+    next: 'Gå gjennom Figma-stegene og godkjenne hver endring.',
     points: [
-      'Ny typografi er standard i Figma og i kode fra 4.0.',
-      '«Beta» fjernes fra komponent- og sidenavn i Figma før lanseringen.',
-      'Flex, Grid og Footer går ut av beta.',
-      'Margene inne i komponentene våre trenger en beslutning når de migreres.',
+      'Fjerne «Beta» fra navn på komponenter, sider og variabelfilen før 4.0.',
+      'Publisere Tokens-Component, typografivariablene og UI Beta, og godta oppdateringene i UI-biblioteket.',
+      'Fjerne beta-merket fra Flex, Grid og Footer i Figma hvis de har det.',
+      'Etter 4.0: bestemme margene inne i komponentene våre når de migreres.',
     ],
   },
   {
     role: 'produkt',
+    next: 'Avtale datoer for fase A og 4.0, så Slack-varselet kan si når.',
     points: [
       'To lanseringer: fase A uten brudd, så fase B med nye hovedversjoner.',
-      'Teamene får varsel på Slack ved fase A og ved 4.0.',
-      'Oppgraderingen er mekanisk, og migreringen kan tas i små biter.',
-      'Vi følger bruken av /legacy i skanneren og fjerner den etter bruk eller dato.',
+      'Varsel på Slack ved fase A og ved 4.0. Vi skriver utkastene.',
+      'Kontakte team med egne CSS-overstyringer etter 4.0.',
+      'Følge bruken av /legacy i skanneren. Den fjernes når høyst fem aktive repoer bruker den, eller etter tolv måneder.',
     ],
   },
+];
+
+export const consumerExperience: string[] = [
+  'Fase A: ingenting brytes. Team kan bytte importene til /legacy med ett søk-og-erstatt, uten synlig endring.',
+  'Fase B: team som har byttet til /legacy, oppgraderer til 4.0 uten flere kodeendringer. Team på /beta merker ingenting.',
+  'Team som ikke har byttet, må gjøre søk-og-erstatt når de oppgraderer. Migreringsskillen gjør det.',
+  'Tester må kjøre på Jest 28 eller nyere, eller Vitest.',
+  'Migreringen til ny typografi kan tas én mappe eller skjerm om gangen.',
 ];
 
 export type OpenQuestion = { title: string; body: string };
