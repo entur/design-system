@@ -10910,15 +10910,15 @@
           },
           {
             "name": "Components/modal/Modal/Contrast/Border",
-            "value": "#ffffff00",
-            "var": "Stroke/Colorless",
-            "rootAlias": "White/Alpha-0"
+            "value": "#81828f",
+            "var": "Stroke/DarkAlt",
+            "rootAlias": "Ebony/50"
           },
           {
             "name": "Components/modal/Modal/Contrast/Fill",
-            "value": "#464755",
-            "var": "Fill/Background/Overlay/SolidAlt",
-            "rootAlias": "Ebony/75"
+            "value": "#212233",
+            "var": "Fill/Background/Contrast/Dark",
+            "rootAlias": "Ebony/90"
           },
           {
             "name": "Components/modal/Modal/Contrast/Icon",
@@ -10934,15 +10934,15 @@
           },
           {
             "name": "Components/modal/Modal/Standard/Border",
-            "value": "#ffffff00",
-            "var": "Stroke/Colorless",
-            "rootAlias": "White/Alpha-0"
+            "value": "#81828f",
+            "var": "Stroke/DarkAlt",
+            "rootAlias": "Ebony/50"
           },
           {
             "name": "Components/modal/Modal/Standard/Fill",
-            "value": "#464755",
-            "var": "Fill/Background/Overlay/SolidAlt",
-            "rootAlias": "Ebony/75"
+            "value": "#212233",
+            "var": "Fill/Background/Contrast/Dark",
+            "rootAlias": "Ebony/90"
           },
           {
             "name": "Components/modal/Modal/Standard/Icon",
