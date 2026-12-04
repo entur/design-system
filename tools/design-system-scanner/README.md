@@ -202,12 +202,7 @@ usage is analysed in BigQuery.
 
 ## Infrastructure setup
 
-Before the full pipeline can run, the following must be in place:
-
-1. **GitHub App** (`SCANNER_GITHUB_APP`) — for reading code and repo metadata across the org. Requires org admin approval.
-2. **BigQuery dataset** (`ent-edsscan-prd.design_system_scanner`) — provisioned in the infrastructure repo.
-3. **WIF authentication** — already configured via `.entur/github-design-system.yaml`. Vars `CI_WORKLOAD_IDENTITY_PROVIDER` and `CI_SERVICE_ACCOUNT` must be set in the `prd` GitHub Environment.
-4. **Slack** (`SLACK_INTERNAL_CHANNEL_ID`) — bot must be invited to the channel for failure notifications.
+The scheduled pipeline and its infrastructure live in the private `entur/design-system-infrastructure` repo.
 
 ## Catalog
 
