@@ -80,9 +80,9 @@ What is public and what is breaking is decided in
   default, never hardcoded.
 - Commit type matches consumer impact: `fix`/`feat` only for `packages/` and
   `skills/`, and their message says accurately what consumers get.
-- In commits that land in the changelog (`fix`, `feat`, breaking changes),
-  flag lines a later commit in the same PR removes or rewrites; squash them.
-  Build, config, tooling and docs-site commits are exempt.
+- Commits are folded or kept granular as "Changelogs" and "Commit
+  Conventions" in `AGENTS.md` say. Flag changelog commits that a later commit
+  in the same PR removes or rewrites.
 
 ## Consistency with the library
 

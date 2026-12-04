@@ -184,6 +184,7 @@ optional BREAKING CHANGE: and DEPRECATED: footers
 - **Descriptions for `feat` and `fix`**: These end up in the changelog and are read by consumers. Keep them **consumer-focused** — explain what the change means for them and how to use it. Avoid internal technical details.
 - **The longer description also lands in `CHANGELOG.md`**, indented under the entry, so write it for consumers too. Metadata trailers (`AI-assistant`, `Co-authored-by`, `Signed-off-by`, …) are stripped out.
 - **Scopes with a `beta` segment get their own changelog sections** ("Features (beta)", "Bug Fixes (beta)", …), placed after the stable ones, so getting the scope right keeps beta changes out of the stable list.
+- **Keep history granular.** One commit per logical step, so `git log` and `git blame` show how a change came about. Don't squash or rewrite `chore`, `refactor`, `test` or docs-site commits to tidy the history. Commits that land in the changelog are the exception, see [Changelogs](#changelogs).
 
 Branch naming: start with Jira issue ID, e.g. `ETU-38373-branch-name`.
 
@@ -204,6 +205,7 @@ The changelogs follow [Entur's changelog guidelines](https://entur.github.io/api
 - **The changelog lists what needs action first**: "BREAKING CHANGES", then "Deprecations", then fixes and features. That order comes from the preset; no need to put them first in the commit.
 - **Fixing a bug, say when it was introduced** if you know: "since 9.1.0".
 - **A published entry is never corrected by hand.** If it can mislead consumers, such as a wrong removal version or a missing breaking change, correct it in a new commit whose description links the version it corrects.
+- **Fold changelog commits before merge.** While changelogs are generated from commits, a `feat`, `fix` or breaking change says only what ships: never add something in one commit and remove or rewrite it in a later one in the same PR. Everything else stays granular, see [Commit Conventions](#commit-conventions).
 
 ### AI Attribution
 
