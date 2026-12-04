@@ -124,7 +124,10 @@ components before judging a change on its own.
 ## Accessibility
 
 Read [doc/accessibility-review-notes.adoc](../../../doc/accessibility-review-notes.adoc)
-first; don't repeat a finding it lists as not an error.
+first; don't repeat a finding it lists as not an error. For a new or changed
+interactive component, check keys and screen reader output against its row in
+[doc/accessibility-component-checks.adoc](../../../doc/accessibility-component-checks.adoc).
+A finding based only on that file is a recommendation, not a WCAG error.
 
 - No ARIA is better than wrong ARIA: flag ARIA that duplicates native
   semantics (`aria-disabled` next to `disabled`), empty `aria-label`, stray

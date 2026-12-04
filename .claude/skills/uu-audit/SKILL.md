@@ -67,6 +67,7 @@ Read these first; they override general knowledge:
 - [.github/skills/code-review/SKILL.md](../../../.github/skills/code-review/SKILL.md), section "Accessibility"
 - [.github/instructions/scss.instructions.md](../../../.github/instructions/scss.instructions.md) and [tests.instructions.md](../../../.github/instructions/tests.instructions.md)
 - [doc/accessibility-review-notes.adoc](../../../doc/accessibility-review-notes.adoc): what earlier reviews got wrong. Don't report a finding it lists as not an error.
+- [doc/accessibility-component-checks.adoc](../../../doc/accessibility-component-checks.adoc): the keys, gestures and screen reader output to expect per component, from MagentaA11y at a pinned commit. A finding based only on it is _Anbefaling_.
 - [AGENTS.md](../../../AGENTS.md) and the ADRs in [doc/adr/](../../../doc/adr/README.adoc): code that follows a recorded decision is not a finding.
 
 Entur rules that lead to findings in code. Each is a lead until the browser confirms it:
@@ -159,8 +160,8 @@ If the run still can't finish, audit fewer packages per session and say which ar
 **Scenarios:**
 
 - **Automated rules:** axe – inject the latest `axe-core` from a scratch install in `$TMPDIR/uu-audit-tools/` (add the folder to the manifest), not the repo's own copy, which is too old and reports false combobox errors – in light, dark and contrast mode. Axe catches a minority of issues; a clean run proves little.
-- **Keyboard-only user:** reach every control with Tab and Shift+Tab, operate it with Enter, Space, arrows and Escape, as its role expects. Record the focus sequence. Check focus order, a visible focus indicator (compare computed styles focused and unfocused), no keyboard trap, focus returned after close, focus not hidden behind sticky content (2.4.11).
-- **Screen reader user:** compare the accessibility tree (`locator.ariaSnapshot()`) with what the user should hear – role, name, state, description. Where the tree can't show what is spoken, run [`@guidepup/virtual-screen-reader`](https://www.npmjs.com/package/@guidepup/virtual-screen-reader) from the same scratch install in `$TMPDIR/uu-audit-tools/` (it is not a dependency) through the interaction and record what it speaks. Watch live regions with a `MutationObserver` to see what is announced on errors and updates.
+- **Keyboard-only user:** reach every control with Tab and Shift+Tab, operate it with Enter, Space, arrows and Escape, as its role expects and as [the component checks](../../../doc/accessibility-component-checks.adoc) list for its type. Record the focus sequence. Check focus order, a visible focus indicator (compare computed styles focused and unfocused), no keyboard trap, focus returned after close, focus not hidden behind sticky content (2.4.11).
+- **Screen reader user:** compare the accessibility tree (`locator.ariaSnapshot()`) with what the user should hear – role, name, state, description, as the component checks list them. Where the tree can't show what is spoken, run [`@guidepup/virtual-screen-reader`](https://www.npmjs.com/package/@guidepup/virtual-screen-reader) from the same scratch install in `$TMPDIR/uu-audit-tools/` (it is not a dependency) through the interaction and record what it speaks. Watch live regions with a `MutationObserver` to see what is announced on errors and updates.
 - **Low vision:** 400 % zoom (320 CSS px wide) without horizontal scroll, 200 % text size, text spacing override (1.4.12), computed contrast of text and UI against the real background, `forced-colors: active`, `prefers-contrast: more`.
 - **Colour vision deficiency:** in Chromium, emulate deuteranopia, protanopia and achromatopsia with CDP `Emulation.setEmulatedVisionDeficiency`, and check that each state is still distinguishable.
 - **Motion sensitivity:** `prefers-reduced-motion: reduce` stops or shortens every animation and transition.
@@ -179,7 +180,7 @@ Make every finding that needs a person quick to confirm, for a tester who has no
    - a heading with the component and what is tested;
    - the screen reader and browser to use;
    - numbered steps, one action each: «1. Tab til feltet. 2. Trykk Enter. 3. Lytt.»;
-   - **Forventet:** what the tester should hear or see when it works, and **Feil hvis:** what counts as the error;
+   - **Forventet:** what the tester should hear or see when it works (take it from the component checks where they cover the component), and **Feil hvis:** what counts as the error;
    - the component itself, set up to show the problem.
 3. **Make the link:** `<sandbox>/preview/#?code=` plus `compressToEncodedURIComponent(JSON.stringify({ code }))` from the repo's `lz-string`. Keep the code after `#`: the site rejects URLs over about 8,000 characters, but the part after `#` never reaches the server. A scenario is usually under 1,000 characters; split one that grows past 8,000. Open each link once to check that it renders.
 4. **In round 2, if a finding is _Kunne ikke teste_ or the developer wants the testing shared, draft one Jira Task:** «Manuell UU-testing T<n> <år>», Forelder ETU-31701, no `WCAG-*` labels. The description lists each scenario with its link, steps and expected result, so the testing can be shared and done on other machines – NVDA on Windows, VoiceOver or TalkBack on a phone.
