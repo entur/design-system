@@ -54,8 +54,8 @@ What is public and what is breaking is decided in
 - Possibly breaking: a visual change that can lower contrast (text, icons,
   borders, focus), shift layout around the component (size, spacing, line
   height) or change what a colour, icon or variant means. Check that the PR
-  ticks "Visuell endring" and gives a verdict with a reason under "Breaking
-  changes". Flag it if the verdict is missing, or if the reason does not hold.
+  ticks "Visuell endring" and gives a verdict with a reason under
+  "Konsekvenser for konsumenter". Flag it if the verdict is missing, or if the reason does not hold.
 - Vague footers: flag a `BREAKING CHANGE` that says "might", "some" or
   "structural changes" instead of naming the element and the action.
 - Beta components (`*/beta/*`, scope `package/beta/component`) may break in a

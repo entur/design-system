@@ -6,7 +6,7 @@ description: Patch open Dependabot/CVE alerts via Yarn 4 resolutions without bre
 # Fix Security Vulnerabilities
 
 Fix open security vulnerabilities reported by Dependabot / GitHub Advisory
-Database in this repo. Patch as many CVEs as possible *without* breaking
+Database in this repo. Patch as many CVEs as possible _without_ breaking
 changes to consumers of the published `@entur/*` packages.
 
 ## Context
@@ -18,14 +18,17 @@ changes to consumers of the published `@entur/*` packages.
 ## Investigation
 
 1. List open Dependabot alerts via GitHub API:
+
    ```bash
    gh api repos/entur/design-system/dependabot/alerts \
      --jq '.[] | select(.state=="open") | {number, severity: .security_advisory.severity, package: .security_vulnerability.package.name, patched: .security_vulnerability.first_patched_version.identifier, summary: .security_advisory.summary}'
    ```
+
    Cross-reference with `gh api repos/entur/design-system/dependabot/alerts --paginate`
    if there are many.
 
 2. For each vulnerable package, determine:
+
    - **Direct dep in `packages/*/package.json`?** → prefer a real version bump in
      that package's `package.json`.
    - **Transitive/dev-only dep?** → prefer a `resolutions` override in root
@@ -33,9 +36,11 @@ changes to consumers of the published `@entur/*` packages.
    - Find the lowest patched version per the advisory.
 
 3. Check which ranges the vulnerable package appears under in the lockfile:
+
    ```bash
    yarn why <package-name>
    ```
+
    Each distinct semver range may need its own resolution entry.
 
 4. For each vulnerability you cannot fix, document: the blocker (e.g. major
@@ -67,7 +72,7 @@ only when every instance should resolve to the same version.
 1. Add or update entries in the `resolutions` field of root `package.json`.
    Group by package name, ordered alphabetically, matching existing style.
 2. If a resolution crosses a major version boundary (e.g. `serialize-javascript
-   ^5 → 7`), verify API compatibility for actual call sites in this repo.
+^5 → 7`), verify API compatibility for actual call sites in this repo.
    Note the verification in the PR body.
 3. If Yarn rejects a package due to age-gating, install with:
    ```bash
@@ -107,30 +112,46 @@ Run these in order:
 Write in Norwegian. Follow the repo's PR template exactly. Use these sections:
 
 ### 💡 Hvorfor?
+
 List CVEs being fixed, grouped by severity. Reference GitHub Advisory IDs
 (GHSA-xxxx) when available.
 
 ### 🔧 Hvordan?
+
 Structure as:
+
 - **Direkte oppdateringer:** any real version bumps in `packages/*/package.json`
 - **Resolution-overrides i root `package.json`:** list each as
   `package@range: old → new — CVE-ID one-line summary`
 - **Fortsatt ufikserbart:** vulnerabilities intentionally left, with blocker
-  explanation and residual risk assessment
-- One sentence on impact for consumers of `@entur/*` packages (usually: "Ingen
-  endring for konsumenter — kun interne/transitive avhengigheter er oppdatert.").
+  explanation
+
+### ⚠️ Risiko
+
+Residual risk from the vulnerabilities left, and what a major-version jump
+could break and how it was checked.
+
+### 👥 Konsekvenser for konsumenter
+
+One sentence on impact for consumers of `@entur/*` packages (usually: "Ingen
+endring for konsumenter, bare interne og transitive avhengigheter er
+oppdatert.").
 
 ### 🧩 Type endring
+
 Tick `🏗️ Bygg-/CI-endring` only.
 
 ### 💬 Tilleggsnotater
+
 Note any: manual API compatibility verifications for major-version jumps,
 age-gate workarounds, unusual range overrides (e.g. overriding `~3.7.6` to
 `3.8.3` because the pinned version itself is vulnerable).
 
 ### ✅ Sjekkliste
+
 Tick applicable items.
 
 ### 🧪 Testing
+
 Concrete numbers: "X pakker bygger OK", "Y testsuiter (Z tester) passerer",
 and docs-site smoke-check result.
