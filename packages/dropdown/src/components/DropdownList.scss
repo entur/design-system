@@ -96,7 +96,12 @@
     }
 
     &--selected {
-      background-color: var(--components-form-basemenu-fill-hover);
+      color: var(--components-form-basemenu-text-selected);
+      background-color: var(--components-form-basemenu-fill-selected);
+
+      .eds-dropdown__list__item__icon {
+        color: var(--components-form-basemenu-icon-selected);
+      }
     }
   }
 }
