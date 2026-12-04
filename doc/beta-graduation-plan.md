@@ -71,6 +71,19 @@ Scanner data from 2026-12-02 (130 repos scanned):
     - Typography 4.0 is not held back by the Lerna work the 0.x bumps need.
     - Each package still gets exactly one major. The cost is that dependent packages get
       a patch with new dependency ranges twice.
+13. **Proposed, needs ADR 9: the typography CSS moves to one `eds` cascade layer in 4.0.0.**
+    - Today the beta CSS uses the generic layer names `core`, `components`, `utilities` and
+      `app`. They merge with layers of the same name in the app and in Tailwind v4, and the
+      order depends on which file loads first. A consumer's `@layer base, components.primitives;`
+      put `core` above `components`, and `weight` on `Text` stopped working.
+    - The legacy CSS has only its reset in a layer (`core.reset`). Its rules are unlayered, so
+      they beat every layer in the app.
+    - In 4.0, all typography CSS, new and legacy, sits in `eds.reset`, `eds.base` and
+      `eds.components`. The app places it with one name, for example
+      `@layer theme, base, eds, components, utilities;` with Tailwind v4.
+    - `@entur/utils/styles/layers` changes to the `eds` names.
+    - The other packages stay unlayered in this round (see "Afterwards").
+    - 4.0 is a major anyway, so this adds no extra break.
 
 ## Expected versions
 
@@ -160,6 +173,12 @@ Steps marked **non-blocking** run in parallel or after the release. They never h
     block.
   - Keep `--eds-typography` set, because `warnAboutMissingStyles` reads it.
   - Make the CSS self-contained (`beta/index.tsx:7-8`).
+- **Cascade layer (decision 13).** Wrap all typography CSS, legacy included, in `eds.reset`,
+  `eds.base` and `eds.components`, and declare only that order. Token blocks stay unlayered.
+  - Drop `font-weight: inherit` from the `*` reset. Elements inherit the weight anyway, and
+    the rule beats `weight` on `Text` whenever the reset ends up above the components.
+  - Update the layer names in `@entur/utils/styles/layers` and in the message of
+    `warnAboutGlobalStyles.ts`.
 - **Paths.** Keep `./fonts/*`, `./dist/styles.css` and `./dist/styles.no-base-tokens.css`.
 - **Cleanup.** Remove `@beta Experimental`. `lint:styles` covers only the new SCSS.
 - **menu.** `src/beta/Footer/Footer.tsx:4` imports `Link` from `/beta`; switch it to the main
@@ -187,12 +206,18 @@ Steps marked **non-blocking** run in parallel or after the release. They never h
   - "upgrade all `@entur/*` together"
   - Jest 28+ or Vitest
   - the removal criteria and date
+  - apps with their own layers: add `eds` to the order, below their overrides and above
+    their resets. Apps without layers need to do nothing.
 
 ### B3. Skills for 4.0
 
 - **Consumer skills.** Update `entur-web-development`, `entur-linje`,
   `entur-accessibility` and `entur-brand-design` to the main entry.
-- **Migration skill.** Update the import paths in `migrate-typography`.
+- **Migration skill.** Update the import paths in `migrate-typography`. Add a step that
+  finds `@layer` declarations and `layer(…)` imports that use our old names, and adds `eds`
+  to the order.
+- **CSS layers reference.** Rewrite `entur-web-development/references/css-layers.md` for
+  the `eds` layer, including the Tailwind v4 order.
 - **Plugin marketplace.** Add `migrate-typography` to it, and move the pin when 4.0 is
   released (ADR 4).
 
@@ -265,6 +290,7 @@ Drafts are written in Norwegian (Bokmål).
 - **With 4.0:**
   - the changelog and migration guide
   - the removal criteria and date for `/legacy` and `/beta`
+  - the `eds` layer, for teams with their own layers or Tailwind v4
 - **With 1.0.0:** no packages are left on 0.x, and `useRandomId` is gone.
 
 ## Figma (non-blocking, each change approved first)
@@ -286,6 +312,8 @@ Runs in parallel with phase B. Figma may lag behind the code for a while.
 - **New-app template.** Update it.
 - **`/legacy` usage.** Track it in the scanner.
 - **Next typography major.** Remove `/legacy` and `/beta`.
+- **The other packages into `eds.components`.** Ship them layered, each with its next
+  major. Until then, apps can wrap them with `layer(eds.components)`.
 
 ## Data notes
 
@@ -293,6 +321,17 @@ Runs in parallel with phase B. Figma may lag behind the code for a while.
   2026-12-02). Revisit with a migration skill or a console warning before removing them.
 - **The other deprecated values are also in use:** about 30 in form (`FeedbackText`,
   `TextField`) and about 20 in layout `Badge` (`info`/`danger`).
+- **Who the `eds` layer affects.** 12 repos render the beta typography. Code search on
+  their default branches, 2026-12-04:
+  - 9 declare no `@layer`, so nothing changes for them.
+  - 1 declares our full order and puts its reset in `core.reset`. `core` stays below
+    `eds`, so it keeps working.
+  - 1 uses Tailwind v4 and puts preflight in `core.reset`. It works only while the legacy
+    CSS still creates `core` first. When the legacy reset moves to `eds`, the app must
+    declare `core` before `eds`, or preflight beats the typography and Tailwind utilities.
+  - 1 uses Tailwind v4 and its own `components` layer, but loads no beta CSS.
+  - Not covered: `layer(…)` imports in 7 of the 9 repos (the search was rate-limited), and
+    global styles from CSS-in-JS.
 
 ## Verification
 
@@ -310,7 +349,10 @@ Runs in parallel with phase B. Figma may lag behind the code for a while.
   - 3.x to 3.3 with the replace looks identical
   - 3.3 to 4.0 looks identical
 - **CSS.** `./styles` has one `@font-face` set and one `:root` block, and `--eds-typography`
-  is set.
+  is set. Every rule except the token blocks sits in an `eds.*` layer, and no other layer
+  name appears.
+- **Layers.** In a scratch app with Tailwind v4, `weight` on `Text` and a utility such as
+  `mt-4` on `Text` both work, whichever file loads first.
 - **Lerna (phase C).** A dry run gives the versions in the table, and the changelog for the stable
   version contains the BREAKING notes.
 - **Docs site.** Check the typography pages, the old `/beta` URL and
