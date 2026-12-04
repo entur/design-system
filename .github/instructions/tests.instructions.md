@@ -16,3 +16,5 @@ Follow AGENTS.md "Testing Conventions". In review, flag:
 - Queries on a library's internal ids or markup instead of role, label or text.
 - A new component or interactive variant without a `jest-axe` assertion.
 - New checks that do not run in CI.
+- A browser test for an interactive component that leaves out keys its type
+  has in `doc/accessibility-component-checks.adoc`.

@@ -6,6 +6,18 @@
 
 <!-- Forklar hvordan endringene er implementert -->
 
+## ⚠️ Risiko
+
+<!-- Hva kan gå i stykker? Hva har du sjekket for hver risiko, og hva bør den som ser over PR-en sjekke? Skriv hva som må fikses før merge. Er det ingen kjent risiko, skriv hvorfor. -->
+<!-- Eksempel: Den felles fokusstilen kan endre fokusringen i andre komponenter. Jeg sjekket Button, TextField og Dropdown i lys, mørk og kontrastmodus. Før merge: sjekk at fokusringen synes på SegmentedControl. -->
+
+## 👥 Konsekvenser for konsumenter
+
+<!-- Hvem blir påvirket, hva endrer seg, og hva må de gjøre? Ta med synlige endringer selv om ingen kode må endres, og det brukere av linje.entur.no ser. -->
+<!-- Breaking change: hva brytes, og hvordan migrerer man? Visuell endring: skriv om den er breaking eller ikke, og hvorfor. Se doc/adr/0005-public-interface.adoc -->
+<!-- Eksempel uten handling: Nye tokens for kantlinjer er tilgjengelige. Ingen komponenter bruker dem ennå, så konsumentene trenger ikke gjøre noe. -->
+<!-- Eksempel med handling: Den nye fokusfargen har lavere kontrast mot egne mørke bakgrunner. Overstyrer appen bakgrunnen på feltet, sjekk tastaturfokus og juster overstyringen. -->
+
 ## 🧩 Type endring
 
 <!-- Kryss av det som passer -->
@@ -26,13 +38,6 @@
 ## 💬 Tilleggsnotater
 
 <!-- Andre tanker, bekymringer eller relevante lenker -->
-
-## 💣 Breaking changes (om aktuelt)
-
-<!-- Beskriv hva som brytes og hvordan man migrerer -->
-<!-- Ved visuell endring: skriv om den er breaking eller ikke, og hvorfor. Se doc/adr/0005-public-interface.adoc -->
-
-<!-- Fjern seksjonen om ikke relevant -->
 
 ## ✅ Sjekkliste
 

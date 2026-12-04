@@ -23,16 +23,21 @@ Run these in parallel:
 
 Then read the changed files that show intent: source in `packages/`, workflows, config, `AGENTS.md`, ADRs. Skip tests, lockfiles and generated files unless they are the only change.
 
-## Step 3: Assess breaking changes
+## Step 3: Assess consumer impact and breaking changes
 
 Read `doc/adr/0005-public-interface.adoc`, then check the diff against it:
 
 - **Public interface changed** (exports, props, union values, defaults, size scales, tokens, stylesheet entries, `exports` subpaths, consumer `data-*` attributes, specificity, cascade layers, peer dependency ranges): breaking. Tick "Breaking change", and check that a commit has a `BREAKING CHANGE:` footer that names the element, the action and the replacement.
 - **`eds-*` classes or DOM structure changed:** not breaking. Check that the commit body names what moved.
-- **Visual change** that can lower contrast, shift layout or change meaning: tick "Visuell endring", and give a verdict with the reason under "Breaking changes". If you cannot tell, write that it needs a verdict, and say so to the user. Never guess "ikke breaking".
+- **Visual change** that can lower contrast, shift layout or change meaning: tick "Visuell endring", and give a verdict with the reason under "Konsekvenser for konsumenter". If you cannot tell, write that it needs a verdict, and say so to the user. Never guess "ikke breaking".
 - **New `@deprecated`:** check for a `DEPRECATED:` footer with the removal version.
 
 Beta components can break in a minor, but still need the footer. Report any footer that is missing or vague to the user. Fixing a commit message is their call.
+
+Then fill the two sections the agent is expected to take a stand on. They are a check for the reviewer, not proof, so claim only what was actually run:
+
+- **Risiko:** what could regress, what was checked against each risk, with numbers ("12 testsuiter, Chromium og WebKit, fire komponenter i mørk modus"), and what must happen before merge, such as a rebase on an updated `main` or a decision still open. With no known risk, say why. Never just "testet, OK". How the tests were run goes under Testing.
+- **Konsekvenser for konsumenter:** who is affected (package users, linje.entur.no users, skill users), what changes and what they must do, including visible changes that need no code change. The breaking verdict from above goes here. When a component in `packages/` changes its API or look, count the repos that use it in the latest scan with the `scanner-data` skill, and give the number with the scan date and the number of scanned repos. If the scanner data is unavailable, say so. Never name consumer repos or teams: the repo is public.
 
 ## Step 4a: Create
 
@@ -49,7 +54,7 @@ Leave out `--draft` only when the user passed `ready`. Copilot reviews a PR when
 Go through the current description section by section and check each claim against the branch:
 
 - Does **Hvordan** describe the implementation? Is anything mentioned that is not in the code, or in the code but not mentioned?
-- Do **Type endring** and **Breaking changes** match Step 3?
+- Do **Type endring**, **Risiko** and **Konsekvenser for konsumenter** match Step 3?
 - Are the **Sjekkliste** boxes right for this kind of change?
 - Does **Hvorfor** state the problem and the decision, not an external source the branch is catching up to?
 
