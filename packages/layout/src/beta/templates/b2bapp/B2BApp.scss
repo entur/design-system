@@ -1,0 +1,90 @@
+@use '@entur/tokens/dist/styles.scss' as t;
+
+// Uniformen scopes --top-nav-height to its own element, so its values are copied here.
+// Only --uniformen-env-strip-height is on :root and can be read directly.
+.eds-layout-template-b2bapp {
+  --eds-b2bapp-top-bar-height: 4rem;
+  --eds-b2bapp-sidebar-width: 20rem;
+  --eds-b2bapp-sidebar-collapsed-width: 0.5rem;
+
+  display: flex;
+  width: 100%;
+  height: calc(100dvh - var(--eds-b2bapp-top-bar-height) - var(--uniformen-env-strip-height, 0rem));
+  min-height: 0;
+
+  @media (max-width: #{t.$breakpoints-large}) {
+    --eds-b2bapp-top-bar-height: 3.5rem;
+  }
+}
+
+.eds-layout-template-b2bapp__sidebar {
+  position: relative;
+  flex: none;
+  width: var(--eds-b2bapp-sidebar-width);
+  background-color: var(--components-menu-sidenavigation-standard-fill-background);
+  transition: width ease-in-out t.$timings-medium;
+
+  &--contrast {
+    background-color: var(--components-menu-sidenavigation-contrast-fill-background);
+    color: var(--basecolors-text-light);
+  }
+
+  :root[data-uniformen-sidebar='collapsed'] & {
+    width: var(--eds-b2bapp-sidebar-collapsed-width);
+  }
+}
+
+.eds-layout-template-b2bapp__sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--eds-b2bapp-sidebar-width);
+  height: 100%;
+  padding-block: var(--spacing-m) var(--spacing-lg);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background-color: inherit;
+
+  // Collapsed: the panel only shows while the strip is hovered, on top of the content
+  :root[data-uniformen-sidebar='collapsed'] & {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: t.$z-indexes-popover;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity ease-out t.$timings-fast, visibility 0s t.$timings-fast;
+  }
+
+  :root[data-uniformen-sidebar='collapsed'] .eds-layout-template-b2bapp__sidebar:hover:not(.eds-layout-template-b2bapp__sidebar--peek-dismissed) & {
+    visibility: visible;
+    opacity: 1;
+    box-shadow: t.$shadows-box-shadow;
+    transition: opacity ease-in t.$timings-fast;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.eds-layout-template-b2bapp__sidebar-data {
+  padding: var(--spacing-xs) var(--spacing-lg);
+}
+
+.eds-layout-template-b2bapp__sidebar-footer {
+  margin-block-start: auto;
+  padding-inline: var(--spacing-m);
+}
+
+.eds-layout-template-b2bapp__main {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eds-layout-template-b2bapp__sidebar {
+    transition: none;
+  }
+}
