@@ -57,3 +57,17 @@ Possibly breaking visual change::
 A visual change that can lower contrast, shift layout or change what a
 component communicates. The pull request gives a verdict on whether it is
 breaking (see xref:adr/0005-public-interface.adoc[ADR 5]).
+
+Beta entry::
+The `/beta` export of a package, such as `@entur/layout/beta`, for components
+that can still break in a minor (see xref:adr/0005-public-interface.adoc[ADR 5]).
+
+Graduation::
+Moving a component out of the beta entry into the package's main entry. Its
+name stays in `/beta` as a deprecated re-export until the next major (see
+xref:adr/0006-beta-graduation.adoc[ADR 6]).
+
+Legacy entry::
+`@entur/typography/legacy`, which holds the legacy typography (`Heading1`–`6`,
+`Paragraph` and others) while consumers migrate. Removed by usage or date (see
+xref:adr/0007-legacy-typography-entry.adoc[ADR 7]).

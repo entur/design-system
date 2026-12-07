@@ -65,6 +65,8 @@ notice period in months.
 
 Beta components can break in a minor. Their breaking changes still get a
 `BREAKING CHANGE` footer, so they land under "BREAKING CHANGES (beta)".
+Once a component graduates, its name in `/beta` is a deprecated public API
+and is removed only in a major (see xref:0006-beta-graduation.adoc[ADR 6]).
 
 == Consequences
 === Positive
