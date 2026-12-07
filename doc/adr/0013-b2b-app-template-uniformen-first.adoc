@@ -1,0 +1,72 @@
+== 13. The first version of the B2B app template works only with Uniformen
+
+Date: 2026-12-07
+
+Applies to: the B2B app template in `packages/layout/src/beta/templates/`
+
+Revisit when: a team needs the template in an app that cannot use Uniformen, for example a single-page app without a backend that can fetch the header.
+
+== Status
+Proposed
+
+== Context
+Uniformen is Entur's shared top bar for B2B apps. It is served by its own
+backend, and apps fetch it on the server with the user's token. It renders
+the button that collapses the sidebar, but no sidebar. Each app builds its
+own.
+
+Uniformen tells the app about the sidebar through the page, not through
+React:
+
+* `data-uniformen-sidebar="collapsed"` or `"expanded"` on `<html>`, set before
+  the first paint and saved between visits
+* a `uniformen:sidebar` event on `window` when it changes
+* `--uniformen-env-strip-height` on `:root`, for the coloured strip shown
+  outside production
+
+The bar's own height, `--top-nav-height`, is set on the bar element, so the
+rest of the page cannot read it. It is 4rem, and 3.5rem at 50rem and narrower.
+
+== Decision
+The first version of the new B2B app template (xref:0012-new-b2b-app-template.adoc[ADR 12])
+works only with Uniformen:
+
+* The sidebar is collapsed and expanded from `data-uniformen-sidebar`, in CSS,
+  so the server-rendered page is right before scripts run.
+* The template's height is the viewport minus the bar's height. The template
+  copies the bar heights and their breakpoint, and reads the strip height
+  from `--uniformen-env-strip-height`. We ask the team that owns Uniformen to
+  set the bar height on `:root` too, so the copy can go.
+* The template has no top bar slot and no collapse button of its own.
+* The sidebar is optional. Apps with a single page, such as a landing page,
+  use only Uniformen's top bar and `Template.B2BApp.Main`, and leave out
+  Uniformen's `sidebar` option. Navigation between pages is in the sidebar,
+  never in the top bar.
+
+Before the first release, the team that owns Uniformen agrees to keep the
+attribute, the event, the strip variable and the bar heights stable, and to
+tell us before changing them. Beta does not cover this: Uniformen is fetched at run time, so
+a change there reaches apps without a release of ours or theirs. The
+agreement is recorded internally.
+
+Support for apps without Uniformen is added when a team needs it, and only in
+ways that do not break apps that use Uniformen: an optional controlled
+`collapsed` prop, a variable that overrides the bar height, and a slot for
+another top bar.
+
+== Consequences
+=== Positive
+* Apps on Uniformen get a working sidebar without wiring state themselves.
+* No API is designed for a case nobody has yet.
+
+=== Negative
+* The template depends on names Uniformen owns, and copies its bar heights.
+  A rename or a new height there breaks the layout in every app, without a
+  release of ours.
+* Apps that cannot use Uniformen cannot use the template yet.
+
+== Alternatives
+* *Generic from the start*, with a controlled `collapsed` prop and a header
+  slot: more API to design and maintain before any app needs it.
+* *Read state through React* (listen to the event and keep state): the
+  server-rendered page shows the wrong state until scripts run.

@@ -53,6 +53,17 @@ wins, and prerequisites. Changing it so consumer code stops working is a
 breaking change. `eds-*` class names and DOM structure are not part of it (see
 xref:adr/0005-public-interface.adoc[ADR 5]).
 
+Pattern::
+A recommendation on the documentation site (Mønster) for how a kind of page
+or flow should look and behave. Components, templates and other teams'
+products implement it. The B2B app pattern is implemented by Uniformen and
+the B2B app template (see xref:adr/0012-new-b2b-app-template.adoc[ADR 12]).
+
+Uniformen::
+Entur's shared top bar for B2B apps, owned by another team and served from
+its own backend. It renders the sidebar's collapse button but no sidebar (see
+xref:adr/0013-b2b-app-template-uniformen-first.adoc[ADR 13]).
+
 Possibly breaking visual change::
 A visual change that can lower contrast, shift layout or change what a
 component communicates. The pull request gives a verdict on whether it is

@@ -97,4 +97,12 @@ What other options were considered and why were they rejected?
 |8
 |xref:0008-no-zero-major.adoc[Packages are published from 1.0.0, never on 0.x]
 |Accepted
+
+|12
+|xref:0012-new-b2b-app-template.adoc[B2B apps get a new template, and `Template.Portal` is deprecated later]
+|Proposed
+
+|13
+|xref:0013-b2b-app-template-uniformen-first.adoc[The first version of the B2B app template works only with Uniformen]
+|Proposed
 |===
