@@ -52,7 +52,7 @@ element and says what overrides should check.
   icon or variant
 
 The pull request template has a checkbox for these. The author gives a
-verdict, breaking or not, with the reason, in the "Breaking changes" section,
+verdict, breaking or not, with the reason, in the "Konsekvenser for konsumenter" section,
 and the reviewer approves it as part of the review. A change judged not
 breaking still says in its changelog entry what changed and what consumers
 should check. The automated review (`.github/skills/code-review`) flags
