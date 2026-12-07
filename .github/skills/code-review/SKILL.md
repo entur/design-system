@@ -54,8 +54,8 @@ What is public and what is breaking is decided in
 - Possibly breaking: a visual change that can lower contrast (text, icons,
   borders, focus), shift layout around the component (size, spacing, line
   height) or change what a colour, icon or variant means. Check that the PR
-  ticks "Visuell endring" and gives a verdict with a reason under "Breaking
-  changes". Flag it if the verdict is missing, or if the reason does not hold.
+  ticks "Visuell endring" and gives a verdict with a reason under
+  "Konsekvenser for konsumenter". Flag it if the verdict is missing, or if the reason does not hold.
 - Vague footers: flag a `BREAKING CHANGE` that says "might", "some" or
   "structural changes" instead of naming the element and the action.
 - Beta components (`*/beta/*`, scope `package/beta/component`) may break in a
@@ -80,9 +80,9 @@ What is public and what is breaking is decided in
   default, never hardcoded.
 - Commit type matches consumer impact: `fix`/`feat` only for `packages/` and
   `skills/`, and their message says accurately what consumers get.
-- In commits that land in the changelog (`fix`, `feat`, breaking changes),
-  flag lines a later commit in the same PR removes or rewrites; squash them.
-  Build, config, tooling and docs-site commits are exempt.
+- Commits are folded or kept granular as "Changelogs" and "Commit
+  Conventions" in `AGENTS.md` say. Flag changelog commits that a later commit
+  in the same PR removes or rewrites.
 
 ## Consistency with the library
 
@@ -124,7 +124,10 @@ components before judging a change on its own.
 ## Accessibility
 
 Read [doc/accessibility-review-notes.adoc](../../../doc/accessibility-review-notes.adoc)
-first; don't repeat a finding it lists as not an error.
+first; don't repeat a finding it lists as not an error. For a new or changed
+interactive component, check keys and screen reader output against its row in
+[doc/accessibility-component-checks.adoc](../../../doc/accessibility-component-checks.adoc).
+A finding based only on that file is a recommendation, not a WCAG error.
 
 - No ARIA is better than wrong ARIA: flag ARIA that duplicates native
   semantics (`aria-disabled` next to `disabled`), empty `aria-label`, stray
