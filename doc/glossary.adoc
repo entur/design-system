@@ -48,7 +48,7 @@ the agent there; it holds no rules of its own.
 
 Public interface::
 What consumers can rely on across minor and patch releases: exports and props,
-tokens, stylesheet entry points, consumer `data-*` attributes, how consumer CSS
+tokens, CSS variables listed in the docs, stylesheet entry points, consumer `data-*` attributes, how consumer CSS
 wins, and prerequisites. Changing it so consumer code stops working is a
 breaking change. `eds-*` class names and DOM structure are not part of it (see
 xref:adr/0005-public-interface.adoc[ADR 5]).

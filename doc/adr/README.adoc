@@ -124,4 +124,8 @@ What other options were considered and why were they rejected?
 |15
 |xref:0015-b2b-app-main-scrolls.adoc[In the B2B app template, `main` scrolls, not the window]
 |Proposed
+
+|16
+|xref:0016-documented-css-variables-are-public.adoc[CSS variables listed in the docs are public]
+|Proposed
 |===

@@ -1,0 +1,67 @@
+== 16. CSS variables listed in the docs are public
+
+Date: 2026-12-08
+
+Applies to: CSS custom properties in all packages, first `packages/layout/src/beta/templates/`
+
+Amends: xref:0005-public-interface.adoc[ADR 5]
+
+Revisit when: we want a separate prefix for public variables, as Designsystemet has with `--dsc-*`.
+
+== Status
+Proposed
+
+== Context
+Some settings work better as CSS variables than as props. A variable can be
+set from a parent, a route class or a media query, without passing props
+down the tree. It works before hydration and with server-side rendering, and
+in micro frontends that cannot pass props to the shell around them.
+`Template.Portal` already reads `--eds-viewport-height`, `--eds-sidebar-width`
+and `--eds-portal-main-padding` this way. Designsystemet gives each component
+public variables (`--dsc-*`) for the same reasons.
+
+xref:0005-public-interface.adoc[ADR 5] does not say which CSS variables are
+public. `--components-*` are public in the sense that changing them is
+breaking, but they are meant for building our components in other
+technology or building variants of them, not for adjusting a component in
+an app. `eds-*` class names are internal.
+
+== Decision
+A CSS variable is public when the component's documentation lists it, with
+its default. Every other variable is internal, whatever its name.
+
+A public variable is only read by the component, with its default as a
+fallback, and never set by it: `var(--eds-sidebar-width, 20rem)`. An
+override then works on `:root`, on a parent or on the component.
+
+Changing or removing a public variable is breaking, as for the rest of the
+public interface.
+
+The B2B app template documents three:
+
+* `--eds-viewport-height`, default `100dvh`, as in `Template.Portal`
+* `--eds-sidebar-width`, default 20 rem, as in `Template.Portal`
+* `--eds-b2bapp-main-padding`, default 3 rem, and 1.5 rem/1 rem at 50 rem and
+  narrower. Portal's `--eds-portal-main-padding` has another default, so it
+  is not reused.
+
+== Consequences
+=== Positive
+* Apps get settings that work across the tree, with SSR and in micro
+  frontends.
+* Apps moving from Portal keep their overrides of the shared names.
+* No new prefix to learn.
+
+=== Negative
+* The name does not show whether a variable is public. You have to read the
+  docs.
+* An internal variable an app happens to use can change in a minor.
+
+== Alternatives
+* *Props*: typed and already public, but cannot be set from a parent, a
+  route class or a media query, and micro frontends cannot reach them.
+* *`--components-*`*: already public, but meant for building components, and
+  generated from Figma.
+* *A separate public prefix, such as Designsystemet's `--dsc-*`*: the name
+  shows the status, but it means renaming Portal's variables and choosing a
+  prefix for all packages.
