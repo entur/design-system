@@ -43,10 +43,11 @@ so they have to keep working through the switch.
   passed since the major that switched the main entry. The date is announced
   with that major. `/beta` goes with it.
 * A stable package may import another package's subpath. Consumers' tools
-  must support `package.json` `exports`, which means Jest 28 or newer, or
-  Vitest. There is no `typesVersions` fallback: our declaration files don't
-  reference the typography, and bundlers resolve `exports` whatever
-  `moduleResolution` says.
+  must support `package.json` `exports`: TypeScript with `moduleResolution`
+  `bundler`, `node16` or `nodenext`, and Jest 28 or newer, or Vitest. There is
+  no `typesVersions` fallback. The repos still on `moduleResolution: node` are
+  several majors behind and not expected to upgrade, so we don't adapt to
+  them.
 
 This is a decision for the typography, not a general rule. For a later
 redesign, `/legacy` is one option next to renaming the new components or
@@ -70,6 +71,8 @@ keeping both under different names.
   legacy exports will go. The changelog and the announcement carry that.
 * Both generations ship in the same stylesheet until `/legacy` is removed.
 * Repos with Jest below 28 can't run tests that render our components.
+* Repos with `moduleResolution: node` can't import `/legacy` or `/beta`, and
+  can't resolve our declaration files where they refer to them.
 
 == Alternatives
 * *Only the five shared names move to `/legacy`*: fewer files change (about
