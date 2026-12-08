@@ -1,0 +1,107 @@
+{
+  "motif": "Mann-sjafor",
+  "kind": "person with vehicle furniture (bus driver in profile, hands on the wheel)",
+  "source": "Designer's hand correction in Illustrator of the trace with named parts (navngitte-deler/Mann-sjafor.ai), 8 Dec 2026. Read with scripts/read-ai-parts.mjs.",
+  "artboard": [360, 360],
+  "layers": ["Outline", "Fill", "Ground"],
+  "strokes": {
+    "byWeight": { "1.5": 19, "1": 50, "0.5": 1 },
+    "trace": { "1.5": 20, "1": 58 },
+    "note": "The weights were right in the trace. The designer removed about ten detail strokes and added one 0.5 pt highlight in the hair."
+  },
+  "fills": {
+    "white": [
+      "Skin Head",
+      "Skin Hand upper",
+      "Skin Hand lower",
+      "Clothes Shirt",
+      "Clothes Shoe",
+      "Seat",
+      "Seat base",
+      "Steering wheel",
+      "Steering column",
+      "Card reader",
+      "Card reader screen"
+    ],
+    "tint": ["Clothes Trousers"],
+    "colour": [
+      {
+        "on": "Clothes Shirt",
+        "fill": "#96A8D6",
+        "note": "Second shape on top of the white shirt, inset 1-3 pt on the lit side (shoulder, back, top of the arm) so a white strip shows. Not yet a palette role."
+      }
+    ],
+    "peach": [
+      {
+        "on": "Steering wheel",
+        "note": "The motif's one Peach accent: the wheel's rim, three shapes on its white."
+      }
+    ],
+    "ink": [
+      {
+        "what": "hair",
+        "bounds": [95.2, 49.7, 144.7, 97.8],
+        "note": "One shape; two white highlight strokes (1 pt and 0.5 pt) on it."
+      },
+      { "what": "tie", "bounds": [124.3, 111.6, 150.4, 176.5] }
+    ]
+  },
+  "shadows": [
+    { "where": "inner ear, in the hair", "bounds": [124, 97.8, 131.1, 105.1] },
+    {
+      "where": "under the collar, on the neck",
+      "bounds": [104.1, 110.9, 123.4, 122.9]
+    },
+    {
+      "where": "back of the shirt against the seat",
+      "bounds": [90.5, 164, 107.6, 217.1]
+    },
+    {
+      "where": "under the arm, along the side",
+      "bounds": [99.1, 159.1, 136.5, 199.9]
+    },
+    {
+      "where": "hem of the shirt over the trousers",
+      "bounds": [110.6, 202.8, 156.9, 213.2]
+    },
+    {
+      "where": "cuff, where the upper hand leaves the sleeve",
+      "bounds": [202.1, 146.2, 215.8, 160]
+    },
+    {
+      "where": "between the upper hand and the wheel",
+      "bounds": [219.8, 158.5, 231.3, 170.5]
+    },
+    {
+      "where": "between the lower hand and the wheel",
+      "bounds": [212.6, 176, 219, 182.7]
+    },
+    {
+      "where": "foot of the steering column",
+      "bounds": [238.8, 179, 248.7, 191.9]
+    },
+    {
+      "where": "foot of the card reader on the console",
+      "bounds": [282.2, 194.8, 293.6, 198.6]
+    },
+    {
+      "where": "fold at the top of the seat back",
+      "bounds": [63.8, 105.7, 85.2, 112.5]
+    },
+    {
+      "where": "band between seat cushion and base",
+      "bounds": [99.6, 278.9, 164.5, 285.2]
+    },
+    { "where": "sole of the shoe", "bounds": [208, 299.7, 227.5, 306.7] }
+  ],
+  "changes": [
+    "Removed about ten detail strokes (58 to 50 at 1 pt).",
+    "Blue shirt colour #96A8D6 as a second shape on the white shirt, inset on the lit side.",
+    "Twelve ink shadow shapes with no outline where parts tuck under each other, plus the ear mark.",
+    "Two white highlight strokes in the hair.",
+    "Ear drawn into the hair with an ink mark; glasses with a temple to the ear; nose and chin clearer.",
+    "Seat back and headrest made one shape with one short fold.",
+    "Figure and seat scaled up in the frame; the window frame left open on the side away from the driver; the ground line lengthened.",
+    "New fills were left unnamed; name them Shadow <where> and Colour <garment> next time."
+  ]
+}
