@@ -1,0 +1,57 @@
+== 9. Contrast failures chosen by design ship with an issue each
+
+Date: 2026-12-08
+
+Applies to: colour tokens in `packages/tokens/src/` and component states in `packages/` that use them
+
+Revisit when: the accessibility statement is generated from something other than the issue tracker, or design and code agree that no known contrast failure may ship.
+
+== Status
+Accepted
+
+== Context
+Colour tokens come from the design files, and design decides the colours.
+When a fix for one contrast problem gets new colours, the new colours can fail
+WCAG somewhere else. Fixing each follow-on failure in the same pull request
+made a fix for one component grow into a redesign of several.
+
+It was also unclear which states the contrast criteria cover. A mouse hover
+indicator does not have to contrast with the default state: the Understanding
+document for 1.4.11 says so. Text has to meet 1.4.3 in every state, hover
+included. Some states look like hover but are more: in the dropdown list,
+`--highlighted` follows both the mouse and the arrow keys, and it is the only
+sign of keyboard focus in the list.
+
+== Decision
+*When design chooses colours that fail a WCAG contrast criterion, the code
+follows the design, and each failure gets its own issue* in the issue tracker,
+labelled like the accessibility audit's issues, with the WCAG criterion, the
+measured ratio and the component. The pull request lists the failures and links
+the issues. The fix is not part of that pull request.
+
+*Which states the criteria cover:*
+
+* Text meets 1.4.3 (4.5:1) in every state, including hover, selected and
+  disabled-but-readable states.
+* A mouse-only hover indicator needs no contrast against the default state.
+* A state that also shows keyboard focus is a focus indicator and meets 1.4.11
+  (3:1) against the colours next to it, even if it is named or drawn as hover.
+
+== Consequences
+=== Positive
+* A colour fix stays the size of its issue, and design stays in charge of colour.
+* Known failures are tracked, so they reach the accessibility statement and
+  get fixed instead of being forgotten in a merged pull request.
+* Reviewers and design use the same rule for hover and focus.
+
+=== Negative
+* Releases can contain known contrast failures until their issues are fixed.
+* Each failure costs an issue, even when the fix is small.
+
+== Alternatives
+* *Block the merge until every criterion is met*: code would overrule design,
+  and one fix pulls in every follow-on failure.
+* *Record failures only in the pull request*: the note disappears once the pull
+  request is merged, and the failure is never fixed.
+* *Treat everything named hover as exempt*: misses that keyboard focus in lists
+  is drawn with the same state.

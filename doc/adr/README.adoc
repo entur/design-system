@@ -97,4 +97,12 @@ What other options were considered and why were they rejected?
 |8
 |xref:0008-no-zero-major.adoc[Packages are published from 1.0.0, never on 0.x]
 |Accepted
+
+|9
+|xref:0009-contrast-failures-chosen-by-design.adoc[Contrast failures chosen by design ship with an issue each]
+|Accepted
+
+|10
+|xref:0010-semantic-token-changes.adoc[A semantic token change lists every component it reaches]
+|Accepted
 |===

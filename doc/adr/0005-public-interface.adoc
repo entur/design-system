@@ -59,6 +59,13 @@ should check. The automated review (`.github/skills/code-review`) flags
 changes that look breaking or possibly breaking when a PR is ready for
 review.
 
+The verdict uses the same test as the public interface: a visual change is
+breaking only when consumers must change their code for their product to be
+right again, such as a surface they matched to our old colour. Lower contrast
+that consumers cannot fix themselves is not breaking. Its changelog entry gives
+the ratios before and after, and names the WCAG criteria any failure breaks
+(xref:0009-contrast-failures-chosen-by-design.adoc[ADR 9]).
+
 *Deprecated APIs are removed in a major release* as a guiding rule, so the
 removal version in a `DEPRECATED:` footer is a major. There is no minimum
 notice period in months.
