@@ -4,7 +4,7 @@ import {
   ValidationExclamationFilledIcon,
   ValidationSuccessFilledIcon,
 } from '@entur/icons';
-import { SubLabel } from '@entur/typography';
+import { SubLabel } from '@entur/typography/legacy';
 import { VariantType } from '@entur/utils';
 
 import classNames from 'classnames';

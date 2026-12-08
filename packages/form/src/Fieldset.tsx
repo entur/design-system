@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import { Heading5 } from '@entur/typography';
+import { Heading5 } from '@entur/typography/legacy';
 import './Fieldset.scss';
 
 export type FieldsetProps = {

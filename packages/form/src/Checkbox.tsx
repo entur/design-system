@@ -1,6 +1,6 @@
 import React, { CSSProperties } from 'react';
 import cx from 'classnames';
-import { Paragraph } from '@entur/typography';
+import { Paragraph } from '@entur/typography/legacy';
 import { mergeRefs } from '@entur/utils';
 
 import './Checkbox.scss';
