@@ -1,7 +1,7 @@
 import React from 'react';
-import { Paragraph } from '@entur/typography';
+import { Paragraph } from '@entur/typography/legacy';
 import classNames from 'classnames';
-import { Heading3 } from '@entur/typography';
+import { Heading3 } from '@entur/typography/legacy';
 import { BaseCard } from './BaseCard';
 import './NavigationCard.scss';
 import { PolymorphicComponentProps } from '@entur/utils';
