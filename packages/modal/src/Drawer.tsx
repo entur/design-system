@@ -2,7 +2,7 @@ import React, { useEffect, useId, useRef } from 'react';
 import classNames from 'classnames';
 import { Contrast } from '@entur/layout';
 import { CloseIcon } from '@entur/icons';
-import { Heading3 } from '@entur/typography';
+import { Heading3 } from '@entur/typography/legacy';
 import { IconButton } from '@entur/button';
 import { ConditionalWrapper, getActiveElement } from '@entur/utils';
 import { ModalOverlay } from './ModalOverlay';

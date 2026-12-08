@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 import classNames from 'classnames';
-import { Heading4, Heading3, Heading2 } from '@entur/typography';
+import { Heading4, Heading3, Heading2 } from '@entur/typography/legacy';
 
 export type ModalContentProps = {
   /** Innholdet i modalen */
