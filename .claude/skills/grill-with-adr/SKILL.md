@@ -9,7 +9,7 @@ Stress-test a plan until we agree on it, and write down what we decide while we 
 
 ## Before the first question
 
-1. Read [doc/adr/README.adoc](../../../doc/adr/README.adoc) and every ADR whose **Applies to** matches the plan. Note any the plan would contradict.
+1. Read [doc/adr/README.adoc](../../../doc/adr/README.adoc) and every ADR whose **Applies to** matches the plan, and every ADR an `Amended by` line points to. Note any the plan would contradict.
 2. Read [doc/glossary.adoc](../../../doc/glossary.adoc), and use its terms in the questions.
 
 ## Grilling
@@ -25,7 +25,8 @@ Stress-test a plan until we agree on it, and write down what we decide while we 
 Write as each decision is settled, not at the end.
 
 - **New ADR** when a decision is hard to reverse, would surprise someone without the context, or picks between real alternatives. Follow the template in [doc/adr/README.adoc](../../../doc/adr/README.adoc), take the next number, and add it to the index there.
-- **Changed decision**: never rewrite the decision in an accepted ADR. Write a new ADR, set the old one's status to `Deprecated`, with a line saying which ADR replaces it, and update both in the index.
+- **Changed decision**: never rewrite the decision in an accepted ADR. Write a new ADR, name the old decision under _Alternatives_ with why it was dropped, then delete the old ADR and its row in the index. Git keeps it.
+- **Added to, not replaced**: write a new ADR and link both, `Amends: ADR N` in the new one and `Amended by: ADR N` in the old one.
 - **Still true, more detail**: small clarifications to an accepted ADR, such as a retirement trigger or a link, are fine. Keep the decision itself unchanged.
 - **Glossary**: add a term when the conversation needed it defined, or when code, commits or ADRs use it with a specific meaning here.
 - **AGENTS.md**: if the decision sets a convention, add one short line that states the rule and links the ADR. The reasoning stays in the ADR.
@@ -36,4 +37,4 @@ Write in English, like the rest of the internal docs. Keep ADRs short: a page at
 
 ## Finishing
 
-Summarise the decisions in a table: decision, result, where it is recorded. Then list the files written and which commit or PR they belong to.
+Summarise the decisions in a table: decision, result, where it is recorded. Then list the files written and which commit or PR they belong to. New ADRs stay `Proposed` while the PR is open; set them to `Accepted` before merging.
