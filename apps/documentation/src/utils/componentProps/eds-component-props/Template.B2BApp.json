@@ -1,0 +1,87 @@
+{
+  "tags": {},
+  "description": "",
+  "displayName": "Template.B2BApp",
+  "methods": [],
+  "props": {
+    "className": {
+      "defaultValue": null,
+      "description": "",
+      "name": "className",
+      "declarations": [
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "string | undefined"
+      }
+    },
+    "style": {
+      "defaultValue": null,
+      "description": "",
+      "name": "style",
+      "declarations": [
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "CSSProperties | undefined"
+      }
+    },
+    "children": {
+      "defaultValue": null,
+      "description": "`Template.B2BApp.Sidebar` (optional) and `Template.B2BApp.Main`",
+      "name": "children",
+      "declarations": [
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "ReactNode"
+      }
+    },
+    "as": {
+      "defaultValue": null,
+      "description": "An override of the default HTML tag.\nCan also be another React component.",
+      "name": "as",
+      "declarations": [
+        {
+          "fileName": "node_modules/@entur/utils/dist/PolymorphicComponent.d.ts",
+          "name": "TypeLiteral"
+        },
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "(\"div\" & ElementType<any, keyof IntrinsicElements>) | undefined"
+      }
+    },
+    "ref": {
+      "defaultValue": null,
+      "description": "",
+      "name": "ref",
+      "declarations": [
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "Ref<Element> | undefined"
+      }
+    }
+  }
+}
