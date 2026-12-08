@@ -1,0 +1,54 @@
+== 14. New templates get contrast from `Contrast`, not from a prop
+
+Date: 2026-12-08
+
+Applies to: `packages/layout/src/beta/templates/`
+
+Revisit when: the design system gets an attribute for contrast that can also be turned off inside a contrast area.
+
+== Status
+Proposed
+
+== Context
+The B2B app sidebar has a dark blue variant that matches Uniformen's
+contrast bar. `Template.Portal.Sidebar` turns contrast on with a `contrast`
+prop.
+
+Contrast can already be turned on in several ways: the `Contrast` component,
+the `eds-contrast` class it sets, and props like Portal's. Many apps use the
+class directly. None of them can turn contrast off again inside a contrast
+area. We want one way to turn contrast on and off that works like
+`data-color-mode` does for dark mode. Anyone using `Contrast` today should get
+it without changing their code.
+
+== Decision
+`Template.B2BApp.Sidebar` has no `contrast` prop. For the dark blue variant,
+render the sidebar through `Contrast`:
+
+[source,tsx]
+----
+<Contrast as={Template.B2BApp.Sidebar}>…</Contrast>
+----
+
+The sidebar styles its variant from `.eds-contrast` on itself. New templates
+follow the same rule. Portal's prop stays until the contrast attribute
+replaces it.
+
+== Consequences
+=== Positive
+* No new API to remove when contrast gets its attribute. Apps that use
+  `Contrast` move with it.
+* The template stays the same for apps that do and do not use contrast.
+
+=== Negative
+* Portal and B2BApp turn contrast on in different ways for a while.
+* `as` on `Contrast` is less obvious than a prop, so the docs must show it.
+
+== Alternatives
+* *A `contrast` prop, like Portal*: consistent with Portal, but one more prop
+  to migrate when the attribute comes.
+* *A `contrast` prop with a warning in development when it does not match
+  Uniformen's bar*: the template cannot read Uniformen's colour variant, and
+  it adds to the same API.
+* *Design the contrast attribute in this branch*: it touches every package
+  with a contrast variant, so it gets its own decision.

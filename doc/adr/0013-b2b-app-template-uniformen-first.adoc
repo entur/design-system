@@ -11,7 +11,7 @@ Proposed
 
 == Context
 Uniformen is Entur's shared top bar for B2B apps. It is served by its own
-backend, and apps fetch it on the server with the user's token. It renders
+backend, and apps fetch it on the server. It renders
 the button that collapses the sidebar, but no sidebar. Each app builds its
 own.
 

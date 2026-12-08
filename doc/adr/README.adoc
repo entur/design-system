@@ -105,4 +105,12 @@ What other options were considered and why were they rejected?
 |13
 |xref:0013-b2b-app-template-uniformen-first.adoc[The first version of the B2B app template works only with Uniformen]
 |Proposed
+
+|14
+|xref:0014-templates-take-contrast-from-contrast.adoc[New templates get contrast from `Contrast`, not from a prop]
+|Proposed
+
+|15
+|xref:0015-b2b-app-main-scrolls.adoc[In the B2B app template, `main` scrolls, not the window]
+|Proposed
 |===
