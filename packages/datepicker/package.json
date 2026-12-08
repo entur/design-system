@@ -34,7 +34,6 @@
     "@entur/modal": "workspace:^",
     "@entur/tokens": "workspace:^",
     "@entur/tooltip": "workspace:^",
-    "@entur/typography": "workspace:^",
     "@entur/utils": "workspace:^",
     "@floating-ui/react-dom": "^2.1.6",
     "@internationalized/date": "^3.11.0",
