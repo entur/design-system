@@ -134,6 +134,10 @@ What other options were considered and why were they rejected?
 |xref:0015-b2b-app-main-scrolls.adoc[In the B2B app template, `main` scrolls, not the window]
 |Accepted
 
+|16
+|xref:0016-documented-css-variables-are-public.adoc[CSS variables listed in the docs are public]
+|Accepted
+
 |17
 |xref:0017-no-zero-major.adoc[Packages are published from 1.0.0, never on 0.x]
 |Accepted
