@@ -250,7 +250,9 @@ const B2BAppSidebarFooter = forwardRefPolymorphic<
   },
 );
 
-const B2BAppMain = forwardRefPolymorphic<
+// Exported from this file only, so the docs can generate its props. The
+// displayName must follow the declaration directly for the props generator to read it
+export const B2BAppMain = forwardRefPolymorphic<
   PolymorphicComponent<B2BAppMainProps, typeof defaultMainElement>
 >(
   <E extends React.ElementType = typeof defaultMainElement>(
@@ -269,6 +271,7 @@ const B2BAppMain = forwardRefPolymorphic<
     );
   },
 );
+B2BAppMain.displayName = 'Template.B2BApp.Main';
 
 export type B2BAppSidebarComponent = typeof B2BAppSidebar & {
   Data: typeof B2BAppSidebarData;
@@ -280,10 +283,13 @@ export type B2BAppComponent = typeof B2BAppRoot & {
   Main: typeof B2BAppMain;
 };
 
-const Sidebar: B2BAppSidebarComponent = Object.assign(B2BAppSidebar, {
+// Exported from this file only, so the docs can generate its props. The
+// displayName must follow the declaration directly for the props generator to read it
+export const Sidebar: B2BAppSidebarComponent = Object.assign(B2BAppSidebar, {
   Data: B2BAppSidebarData,
   Footer: B2BAppSidebarFooter,
 });
+Sidebar.displayName = 'Template.B2BApp.Sidebar';
 
 export const B2BApp: B2BAppComponent = Object.assign(B2BAppRoot, {
   Sidebar,
@@ -291,7 +297,5 @@ export const B2BApp: B2BAppComponent = Object.assign(B2BAppRoot, {
 });
 
 B2BApp.displayName = 'Template.B2BApp';
-B2BApp.Sidebar.displayName = 'Template.B2BApp.Sidebar';
 B2BApp.Sidebar.Data.displayName = 'Template.B2BApp.Sidebar.Data';
 B2BApp.Sidebar.Footer.displayName = 'Template.B2BApp.Sidebar.Footer';
-B2BApp.Main.displayName = 'Template.B2BApp.Main';
