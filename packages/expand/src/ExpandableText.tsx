@@ -9,7 +9,7 @@ import {
   Heading5,
   Paragraph,
   SubParagraph,
-} from '@entur/typography';
+} from '@entur/typography/legacy';
 
 import './ExpandableText.scss';
 
