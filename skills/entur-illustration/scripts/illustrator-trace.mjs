@@ -7,7 +7,8 @@
 //     [--size 360] [--threshold 110] [--max-stroke 20] [--contour 1.5] [--detail 1.0]
 //     [--contour-share 0.25] [--min-ink-width 4] [--roughen] [--fill-rough] [--ink-shift]
 //     [--construction animals] [--carriers profiles.ai] [--backdrop] [--underlay]
-//     [--no-features] [--no-simplify] [--object] [--vehicle]
+//     [--no-features] [--no-simplify] [--object] [--vehicle] [--no-roughen]
+//     [--clothes "x,y x,y"] [--open "x,y"] [--labels labels.json]
 //
 // Two traces of the same PNG on a `--size` pt artboard (360 puts a figure at
 // library scale):
@@ -96,11 +97,15 @@ const underlay = flag('underlay') || vehicle;
 const features = animals && !object && !flag('no-features');
 const simplify = animals && !flag('no-simplify');
 // Roughen 0.2 % on the strokes: on by default for an animal, whose
-// designer roughened the traced polar bear's outline like its ground line;
-// off for people and objects, whose traced draft already carries enough
-// tremor. `--roughen` turns it on, `--no-roughen` off.
+// designer roughened the traced polar bear's outline like its ground line,
+// and for a person, whose designer wants the same quiet tremor on the
+// Linje line (Mann sjåfør, Dec 2026); off for objects and vehicles.
+// `--roughen` turns it on, `--no-roughen` off. Fills are never roughened.
 const roughen =
-  flag('roughen') || (animals && !object && !vehicle && !flag('no-roughen'));
+  flag('roughen') ||
+  (((animals && !object && !vehicle) ||
+    (!animals && !vehicle && !flag('underlay'))) &&
+    !flag('no-roughen'));
 // People: points on the artboard, in the SVG's units ("x,y x,y"), that say
 // what a part is, which the pixels cannot: --clothes joins the parts under
 // its points into one fill named Clothes, for the clothing colour; --open
@@ -117,6 +122,21 @@ const clothesOpt = opt('clothes', null);
 const clothesAt = clothesOpt === null ? null : points(clothesOpt);
 const openOpt = opt('open', null);
 const openAt = openOpt === null ? null : points(openOpt);
+// --labels file.json: what each part of a person is and which piece it
+// belongs to, [{ point: [x, y], role, name }] in the SVG's units. role is
+// skin, clothes, object or open; name is the piece (Head, Hand left, Hair,
+// Shirt, Trousers, Shoe, Seat, Steering wheel). Adjacent parts with the same
+// name join into one fill, so every piece is its own fill: a fill named
+// "Clothes <name>" takes Fill/Cloth in Figma, "Skin <name>" Fill/Skin, an
+// object keeps its name. A part no label points at keeps the guess.
+const labelsOpt = opt('labels', null);
+const labelsAt = labelsOpt
+  ? JSON.parse(fs.readFileSync(labelsOpt, 'utf8')).filter(
+      l =>
+        Array.isArray(l.point) &&
+        ['skin', 'clothes', 'object', 'open'].includes(l.role),
+    )
+  : null;
 const [pngArg] = args;
 if (!pngArg || !fs.existsSync(pngArg)) {
   console.error(
@@ -249,6 +269,7 @@ const person = !animals && !vehicle && !underlay;
 const colour = person ? colourMasks(img, params.palette) : null;
 const masses =
   animals || person ? inkMasses(img, ground, person, colour) : null;
+params.roughenAbsolute = person;
 params.inkFromMask = animals || person;
 params.inkMask = masses ? masses.file : '';
 params.inkMasses = masses ? masses.count : 0;
@@ -270,6 +291,9 @@ const figureParts = person
   ? personParts(img, personGround, masses && masses.keep, colour, {
       clothes: clothesAt && clothesAt.map(toPx),
       open: openAt && openAt.map(toPx),
+      labels:
+        labelsAt &&
+        labelsAt.map(l => ({ ...l, at: toPx(l.point) })),
     })
   : null;
 // <Name>-parts.json: the parts before the clothes join, in the SVG's units,
@@ -299,6 +323,7 @@ if (figureParts) {
           point: [r2((p.point[0] + 0.5) * sx), r2((p.point[1] + 0.5) * sy)],
           role: p.role,
           guessed: p.guessed,
+          ...(p.name ? { name: p.name } : {}),
         })),
       },
       null,
@@ -1124,7 +1149,12 @@ log.push('features ' + P.features.length);
 // Roughen, as in the library's .ai sources.
 var roughened = 0;
 if (P.roughen) {
-  var fx = '<LiveEffect name="Adobe Roughen"><Dict data="R size 0.2 R asiz 0.2 R absoluteness 0 R dtal 63 R roundness 1 "/></LiveEffect>';
+  // A person's lines take an absolute tremor, the same on a short face
+  // line as on the long seat contour; a relative 0.2 % made the long lines
+  // wobble and left the short ones smooth (Mann sjåfør).
+  var fx = P.roughenAbsolute
+    ? '<LiveEffect name="Adobe Roughen"><Dict data="R size 0.3 R asiz 0.3 R absoluteness 1 R dtal 40 R roundness 1 "/></LiveEffect>'
+    : '<LiveEffect name="Adobe Roughen"><Dict data="R size 0.2 R asiz 0.2 R absoluteness 0 R dtal 63 R roundness 1 "/></LiveEffect>';
   // Strokes only: on large traced fills a relative Roughen turns the edge hairy.
   var all = paths(lg, []);
   for (var m = 0; m < all.length; m++) {
@@ -3407,13 +3437,23 @@ function personParts(
     ground,
     air: guessAir,
   });
+  // --labels: the designer's (or a reviewer's) word on a part's role and
+  // the piece it belongs to, over the guess.
+  const nameOf = new Map();
+  if (marks.labels)
+    for (const l of marks.labels) {
+      const label = partAt(l.at, id);
+      if (!label) continue;
+      role[label - 1] = l.role;
+      if (l.name) nameOf.set(label, String(l.name).trim());
+    }
   // The parts under the --clothes points become one part, Clothes, its
   // outline round all of them, so the clothing is one fill under its fold
   // and seam lines and takes the clothing colour in Figma. Without points,
   // the guessed clothes do; --clothes "" means none.
   const dressed = new Set();
-  const guessed = !marks.clothes;
-  if (guessed) {
+  const guessed = !marks.clothes && !marks.labels;
+  if (!marks.clothes) {
     for (const i of live) if (role[i] === 'clothes') dressed.add(i + 1);
   } else
     for (const point of marks.clothes) {
@@ -3433,7 +3473,7 @@ function personParts(
   };
   const listed = [...live]
     .sort((a, b) => parts[b].n - parts[a].n)
-    .map(i => ({ i, map: id, role: roleOf(i), guessed }));
+    .map(i => ({ i, map: id, role: roleOf(i), guessed, name: nameOf.get(i + 1) }));
   const ownCount = new Map();
   for (let k = 0; k < N; k++)
     if (asGrown[k] > 0)
@@ -3460,9 +3500,10 @@ function personParts(
     [asGrown, deepest(asGrown, w, h)],
   ]);
   const partsFile = listed
-    .map(({ i, map, role: r, guessed: g }) => ({
+    .map(({ i, map, role: r, guessed: g, name: nm }) => ({
       role: r,
       guessed: g,
+      name: nm,
       loops: partOutline(map, w, i + 1, listedBoxes.get(map)[i], smooth),
       point: deep.get(map).get(i + 1),
     }))
@@ -3480,33 +3521,53 @@ function personParts(
   // One fill per garment: the dressed parts of one tone that share a line
   // (the shirt halves, collar and sleeves; the two trouser legs) join into
   // one part named Clothes. White shoes stay apart from Tint trousers.
-  const garmentOf = new Map([...dressed].map(l => [l, l]));
+  // With --labels, parts join by name instead: adjacent parts with the
+  // same name (any role) are one piece, and a named piece never joins
+  // another, so the shirt, the trousers, each shoe, the head, each hand and
+  // the seat are a fill each.
+  const named = l => nameOf.has(l);
+  const pieces = new Set(dressed);
+  for (const l of nameOf.keys()) if (!parts[l - 1].out) pieces.add(l);
+  const garmentOf = new Map([...pieces].map(l => [l, l]));
   const garment = l =>
     garmentOf.get(l) === l
       ? l
       : garmentOf.set(l, garment(garmentOf.get(l))).get(l);
-  for (const [a, b, n] of pairsOf(1))
+  for (const [a, b, n] of pairsOf(1)) {
     if (
-      n >= Math.max(4, 0.01 * w) &&
-      garmentOf.has(a + 1) &&
-      garmentOf.has(b + 1) &&
-      parts[a].tint === parts[b].tint
+      n < Math.max(4, 0.01 * w) ||
+      !garmentOf.has(a + 1) ||
+      !garmentOf.has(b + 1)
     )
-      garmentOf.set(garment(a + 1), garment(b + 1));
+      continue;
+    const same =
+      named(a + 1) || named(b + 1)
+        ? nameOf.get(a + 1) === nameOf.get(b + 1)
+        : parts[a].tint === parts[b].tint;
+    if (same) garmentOf.set(garment(a + 1), garment(b + 1));
+  }
+  const pieceName = l => {
+    const nm = nameOf.get(l);
+    const r = role[l - 1];
+    if (dressed.has(l) || r === 'clothes')
+      return nm ? `Clothes ${nm}` : 'Clothes';
+    if (!nm) return '';
+    return r === 'skin' ? `Skin ${nm}` : nm;
+  };
   let garments = 0;
-  for (const l of dressed) {
+  for (const l of pieces) {
     const g = garment(l);
     const c = parts[g - 1];
     if (!c.name) {
-      c.name = 'Clothes';
-      garments++;
+      c.name = pieceName(g) || pieceName(l);
+      if (c.name.startsWith('Clothes')) garments++;
     }
     if (g === l) continue;
     const o = parts[l - 1];
     for (const key of ['n', 'white', 'pale', 'idn', 'cool']) c[key] += o[key];
     o.gone = true;
   }
-  if (dressed.size)
+  if (pieces.size)
     for (let k = 0; k < N; k++)
       if (garmentOf.has(id[k])) id[k] = garment(id[k]);
   for (const c of parts) c.tint = tintOf(c);
