@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import React from 'react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describeComponentContract } from '../../../../../../tests/jest/componentContract';
+import { Contrast } from '../../../Contrast';
 import { Template } from '..';
 
 describeComponentContract('Template.B2BApp', {
@@ -84,22 +86,28 @@ test('Sidebar takes a custom accessible name, and keeps aria-labelledby without 
   expect(nav).not.toHaveAttribute('aria-label');
 });
 
-test('Sidebar is standard by default and switches to contrast with the contrast prop', () => {
+test('Sidebar is standard by default and takes contrast from Contrast', () => {
   const { rerender } = render(
     <Template.B2BApp.Sidebar data-testid="sidebar" />,
   );
-  const sidebar = screen.getByTestId('sidebar');
-  expect(sidebar).not.toHaveClass('eds-contrast');
-  expect(sidebar).not.toHaveClass(
-    'eds-layout-template-b2bapp__sidebar--contrast',
-  );
+  expect(screen.getByTestId('sidebar')).not.toHaveClass('eds-contrast');
 
-  rerender(<Template.B2BApp.Sidebar data-testid="sidebar" contrast />);
+  rerender(<Contrast as={Template.B2BApp.Sidebar} data-testid="sidebar" />);
+  const sidebar = screen.getByTestId('sidebar');
   expect(sidebar).toHaveClass('eds-contrast');
-  expect(sidebar).toHaveClass('eds-layout-template-b2bapp__sidebar--contrast');
+  expect(sidebar).toHaveClass('eds-layout-template-b2bapp__sidebar');
+  expect(sidebar.tagName).toBe('NAV');
 });
 
+const collapse = () =>
+  document.documentElement.setAttribute('data-uniformen-sidebar', 'collapsed');
+
+afterEach(() =>
+  document.documentElement.removeAttribute('data-uniformen-sidebar'),
+);
+
 test('Esc dismisses the hover peek until the pointer leaves the sidebar', async () => {
+  collapse();
   const user = userEvent.setup();
   const onMouseLeave = jest.fn();
   render(
@@ -121,10 +129,150 @@ test('Esc dismisses the hover peek until the pointer leaves the sidebar', async 
 });
 
 test('Esc does nothing while the sidebar is not hovered', () => {
+  collapse();
   render(<Template.B2BApp.Sidebar data-testid="sidebar" />);
   // keydown on document stands in for a key press with focus elsewhere on the page
   fireEvent.keyDown(document, { key: 'Escape' });
   expect(screen.getByTestId('sidebar')).not.toHaveClass(
     'eds-layout-template-b2bapp__sidebar--peek-dismissed',
   );
+});
+
+test('Esc in the peek moves focus to the toggle in the top bar', async () => {
+  collapse();
+  const user = userEvent.setup();
+  render(
+    <>
+      <button data-uniformen-sidebar-toggle="true">Sidemeny</button>
+      <Template.B2BApp.Sidebar>
+        <a href="#linjer">Linjer</a>
+      </Template.B2BApp.Sidebar>
+    </>,
+  );
+
+  act(() => screen.getByRole('link', { name: 'Linjer' }).focus());
+  await user.keyboard('{Escape}');
+  expect(screen.getByRole('button', { name: 'Sidemeny' })).toHaveFocus();
+});
+
+test('Esc leaves focus in a docked sidebar', async () => {
+  const user = userEvent.setup();
+  render(
+    <>
+      <button data-uniformen-sidebar-toggle="true">Sidemeny</button>
+      <Template.B2BApp.Sidebar>
+        <a href="#linjer">Linjer</a>
+      </Template.B2BApp.Sidebar>
+    </>,
+  );
+
+  const link = screen.getByRole('link', { name: 'Linjer' });
+  act(() => link.focus());
+  await user.keyboard('{Escape}');
+  expect(link).toHaveFocus();
+});
+
+const dismissed = 'eds-layout-template-b2bapp__sidebar--peek-dismissed';
+const held = 'eds-layout-template-b2bapp__sidebar--peek-held';
+
+test('a dismissed peek resets when focus leaves the sidebar', async () => {
+  collapse();
+  const user = userEvent.setup();
+  render(
+    <>
+      <Template.B2BApp.Sidebar data-testid="sidebar">
+        <a href="#linjer">Linjer</a>
+      </Template.B2BApp.Sidebar>
+      <button>Utenfor</button>
+    </>,
+  );
+  const sidebar = screen.getByTestId('sidebar');
+
+  act(() => screen.getByRole('link', { name: 'Linjer' }).focus());
+  await user.keyboard('{Escape}');
+  expect(sidebar).toHaveClass(dismissed);
+
+  act(() => screen.getByRole('button', { name: 'Utenfor' }).focus());
+  expect(sidebar).not.toHaveClass(dismissed);
+});
+
+test('Esc that a component inside already handled leaves the peek open', async () => {
+  collapse();
+  const user = userEvent.setup();
+  render(
+    <Template.B2BApp.Sidebar data-testid="sidebar">
+      <input
+        aria-label="Søk"
+        onKeyDown={event => {
+          if (event.key === 'Escape') event.preventDefault();
+        }}
+      />
+    </Template.B2BApp.Sidebar>,
+  );
+
+  await user.click(screen.getByRole('textbox', { name: 'Søk' }));
+  await user.keyboard('{Escape}');
+  expect(screen.getByTestId('sidebar')).not.toHaveClass(dismissed);
+});
+
+test('the peek is held open while a dialog opened from it has focus', () => {
+  collapse();
+  render(
+    <>
+      <Template.B2BApp.Sidebar data-testid="sidebar">
+        <a href="#linjer">Linjer</a>
+      </Template.B2BApp.Sidebar>
+      <div role="dialog" aria-modal="true">
+        <button>I dialogen</button>
+      </div>
+      <button>Utenfor</button>
+    </>,
+  );
+  const sidebar = screen.getByTestId('sidebar');
+  const link = screen.getByRole('link', { name: 'Linjer' });
+
+  act(() => link.focus());
+  act(() => screen.getByRole('button', { name: 'I dialogen' }).focus());
+  expect(sidebar).toHaveClass(held);
+
+  // Focus returns to the trigger when the dialog closes
+  act(() => link.focus());
+  expect(sidebar).not.toHaveClass(held);
+
+  act(() => screen.getByRole('button', { name: 'I dialogen' }).focus());
+  act(() => screen.getByRole('button', { name: 'Utenfor' }).focus());
+  expect(sidebar).not.toHaveClass(held);
+});
+
+test('Sidebar passes mouse and focus handlers through', async () => {
+  const user = userEvent.setup();
+  const onMouseEnter = jest.fn();
+  const onFocus = jest.fn();
+  const onBlur = jest.fn();
+  render(
+    <>
+      <Template.B2BApp.Sidebar
+        data-testid="sidebar"
+        onMouseEnter={onMouseEnter}
+        onFocus={onFocus}
+        onBlur={onBlur}
+      >
+        <a href="#linjer">Linjer</a>
+      </Template.B2BApp.Sidebar>
+      <button>Utenfor</button>
+    </>,
+  );
+
+  await user.hover(screen.getByTestId('sidebar'));
+  act(() => screen.getByRole('link', { name: 'Linjer' }).focus());
+  act(() => screen.getByRole('button', { name: 'Utenfor' }).focus());
+  expect(onMouseEnter).toHaveBeenCalledTimes(1);
+  expect(onFocus).toHaveBeenCalledTimes(1);
+  expect(onBlur).toHaveBeenCalledTimes(1);
+});
+
+test('Sidebar forwards its ref', () => {
+  const ref = React.createRef<HTMLElement>();
+  render(<Template.B2BApp.Sidebar ref={ref} data-testid="sidebar" />);
+  expect(ref.current).toBe(screen.getByTestId('sidebar'));
 });
