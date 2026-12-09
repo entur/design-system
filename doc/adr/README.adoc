@@ -118,7 +118,7 @@ What other options were considered and why were they rejected?
 |xref:0007-legacy-typography-entry.adoc[The legacy typography moves to a `/legacy` entry]
 |Accepted
 
-|8
-|xref:0008-no-zero-major.adoc[Packages are published from 1.0.0, never on 0.x]
+|17
+|xref:0017-no-zero-major.adoc[Packages are published from 1.0.0, never on 0.x]
 |Accepted
 |===

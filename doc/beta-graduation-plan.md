@@ -47,9 +47,11 @@ Scanner data from 2026-12-02 (130 repos scanned):
    comes after 4.0. Dev console warnings wait until that is done.
 6. **No other betas graduate in this round.** Flex, Grid and Footer need no major and change
    no 0.x package, so they can graduate any time as a minor.
-7. **0.x packages go to 1.0.0:** a11y, alert, chip, fileupload, loader, tab and utils.
-8. **`@entur/grid` is left as it is.** It stays on 0.x until layout `Grid` graduates, and is
-   then removed and deprecated on npm.
+7. **0.x packages go to 1.0.0:** a11y, alert, chip, fileupload, grid, loader, tab and utils
+   ([ADR 17](adr/0017-no-zero-major.adoc)).
+8. **`@entur/grid` goes to 1.0.0 now, and is deprecated later.** Tools that merge dependency
+   updates automatically stop on 0.x packages. It is deprecated on npm when layout `Grid`
+   graduates, which is not part of this round.
 9. **Deprecated APIs removed in this round.**
    - `useRandomId` (utils, 0 uses).
    - Not the alert variants `info`/`error`: they are used 465 times in 51 repos (scan from
@@ -74,14 +76,14 @@ Scanner data from 2026-12-02 (130 repos scanned):
 
 ## Expected versions
 
-| Phase | Package                                           | Version                       |
-| ----- | ------------------------------------------------- | ----------------------------- |
-| A     | typography                                        | 3.3.0 (`/legacy`)             |
-| A     | packages using legacy typography                  | patch (import path)           |
-| B     | typography                                        | 4.0.0                         |
-| B     | other packages                                    | patch (new dependency ranges) |
-| C     | a11y, alert, chip, fileupload, loader, tab, utils | 1.0.0                         |
-| C     | other packages                                    | patch (new dependency ranges) |
+| Phase | Package                                                 | Version                       |
+| ----- | ------------------------------------------------------- | ----------------------------- |
+| A     | typography                                              | 3.3.0 (`/legacy`)             |
+| A     | packages using legacy typography                        | patch (import path)           |
+| B     | typography                                              | 4.0.0                         |
+| B     | other packages                                          | patch (new dependency ranges) |
+| C     | a11y, alert, chip, fileupload, grid, loader, tab, utils | 1.0.0                         |
+| C     | other packages                                          | patch (new dependency ranges) |
 
 All phases are released stable from main.
 
@@ -241,7 +243,7 @@ One PR with one commit per package. It can be released before or after phase B.
 ### C2. 0.x to 1.0.0
 
 - **utils.** Remove `useRandomId`.
-- **a11y, alert, chip, fileupload, loader, tab.** One commit per package, each with a `BREAKING
+- **a11y, alert, chip, fileupload, grid, loader, tab.** One commit per package, each with a `BREAKING
 CHANGE` footer and a file change in the package (for example its README: "Stable API from
   1.0.0").
 
