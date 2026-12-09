@@ -24,7 +24,7 @@ Stress-test a plan until we agree on it, and write down what we decide while we 
 
 Write as each decision is settled, not at the end.
 
-- **New ADR** when a decision is hard to reverse, would surprise someone without the context, or picks between real alternatives. Follow the template in [doc/adr/README.adoc](../../../doc/adr/README.adoc), and add it to the index there with status `Proposed`. Take the number from the command in "Keeping them true" there: numbers are never reused, also not those of deleted ADRs or ADRs on other branches.
+- **New ADR** when a decision is hard to reverse, would surprise someone without the context, or picks between real alternatives. Follow the template in [doc/adr/README.adoc](../../../doc/adr/README.adoc), and add it to the index there. Take the number from the command in "Keeping them true" there: numbers are never reused, also not those of deleted ADRs or ADRs on other branches.
 - **Changed decision**: never rewrite the decision in an accepted ADR. Write a new ADR that replaces it, following "Keeping them true" in [doc/adr/README.adoc](../../../doc/adr/README.adoc): name the old ADR by number under _Alternatives_ with why it was dropped, take over its `Amends`/`Amended by` links, update every link to it (including its `AGENTS.md` line), then delete it and its row in the index.
 - **Added to, not replaced**: write a new ADR and link both, `Amends: ADR N` in the new one and `Amended by: ADR N` in the old one.
 - **Still true, more detail**: small clarifications to an accepted ADR, such as a retirement trigger or a link, are fine. Keep the decision itself unchanged.
@@ -37,4 +37,4 @@ Write in English, like the rest of the internal docs. Keep ADRs short: a page at
 
 ## Finishing
 
-Summarise the decisions in a table: decision, result, where it is recorded. Then list the files written and which commit or PR they belong to. New ADRs stay `Proposed` while the PR is open. Remind the user to set them to `Accepted`, in the ADR and in the index, as the last change before merging.
+Summarise the decisions in a table: decision, result, where it is recorded. Then list the files written and which commit or PR they belong to.
