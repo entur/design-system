@@ -769,6 +769,17 @@
     "email",
     "message"
   ],
+  "Travel card": [
+    "reisekort",
+    "kort",
+    "hånd",
+    "holde",
+    "billett",
+    "travel card",
+    "card",
+    "hand",
+    "ticket"
+  ],
   "Scooter": ["sparkesykkel", "elsparkesykkel", "scooter", "e-scooter"],
   "Train": ["tog", "jernbane", "train", "railway"],
   "Bus": ["buss", "bus"],
