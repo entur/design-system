@@ -12,7 +12,7 @@ import classNames from 'classnames';
 
 import { DeleteIcon, FileIcon } from '@entur/icons';
 import { IconButton } from '@entur/button';
-import { Label } from '@entur/typography';
+import { Label } from '@entur/typography/legacy';
 
 import './FileUpload.scss';
 

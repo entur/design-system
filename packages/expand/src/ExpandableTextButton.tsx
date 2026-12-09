@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heading5 } from '@entur/typography';
+import { Heading5 } from '@entur/typography/legacy';
 import { ExpandArrow } from './ExpandArrow';
 
 export type ExpandableTextButtonProps = {

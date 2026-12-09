@@ -23,6 +23,14 @@ Designsystemet er delt opp i et knippe forskjellige pakker, som lastes ned enkel
 
 Alle pakkene krever React 18 eller nyere – `react` og `react-dom` er `peerDependencies`, så de installeres av prosjektet ditt.
 
+### Krav til verktøy
+
+Noen pakker har flere innganger, som `@entur/layout/beta`, og pakkene importerer dem fra hverandre. Verktøyene dine må derfor støtte `exports` i `package.json`:
+
+- **TypeScript:** `moduleResolution` satt til `bundler`, `node16` eller `nodenext`. Med `node` finner ikke TypeScript inngangene.
+- **Tester:** Jest 28 eller nyere, eller Vitest. Eldre Jest feiler med `Cannot find module` når en test rendrer komponenter som bruker en slik inngang.
+- **Bundler:** Vite, Next.js og webpack 5 støtter det. Webpack 4, som eldre Create React App-prosjekter bruker, gjør ikke det.
+
 Du kan bruke `yarn` eller `npm` til å installere pakkene – det er opp til prosjektet ditt. Har prosjektet ditt en `yarn.lock`, bruker du `yarn add`, og har du `package-lock.json`, så bruker du `npm`.
 
 Velg gjerne det du bruker i prosjektet ditt under «Innstillinger» i toppmenyen.

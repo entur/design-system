@@ -4,7 +4,7 @@ import copy from 'copy-text-to-clipboard';
 
 import { IconButton } from '@entur/button';
 import { CopyIcon } from '@entur/icons';
-import { PreformattedText } from '@entur/typography';
+import { PreformattedText } from '@entur/typography/legacy';
 
 import { useToast } from './ToastProvider';
 

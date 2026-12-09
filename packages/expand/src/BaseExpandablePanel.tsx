@@ -1,7 +1,7 @@
 import React, { CSSProperties } from 'react';
 import classNames from 'classnames';
 
-import { Heading5 } from '@entur/typography';
+import { Heading5 } from '@entur/typography/legacy';
 import { BaseExpand } from './BaseExpand';
 import { ExpandArrow } from './ExpandArrow';
 

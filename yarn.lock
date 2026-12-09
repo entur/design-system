@@ -6196,7 +6196,6 @@ __metadata:
     "@entur/modal": "workspace:^"
     "@entur/tokens": "workspace:^"
     "@entur/tooltip": "workspace:^"
-    "@entur/typography": "workspace:^"
     "@entur/utils": "workspace:^"
     "@floating-ui/react-dom": "npm:^2.1.6"
     "@internationalized/date": "npm:^3.11.0"
