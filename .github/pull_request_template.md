@@ -46,7 +46,7 @@
 - [ ] Navnestandarder følges
 - [ ] Kode og Figma reflekterer hverandre
 - [ ] Dokumentasjonen er oppdatert (hvis aktuelt)
-- [ ] ADR-er er lagt til eller oppdatert (hvis endringen tar eller endrer en beslutning, se `doc/adr/`)
+- [ ] ADR-er er lagt til eller oppdatert (hvis endringen tar eller endrer en beslutning, se `doc/adr/`), og satt til `Accepted` rett før merge
 - [ ] Ingen ubrukte imports / varsler / console.logs
 - [ ] Kommentarer fra Copilot etter siste push er fulgt opp
 
