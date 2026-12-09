@@ -1,0 +1,76 @@
+== 12. B2B apps get a new template, and `Template.Portal` is deprecated later
+
+Date: 2026-12-07
+
+Applies to: `packages/layout/src/beta/templates/`
+
+Revisit when: the new template is published as beta, to set when `Template.Portal` is deprecated.
+
+== Status
+Proposed
+
+== Context
+`Template.Portal` in `@entur/layout/beta` was built for the layout B2B apps
+used before. The new B2B design puts a shared top bar from Uniformen above a
+sidebar, and the two do not fit together:
+
+* Portal's sidebar has its own collapse button on its edge. In the new design
+  the button is in the top bar.
+* Portal's sidebar has `Logo` and `User` slots. In the new design the logo and
+  the user menu are in the top bar, so apps that use both show them twice.
+* Portal fills the whole viewport height (`100dvh`). Under a top bar it
+  overflows.
+* The collapsed width, the padding and the default colour (contrast) differ
+  from the new design.
+
+In the scan of 2026-12-07, 6 of 130 scanned repos use `Template.Portal`. 4 use
+`Sidebar.Logo` and 3 use `Sidebar.User`.
+
+== Decision
+The B2B app pattern on the documentation site is our recommendation for how
+B2B apps look and behave. Uniformen implements its top bar, and we recommend
+that apps use it. The new template implements the rest of the pattern.
+
+The pattern can recommend more than Uniformen does, but the pattern page must
+not say that Uniformen has a feature it lacks. Where Uniformen does something
+the pattern advises against, the difference is raised with the team that
+owns Uniformen.
+
+B2B apps get a new template in `@entur/layout/beta`, next to
+`Template.Portal`: `Template.B2BApp`, with `Template.B2BApp.Sidebar` and
+`Template.B2BApp.Main`. Portal is not changed to fit the new design.
+
+The name uses Entur's words for the audience (B2B) and the kind of page (an
+app you log in to and work in, not an information page), instead of a
+structural name such as `AppShell`. The pattern's own names, such as Topbar
+B2B and Sidebar B2B, stay as they are: the template is one implementation of
+the pattern, not the pattern itself.
+
+Portal will be deprecated once the new template can replace it. When is
+decided when the new template is published.
+
+== Consequences
+=== Positive
+* Apps on Portal do not have to migrate on our schedule.
+* The new template's API is shaped by the new design, without Portal's
+  slots and collapse model.
+
+=== Negative
+* Two B2B templates exist side by side for a while, and the docs must say
+  which one to use.
+* Fixes that apply to both must be made twice until Portal is removed.
+
+== Alternatives
+* *Change Portal to fit the new design*: both are beta, so this is allowed in
+  a minor (xref:0005-public-interface.adoc[ADR 5]), but every Portal app
+  would break at once, and the slots the new design moves out would have to
+  be removed.
+* *Keep Portal and do not deprecate it*: two templates for the same kind of
+  app, with no guidance on which to use.
+* *`AppShell`*, the usual structural name in other design systems: an
+  internal Entur package already uses the name for something else, for the
+  same apps.
+* *A name with Portal or Uniformen in it*: Portal is the old template, and
+  Uniformen is only the top bar.
+* *`B2B`* alone: names the audience but not the kind of page, so it could be
+  picked for information pages too.

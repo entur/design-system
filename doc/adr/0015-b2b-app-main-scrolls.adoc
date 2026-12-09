@@ -1,0 +1,74 @@
+== 15. In the B2B app template, `main` scrolls, not the window
+
+Date: 2026-12-08
+
+Applies to: `packages/layout/src/beta/templates/b2bapp/`
+
+Revisit when: B2B apps need window scroll for something the template cannot offer, or Uniformen's top bar becomes sticky.
+
+== Status
+Proposed
+
+== Context
+The template fills the viewport below Uniformen's top bar. Either the window
+scrolls, with a sticky sidebar, or `main` gets a fixed height and scrolls on
+its own.
+
+B2B apps are work tools. Many have maps, wide tables, split views or other
+content that needs a fixed height. Many pages in `main` are micro frontends,
+built by other teams, that should not need to know about the shell around
+them.
+
+Design systems for general web pages, such as Primer, Ant Design and Carbon,
+let the window scroll. Atlassian's navigation system, which is built for work
+tools, gives `main` a fixed height and lets it scroll. `Template.Portal` does
+the same.
+
+Uniformen's top bar is not sticky, so with window scroll it would scroll
+away.
+
+== Decision
+`main` gets the height of the viewport below the top bar and scrolls on its
+own. The window does not scroll. The sidebar keeps its full height.
+
+In print, the template drops the fixed height and `main` stops clipping, so
+the content flows over pages.
+
+Only the top bar is taken off the height. Content above the bar, such as a
+consent banner, makes the window scroll by its own height. Once it is
+scrolled out, the bar is at the top and the template fills the rest, with no
+sticky positioning. To keep this working, the template never sets
+`overflow: hidden` on `html` or `body`, never uses `position: fixed`, and
+never sets `overscroll-behavior: contain` on `main`, which would stop a
+scroll in `main` from passing on to the window.
+
+The docs say that `main` is the scroll container, and show how an app
+scrolls it, for example back to the top on a route change. `Main` forwards
+its `ref` for this.
+
+== Consequences
+=== Positive
+* Content that needs a fixed height, such as a map, works without extra
+  setup.
+* Micro frontends get a container to fill and need no knowledge of the top
+  bar or the sidebar.
+* It does not depend on changes to Uniformen.
+* Moving from `Template.Portal` keeps the same scroll model.
+
+=== Negative
+* Code that listens to `window` scroll, scroll restoration in routers and
+  scroll to top on route change must target `main` instead.
+* macOS overscroll bounce and the scrollbar apply to `main` only, not to the
+  whole page.
+* With a banner above the bar, a scroll in `main` scrolls `main` first. The
+  banner moves out only when `main` reaches its end, or when the user scrolls
+  over the bar or the sidebar.
+
+== Alternatives
+* *Window scroll with a sticky sidebar*: works with browser defaults for
+  scroll restoration and printing, but the top bar scrolls away until
+  Uniformen makes it sticky, full-height content must set its own height,
+  and wide content makes the whole page scroll sideways.
+* *Window scroll by default, with an option for a fixed-height `main`*: two
+  models to document, test and support, and micro frontends would have to
+  handle both.

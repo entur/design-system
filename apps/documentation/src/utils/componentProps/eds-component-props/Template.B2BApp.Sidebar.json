@@ -1,0 +1,104 @@
+{
+  "tags": {},
+  "description": "",
+  "displayName": "Template.B2BApp.Sidebar",
+  "methods": [],
+  "props": {
+    "aria-label": {
+      "defaultValue": {
+        "value": "'Sidemeny'"
+      },
+      "description": "Accessible name of the navigation landmark",
+      "name": "aria-label",
+      "declarations": [
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "string | undefined"
+      }
+    },
+    "className": {
+      "defaultValue": null,
+      "description": "",
+      "name": "className",
+      "declarations": [
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "string | undefined"
+      }
+    },
+    "style": {
+      "defaultValue": null,
+      "description": "",
+      "name": "style",
+      "declarations": [
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "CSSProperties | undefined"
+      }
+    },
+    "children": {
+      "defaultValue": null,
+      "description": "Content of the sidebar, such as `Sidebar.Data`, `SideNavigation` and `Sidebar.Footer`",
+      "name": "children",
+      "declarations": [
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "ReactNode"
+      }
+    },
+    "as": {
+      "defaultValue": null,
+      "description": "An override of the default HTML tag.\nCan also be another React component.",
+      "name": "as",
+      "declarations": [
+        {
+          "fileName": "node_modules/@entur/utils/dist/PolymorphicComponent.d.ts",
+          "name": "TypeLiteral"
+        },
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "(\"nav\" & ElementType<any, keyof IntrinsicElements>) | undefined"
+      }
+    },
+    "ref": {
+      "defaultValue": null,
+      "description": "",
+      "name": "ref",
+      "declarations": [
+        {
+          "fileName": "packages/layout/src/beta/templates/b2bapp/B2BApp.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "Ref<Element> | undefined"
+      }
+    }
+  }
+}

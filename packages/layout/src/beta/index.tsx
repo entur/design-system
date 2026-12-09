@@ -17,6 +17,12 @@ export type {
 } from './Flex';
 export type { SpacingValue, ResponsiveValue } from './utils';
 export type {
+  B2BAppComponent,
+  B2BAppMainProps,
+  B2BAppProps,
+  B2BAppSectionProps,
+  B2BAppSidebarComponent,
+  B2BAppSidebarProps,
   PortalComponent,
   PortalMainProps,
   PortalProps,

@@ -1,0 +1,211 @@
+@use '@entur/tokens/dist/styles.scss' as t;
+
+// Wait before the collapsed sidebar opens on hover, so a mouse passing by does not open it
+$peek-open-delay: 200ms;
+// Both directions start fast and settle softly
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$open-duration: 300ms;
+$close-duration: 250ms;
+// Width of the fade at the moving edge, so text fades out instead of being cut
+$edge-fade-width: 3rem;
+// Read where it is used, so an override on the sidebar itself works too
+$sidebar-width: var(--eds-sidebar-width, 20rem);
+
+// The public variables are the ones the docs list: --eds-viewport-height,
+// --eds-sidebar-width and --eds-b2bapp-main-padding. They are only read, never
+// set, so an override works on :root or on the template. The rest are internal.
+// Uniformen scopes --top-nav-height to its own element, so its values are copied here.
+// Only --uniformen-env-strip-height is on :root and can be read directly.
+.eds-layout-template-b2bapp {
+  --eds-b2bapp-topbar-height: 4rem;
+  --eds-b2bapp-sidebar-collapsed-width: 0.5rem;
+  --eds-b2bapp-sidebar-border-width: 1px;
+  --eds-b2bapp-main-padding-default: var(--size-16);
+
+  display: flex;
+  width: 100%;
+  // Only the top bar is taken off. Anything above it, such as a consent banner,
+  // makes the window scroll by its own height and then leaves the bar at the top.
+  height: calc(var(--eds-viewport-height, 100dvh) - var(--eds-b2bapp-topbar-height) - var(--uniformen-env-strip-height, 0rem));
+  min-height: 0;
+
+  @media (max-width: #{t.$breakpoints-large}) {
+    --eds-b2bapp-topbar-height: 3.5rem;
+    --eds-b2bapp-main-padding-default: var(--size-10) var(--size-8);
+  }
+}
+
+.eds-layout-template-b2bapp__sidebar {
+  // A border, not a shadow, so the edge shows on both white and tinted pages
+  --eds-b2bapp-sidebar-border: var(--basecolors-stroke-subduedalt);
+  --eds-b2bapp-sidebar-background: var(--basecolors-frame-default);
+
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: $sidebar-width;
+  border-inline-end: var(--eds-b2bapp-sidebar-border-width) solid var(--eds-b2bapp-sidebar-border);
+  background-color: var(--eds-b2bapp-sidebar-background);
+  transition: width $ease $open-duration;
+
+  // Set by wrapping the sidebar in Contrast. The extra class beats the
+  // background that .eds-contrast sets (specificity 0,2,0).
+  .eds-layout-template-b2bapp &.eds-contrast {
+    // No semantic token yet; the same colour as Uniformen's contrast bar border
+    --eds-b2bapp-sidebar-border: var(--blue-80);
+    // Same as the Figma pattern and Uniformen's contrast bar
+    --eds-b2bapp-sidebar-background: var(--basecolors-frame-contrastalt-2);
+
+    color: var(--basecolors-text-light);
+    background-color: var(--eds-b2bapp-sidebar-background);
+  }
+
+  // Dark mode matches Uniformen's dark bar. As in the bar, contrast looks the same as standard.
+  // Matches data-color-mode on an ancestor or on the template itself. Both this
+  // and the contrast rule above are 0,3,0, so this one wins by coming after it.
+  :is([data-color-mode='dark'] .eds-layout-template-b2bapp, .eds-layout-template-b2bapp[data-color-mode='dark']) & {
+    // No semantic token yet; the same colour as Uniformen's dark bar border
+    --eds-b2bapp-sidebar-border: var(--ebony-70);
+    --eds-b2bapp-sidebar-background: var(--basecolors-frame-subdued);
+  }
+
+  :root[data-uniformen-sidebar='collapsed'] & {
+    width: var(--eds-b2bapp-sidebar-collapsed-width);
+    transition-duration: $close-duration;
+  }
+
+  // Widens the hover area of the collapsed strip to 1rem without changing how it looks
+  :root[data-uniformen-sidebar='collapsed'] &::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    width: var(--eds-b2bapp-sidebar-collapsed-width);
+  }
+}
+
+// The panel follows the sidebar's width, or opens over the content while the strip is hovered.
+// Its content keeps a fixed width, so it is revealed rather than reflowed.
+.eds-layout-template-b2bapp__sidebar-panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  width: $sidebar-width;
+  overflow: hidden;
+  border-inline-end: inherit;
+  background-color: var(--eds-b2bapp-sidebar-background);
+  transition: width $ease $open-duration, box-shadow $ease $open-duration;
+
+  // Fades the text near the moving edge. Hidden once the panel is fully open.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: $edge-fade-width;
+    background: linear-gradient(to right, transparent, var(--eds-b2bapp-sidebar-background));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity ease-in $open-duration;
+  }
+
+  :root[data-uniformen-sidebar='collapsed'] & {
+    // Above the app's sticky elements, but under Uniformen's bar (popover level) and its shadow
+    z-index: t.$z-indexes-popover - 1;
+    width: var(--eds-b2bapp-sidebar-collapsed-width);
+    visibility: hidden;
+    transition: width $ease $close-duration, box-shadow $ease $close-duration, visibility 0s $close-duration;
+
+    &::after {
+      opacity: 1;
+      transition: none;
+    }
+  }
+
+  // Opens from the strip while hovered, and closes when the mouse leaves
+  // Also stays open while focus is inside, such as in a dropdown the user is typing in
+  // and while a dialog opened from it is open, so focus can return to its trigger
+  :root[data-uniformen-sidebar='collapsed']
+    .eds-layout-template-b2bapp__sidebar:is(:hover, :focus-within, .eds-layout-template-b2bapp__sidebar--peek-held):not(
+      .eds-layout-template-b2bapp__sidebar--peek-dismissed
+    )
+    & {
+    width: $sidebar-width;
+    visibility: visible;
+    // Floats over the content, so it gets a shadow
+    box-shadow: t.$shadows-box-shadow;
+    transition: width $ease $open-duration $peek-open-delay, box-shadow $ease $open-duration $peek-open-delay, visibility 0s $peek-open-delay;
+
+    &::after {
+      opacity: 0;
+      transition: opacity ease-in $open-duration $peek-open-delay;
+    }
+  }
+}
+
+.eds-layout-template-b2bapp__sidebar-content {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(#{$sidebar-width} - var(--eds-b2bapp-sidebar-border-width));
+  height: 100%;
+  padding-block: var(--size-8) var(--size-10);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+// Only the duration is removed, so the open delay stays
+@media (prefers-reduced-motion: reduce) {
+  .eds-layout-template-b2bapp__sidebar,
+  .eds-layout-template-b2bapp__sidebar::after,
+  .eds-layout-template-b2bapp__sidebar-panel,
+  .eds-layout-template-b2bapp__sidebar-panel::after {
+    transition-duration: 0s !important;
+  }
+}
+
+.eds-layout-template-b2bapp__sidebar-data {
+  padding: var(--size-5) var(--size-10) var(--size-8);
+}
+
+// A group heading in SideNavigation has its own 1.5rem above the text, so the
+// sidebar leaves less space before it. The first text in the navigation then
+// starts about as far down whether it opens with a link or a group.
+.eds-layout-template-b2bapp__sidebar-content:has(> .eds-side-navigation-beta:first-child > .eds-side-navigation-beta__group:first-child) {
+  padding-block-start: var(--size-5);
+}
+
+.eds-layout-template-b2bapp__sidebar-data:has(+ .eds-side-navigation-beta > .eds-side-navigation-beta__group:first-child) {
+  padding-block-end: var(--size-5);
+}
+
+.eds-layout-template-b2bapp__sidebar-footer {
+  margin-block-start: auto;
+  padding-inline: var(--size-8);
+}
+
+.eds-layout-template-b2bapp__main {
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-width: 0;
+  // Set the public variable to 0 for content that runs edge to edge, such as a map
+  padding: var(--eds-b2bapp-main-padding, var(--eds-b2bapp-main-padding-default));
+  overflow: auto;
+}
+
+// Main is the scroll container on screen. In print, the content flows over pages instead of being cut.
+@media print {
+  .eds-layout-template-b2bapp {
+    height: auto;
+  }
+
+  // Navigation is of no use on paper
+  .eds-layout-template-b2bapp__sidebar {
+    display: none;
+  }
+
+  .eds-layout-template-b2bapp__main {
+    overflow: visible;
+  }
+}

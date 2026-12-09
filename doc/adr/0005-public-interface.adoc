@@ -4,6 +4,8 @@ Date: 2026-11-25
 
 Applies to: every `feat` and `fix` in `packages/`, and the `BREAKING CHANGE` footers that decide a major version
 
+Amended by: xref:0016-documented-css-variables-are-public.adoc[ADR 16]
+
 Revisit when: the scanner shows consumers overriding `eds-*` classes so widely that changing them breaks most apps, or consumers ask for a documented set of stable classes.
 
 == Status
@@ -29,7 +31,9 @@ is breaking.
 
 * exports and their props and types, except internal exports
   (xref:0003-internal-exports.adoc[ADR 3]) and anything under a `beta` entry
-* tokens: base tokens and `--components-*`
+* tokens: base tokens and `--components-*`. `--components-*` are meant for
+  building our components in other technology or variants of them, not for
+  adjusting a component in an app.
 * stylesheet entry points, such as `@entur/button/styles`, and `exports` subpaths
 * `data-*` attributes meant for consumers, such as `data-color-mode`
 * how consumer CSS wins: selector specificity and cascade layers

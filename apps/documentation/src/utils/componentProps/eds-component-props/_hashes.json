@@ -1099,5 +1099,13 @@
       "FooterLinkGroup.json",
       "Footer.json"
     ]
+  },
+  "layout/src/beta/templates/b2bapp/B2BApp.tsx": {
+    "hash": "ac678ffdd74133ed5b66a53bafda92d7",
+    "outputs": [
+      "Template.B2BApp.Main.json",
+      "Template.B2BApp.Sidebar.json",
+      "Template.B2BApp.json"
+    ]
   }
 }

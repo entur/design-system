@@ -25,11 +25,20 @@ Confluence and say only that it exists.
 
 == Keeping them true
 
+This folder holds only decisions that still apply. The code says what
+applies; an ADR says why.
+
 * Before changing code an ADR applies to, read the ADR. If the change goes
-  against it, write a new ADR in the same PR, and set the old one's status to
-  `Deprecated`, with a line saying which ADR replaces it.
+  against it, write a new ADR in the same PR. Name the old decision under
+  *Alternatives* ("we did this, and dropped it, because …"), then delete the
+  old ADR and its row in the index. Git keeps it. Numbers are not reused.
+* If a new ADR adds to an accepted one without replacing it, link both, before
+  *Revisit when*: `Amends: ADR N` in the new one and `Amended by: ADR N` in
+  the old one. Read both.
 * Never rewrite the decision in an accepted ADR. Small clarifications are fine.
-* Statuses: `Proposed`, `Accepted`, `Deprecated`.
+* Delete an ADR that no longer meets the bar above.
+* Statuses: `Proposed` while the PR is open, `Accepted` when it is ready to merge.
+  Set it in the PR before merging, so `main` only has accepted ADRs.
 
 == Template
 
@@ -41,10 +50,12 @@ Date: YYYY-MM-DD
 
 Applies to: paths or areas of the code
 
+Amends: optional, ADR N when this adds to an ADR without replacing it
+
 Revisit when: optional, what would make us reconsider
 
 == Status
-Accepted | Proposed | Deprecated
+Accepted | Proposed
 
 == Context
 What is the problem or situation that requires a decision?
@@ -97,4 +108,24 @@ What other options were considered and why were they rejected?
 |8
 |xref:0008-no-zero-major.adoc[Packages are published from 1.0.0, never on 0.x]
 |Accepted
+
+|12
+|xref:0012-new-b2b-app-template.adoc[B2B apps get a new template, and `Template.Portal` is deprecated later]
+|Proposed
+
+|13
+|xref:0013-b2b-app-template-uniformen-first.adoc[The first version of the B2B app template works only with Uniformen]
+|Proposed
+
+|14
+|xref:0014-templates-take-contrast-from-contrast.adoc[New templates get contrast from `Contrast`, not from a prop]
+|Proposed
+
+|15
+|xref:0015-b2b-app-main-scrolls.adoc[In the B2B app template, `main` scrolls, not the window]
+|Proposed
+
+|16
+|xref:0016-documented-css-variables-are-public.adoc[CSS variables listed in the docs are public]
+|Proposed
 |===
