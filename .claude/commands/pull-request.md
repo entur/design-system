@@ -23,7 +23,7 @@ Run these in parallel:
 
 Then read the changed files that show intent: source in `packages/`, workflows, config, `AGENTS.md`, ADRs. Skip tests, lockfiles and generated files unless they are the only change.
 
-If the branch adds, replaces or deletes ADRs, check them against "Keeping them true" in `doc/adr/README.adoc`: new ADRs are `Proposed` in the ADR and the index, and a replaced or deleted ADR has no links left to it. Remind the user to set `Accepted` as the last change before merging.
+If the branch adds, replaces or deletes ADRs, check them against "Keeping them true" in `doc/adr/README.adoc`: new ADRs are in the index, and a replaced or deleted ADR has no links left to it.
 
 ## Step 3: Assess consumer impact and breaking changes
 
