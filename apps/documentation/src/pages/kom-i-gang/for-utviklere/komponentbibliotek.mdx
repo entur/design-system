@@ -25,7 +25,7 @@ Alle pakkene krever React 18 eller nyere – `react` og `react-dom` er `peerDepe
 
 ### Krav til verktøy
 
-Noen pakker har flere innganger, som `@entur/typography/legacy`, og pakkene importerer dem fra hverandre. Verktøyene dine må derfor støtte `exports` i `package.json`:
+Noen pakker har flere innganger, som `@entur/layout/beta`, og pakkene importerer dem fra hverandre. Verktøyene dine må derfor støtte `exports` i `package.json`:
 
 - **TypeScript:** `moduleResolution` satt til `bundler`, `node16` eller `nodenext`. Med `node` finner ikke TypeScript inngangene.
 - **Tester:** Jest 28 eller nyere, eller Vitest. Eldre Jest feiler med `Cannot find module` når en test rendrer komponenter som bruker en slik inngang.
