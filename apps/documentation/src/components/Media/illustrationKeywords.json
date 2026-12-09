@@ -724,13 +724,15 @@
     "alert"
   ],
   "Tap card": [
-    "reisekort",
     "kort",
+    "bankkort",
+    "kredittkort",
     "tæpp",
     "betaling",
     "kontaktløs",
     "tap card",
-    "travel card",
+    "debit card",
+    "credit card",
     "contactless",
     "payment"
   ],
@@ -768,6 +770,18 @@
     "envelope",
     "email",
     "message"
+  ],
+  "Travel card": [
+    "reisekort",
+    "kort",
+    "hånd",
+    "holde",
+    "billett",
+    "travel card",
+    "card",
+    "hand",
+    "holding",
+    "ticket"
   ],
   "Scooter": ["sparkesykkel", "elsparkesykkel", "scooter", "e-scooter"],
   "Train": ["tog", "jernbane", "train", "railway"],
