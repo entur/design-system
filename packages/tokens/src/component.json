@@ -9122,9 +9122,9 @@
           },
           {
             "name": "Components/form/Switch/Contrast/Fill-False",
-            "value": "#e5e5e959",
+            "value": "#ffffff99",
             "var": "Fill/Boolean/False/Dark",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "rootAlias": "White/Alpha-60"
           },
           {
             "name": "Components/form/Switch/Contrast/Fill-True",
@@ -9158,9 +9158,9 @@
           },
           {
             "name": "Components/form/Switch/Standard/Fill-False",
-            "value": "#e5e5e959",
+            "value": "#ffffff99",
             "var": "Fill/Boolean/False/Dark",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "rootAlias": "White/Alpha-60"
           },
           {
             "name": "Components/form/Switch/Standard/Fill-True",
@@ -11624,9 +11624,9 @@
           },
           {
             "name": "Components/travel/Travel Switch/Contrast/BackgroundFalse",
-            "value": "#e5e5e959",
+            "value": "#ffffff99",
             "var": "Fill/Boolean/False/Dark",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "rootAlias": "White/Alpha-60"
           },
           {
             "name": "Components/travel/Travel Switch/Contrast/BackgroundTrue-Air",
@@ -11912,9 +11912,9 @@
           },
           {
             "name": "Components/travel/Travel Switch/Standard/BackgroundFalse",
-            "value": "#e5e5e959",
+            "value": "#ffffff99",
             "var": "Fill/Boolean/False/Dark",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "rootAlias": "White/Alpha-60"
           },
           {
             "name": "Components/travel/Travel Switch/Standard/BackgroundTrue-Air",
