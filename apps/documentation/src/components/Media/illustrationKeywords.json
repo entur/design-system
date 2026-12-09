@@ -725,10 +725,14 @@
   ],
   "Tap card": [
     "kort",
+    "bankkort",
+    "kredittkort",
     "tæpp",
     "betaling",
     "kontaktløs",
     "tap card",
+    "debit card",
+    "credit card",
     "contactless",
     "payment"
   ],
