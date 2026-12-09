@@ -42,6 +42,7 @@ import './BetaPromotion.scss';
 const statusVariant: Record<Status, TagVariant> = {
   'ikke-startet': 'neutral',
   pagar: 'blue',
+  merget: 'jungle',
   ferdig: 'spring',
   blokkert: 'coral',
 };
