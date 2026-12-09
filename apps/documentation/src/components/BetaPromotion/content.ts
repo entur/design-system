@@ -1,6 +1,11 @@
 // Content for /beta-promotering. Update status here as the work moves on.
 
-export type Status = 'ikke-startet' | 'pagar' | 'ferdig' | 'blokkert';
+export type Status =
+  | 'ikke-startet'
+  | 'pagar'
+  | 'merget'
+  | 'ferdig'
+  | 'blokkert';
 export type Role = 'utvikling' | 'design' | 'produkt';
 
 export type Step = {
@@ -21,10 +26,9 @@ export type Phase = {
   steps: Step[];
 };
 
-export const lastUpdated = '3. desember 2026';
+export const lastUpdated = '9. desember 2026';
 
-const branch =
-  'https://github.com/entur/design-system/blob/ETU-82053-promotering-typografi-og-beta';
+const branch = 'https://github.com/entur/design-system/blob/main';
 export const planUrl = `${branch}/doc/beta-graduation-plan.md`;
 
 export const roleLabels: Record<Role, string> = {
@@ -36,6 +40,7 @@ export const roleLabels: Record<Role, string> = {
 export const statusLabels: Record<Status, string> = {
   'ikke-startet': 'Ikke startet',
   pagar: 'Pågår',
+  merget: 'Merget, ikke publisert',
   ferdig: 'Ferdig',
   blokkert: 'Blokkert',
 };
@@ -50,7 +55,7 @@ export const phases: Phase[] = [
         id: 'plan',
         title: 'Plan og beslutninger',
         description:
-          'Planen ligger i repoet, og beslutningene er skrevet ned som ADR 6–8.',
+          'Planen ligger i repoet, og beslutningene er skrevet ned som ADR 6, 7 og 17.',
         roles: ['utvikling', 'design', 'produkt'],
         status: 'ferdig',
         jira: 'ETU-82055',
@@ -77,7 +82,8 @@ export const phases: Phase[] = [
         description:
           '@entur/typography 3.3 får @entur/typography/legacy. Hovedinngangen er uendret.',
         roles: ['utvikling'],
-        status: 'ikke-startet',
+        status: 'merget',
+        jira: 'ETU-82105',
       },
       {
         id: 'a2',
@@ -85,7 +91,8 @@ export const phases: Phase[] = [
         description:
           'Én linje per fil i komponentene våre. Ingen synlig endring.',
         roles: ['utvikling'],
-        status: 'ikke-startet',
+        status: 'merget',
+        jira: 'ETU-82106',
       },
       {
         id: 'a4',
@@ -94,6 +101,7 @@ export const phases: Phase[] = [
           'Gamle importer på dokumentasjonssiden og i kodelekeplassen flyttes.',
         roles: ['utvikling'],
         status: 'ikke-startet',
+        jira: 'ETU-82107',
       },
       {
         id: 'a5',
@@ -102,6 +110,7 @@ export const phases: Phase[] = [
           '«Bare oppgrader» bytter importene uten synlig endring. Delvis migrering tar én mappe eller skjerm om gangen.',
         roles: ['utvikling'],
         status: 'ikke-startet',
+        jira: 'ETU-82108',
       },
       {
         id: 'a6',
@@ -110,6 +119,7 @@ export const phases: Phase[] = [
           'Vi forteller hva som kommer, når, og at oppgraderingen kan gjøres allerede nå.',
         roles: ['produkt', 'utvikling'],
         status: 'ikke-startet',
+        jira: 'ETU-82109',
       },
     ],
   },
@@ -126,6 +136,7 @@ export const phases: Phase[] = [
           'Hovedinngangen eksporterer bare ny typografi. /beta blir et alias, og gammel typografi ligger i /legacy.',
         roles: ['utvikling', 'design'],
         status: 'ikke-startet',
+        jira: 'ETU-82111',
       },
       {
         id: 'b2',
@@ -134,6 +145,7 @@ export const phases: Phase[] = [
           'Typografidokumentasjonen skrives om, beta-merkene fjernes, og gamle adresser videresendes. Eksempler som gir Link eller Label props bare den gamle har, rettes før lansering.',
         roles: ['utvikling', 'design', 'produkt'],
         status: 'ikke-startet',
+        jira: 'ETU-82112',
       },
       {
         id: 'b2-eksempler',
@@ -142,6 +154,7 @@ export const phases: Phase[] = [
           'Gamle eksempler virker fortsatt, så de kan oppdateres etter lansering.',
         roles: ['utvikling'],
         status: 'ikke-startet',
+        jira: 'ETU-82116',
         nonBlocking: true,
       },
       {
@@ -151,6 +164,7 @@ export const phases: Phase[] = [
           'Skillsene anbefaler ny typografi, og migreringsskillen kommer i pluginen.',
         roles: ['utvikling'],
         status: 'ikke-startet',
+        jira: 'ETU-82113',
       },
       {
         id: 'b4',
@@ -159,6 +173,7 @@ export const phases: Phase[] = [
           'Skanneren må kjenne igjen /legacy og /beta etter flyttingen. Trengs før vi følger med på bruken av /legacy, ikke før lansering.',
         roles: ['utvikling'],
         status: 'ikke-startet',
+        jira: 'ETU-82117',
         nonBlocking: true,
       },
       {
@@ -168,6 +183,7 @@ export const phases: Phase[] = [
           'Vi tester lokalt med to ekte repoer, slipper stabilt og publiserer dokumentasjonen samme dag.',
         roles: ['utvikling', 'produkt'],
         status: 'ikke-startet',
+        jira: 'ETU-82115',
       },
     ],
   },
@@ -175,7 +191,7 @@ export const phases: Phase[] = [
     id: 'fase-c',
     title: 'Fase C – ingen pakker på 0.x (egen PR)',
     summary:
-      'Sju pakker går til 1.0.0. Uavhengig av fase B, så den kan slippes før eller etter.',
+      'Åtte pakker går til 1.0.0. Uavhengig av fase B, så den kan slippes før eller etter.',
     steps: [
       {
         id: 'c1',
@@ -184,14 +200,16 @@ export const phases: Phase[] = [
           'Verktøyet vårt hopper ikke fra 0.x til 1.0.0 av seg selv. Vi tester en løsning før vi slipper.',
         roles: ['utvikling'],
         status: 'ikke-startet',
+        jira: 'ETU-82110',
       },
       {
         id: 'c2',
-        title: 'Sju pakker til 1.0.0',
+        title: 'Åtte pakker til 1.0.0',
         description:
-          'a11y, alert, chip, fileupload, loader, tab og utils. useRandomId fjernes. Variantene info og error i alert blir værende.',
+          'a11y, alert, chip, fileupload, grid, loader, tab og utils. useRandomId fjernes. Variantene info og error i alert blir værende.',
         roles: ['utvikling'],
         status: 'ikke-startet',
+        jira: 'ETU-82118',
       },
       {
         id: 'c3',
@@ -216,6 +234,7 @@ export const phases: Phase[] = [
           'Text, Heading, Body text, Label text og sidenavnene. Variabelfilen «Βeta Typography variables» får nytt navn.',
         roles: ['design'],
         status: 'ikke-startet',
+        jira: 'ETU-82114',
         nonBlocking: true,
       },
       {
@@ -225,6 +244,7 @@ export const phases: Phase[] = [
           'Tokens-Component, typografivariablene og UI Beta publiseres, og oppdateringene godtas i UI-biblioteket.',
         roles: ['design'],
         status: 'ikke-startet',
+        jira: 'ETU-82114',
         nonBlocking: true,
       },
     ],
@@ -323,8 +343,16 @@ export const decisions: Decision[] = [
     title: 'Ingen pakker på 0.x',
     why: 'Versjonsnummeret skal bety det samme i alle pakker. Ustabile komponenter legges i /beta.',
     source: {
-      label: 'ADR 8',
-      href: `${branch}/doc/adr/0008-no-zero-major.adoc`,
+      label: 'ADR 17',
+      href: `${branch}/doc/adr/0017-no-zero-major.adoc`,
+    },
+  },
+  {
+    title: '@entur/grid går til 1.0.0 nå og avvikles senere',
+    why: 'Verktøy som oppdaterer avhengigheter automatisk, stopper på pakker på 0.x. Pakken avvikles når Grid i @entur/layout går ut av beta.',
+    source: {
+      label: 'ADR 17',
+      href: `${branch}/doc/adr/0017-no-zero-major.adoc`,
     },
   },
   {
@@ -358,7 +386,7 @@ export const versions: VersionRow[] = [
   { phase: 'B', packages: 'Andre pakker', version: 'Feilretting' },
   {
     phase: 'C',
-    packages: 'a11y, alert, chip, fileupload, loader, tab, utils',
+    packages: 'a11y, alert, chip, fileupload, grid, loader, tab, utils',
     version: '1.0.0',
   },
   { phase: 'C', packages: 'Andre pakker', version: 'Feilretting' },
@@ -387,11 +415,11 @@ export type RoleInfo = { role: Role; next: string; points: string[] };
 export const roleInfo: RoleInfo[] = [
   {
     role: 'utvikling',
-    next: 'Lage /legacy i @entur/typography 3.3 (A1). Avklaringen av 1.0.0 (C1) kan gå parallelt.',
+    next: 'Flytte dokumentasjonssiden og kodelekeplassen over på /legacy. Avklaringen av 1.0.0 kan gå parallelt.',
     points: [
       'Fase A: /legacy-inngangen, våre egne komponenter over på /legacy, og to nye moduser i migreringsskillen.',
       'Fase B (egen PR): hovedinngangen bytter til ny typografi, og skanneren og skillsene oppdateres.',
-      'Fase C (egen PR): sju pakker til 1.0.0. Uavhengig av fase B.',
+      'Fase C (egen PR): åtte pakker til 1.0.0. Uavhengig av fase B.',
       'Alt verifiseres lokalt med pakkede tarballer og to ekte repoer før vi slipper.',
       'Den tekniske planen med filer og rekkefølge ligger i repoet.',
     ],
