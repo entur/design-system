@@ -121,5 +121,5 @@ What other options were considered and why were they rejected?
 
 |17
 |xref:0017-no-zero-major.adoc[Packages are published from 1.0.0, never on 0.x]
-|Proposed
+|Accepted
 |===

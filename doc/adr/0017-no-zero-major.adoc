@@ -7,7 +7,7 @@ Applies to: the version of every package in `packages/`, and new packages
 Revisit when: Lerna or the release tooling changes how it bumps 0.x versions.
 
 == Status
-Proposed
+Accepted
 
 == Context
 Eight packages were still on 0.x, some for years, although consumers use them
