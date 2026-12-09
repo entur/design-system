@@ -56,6 +56,12 @@ What is public and what is breaking is decided in
   height) or change what a colour, icon or variant means. Check that the PR
   ticks "Visuell endring" and gives a verdict with a reason under
   "Konsekvenser for konsumenter". Flag it if the verdict is missing, or if the reason does not hold.
+  Lower contrast is breaking only if consumers must change their code for
+  their product to be right again.
+- Semantic tokens: a change to `packages/tokens/src/semantic.json` needs a
+  list in the PR of every component that uses the token, with contrast before
+  and after, and design's confirmation
+  (`doc/adr/0010-semantic-token-changes.adoc`). Flag it if either is missing.
 - Vague footers: flag a `BREAKING CHANGE` that says "might", "some" or
   "structural changes" instead of naming the element and the action.
 - Beta components (`*/beta/*`, scope `package/beta/component`) may break in a
@@ -141,6 +147,11 @@ A finding based only on that file is a recommendation, not a WCAG error.
   a pending one. Error text is announced.
 - Sticky or fixed elements must not cover the focused element (WCAG 2.2).
 - Color is never the only signal.
+- Contrast: text needs 4.5:1 in every state, hover included, and a state that
+  also shows keyboard focus needs 3:1, even if it is called hover. A failure
+  design chose is not a fix request: check that the PR lists it with its
+  issue, and flag it if it has none
+  (`doc/adr/0009-contrast-failures-chosen-by-design.adoc`).
 
 ## Review configuration
 
