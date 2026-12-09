@@ -159,6 +159,15 @@ In the PR's Testing section, say which engines were tested. WebKit covers Safari
 - Read Copilot's review comments. Fix the valid ones and reply to each thread with the fix or why not, before asking for review.
 - Copilot reviews a PR once by itself. After pushing fixes, request a new review with `gh pr edit <number> --add-reviewer @copilot` and repeat.
 
+## Tasks and Plans
+
+Jira is the source of truth for what to do and in which order. Plan documents in the repo and local plan files can be out of date.
+
+- Before starting a step, read its Jira issue, and for a step in an epic, the epic's child issues. Read Jira as "Jira data" in [.claude/skills/uu-audit/SKILL.md](.claude/skills/uu-audit/SKILL.md) describes. Without Jira access, ask the maintainer. If a plan document disagrees with Jira, follow Jira and say so.
+- Work needs a Jira issue. If there is none, draft one and say so. If a maintainer asked for the work, continue while they create it.
+- When a plan changes or gains a step, draft the issue in Norwegian, and put its prefilled create link in the reply, built as "Jira links" in the uu-audit skill describes, so a maintainer can create it in one click.
+- When a step's scope changes, say which Jira issue needs updating, and how.
+
 ## Decisions
 
 Decisions are recorded as ADRs in [doc/adr/](doc/adr/), and repo terms in [doc/glossary.adoc](doc/glossary.adoc). What accessibility reviews got wrong is in [doc/accessibility-review-notes.adoc](doc/accessibility-review-notes.adoc): read it before reviewing accessibility, and add a line when a finding is rejected or corrected. The keys and screen reader output to expect per component are in [doc/accessibility-component-checks.adoc](doc/accessibility-component-checks.adoc), a recommendation, never a WCAG verdict.

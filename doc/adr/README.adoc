@@ -25,11 +25,32 @@ Confluence and say only that it exists.
 
 == Keeping them true
 
+This folder holds only decisions that still apply. The code says what
+applies; an ADR says why.
+
 * Before changing code an ADR applies to, read the ADR. If the change goes
-  against it, write a new ADR in the same PR, and set the old one's status to
-  `Deprecated`, with a line saying which ADR replaces it.
-* Never rewrite the decision in an accepted ADR. Small clarifications are fine.
-* Statuses: `Proposed`, `Accepted`, `Deprecated`.
+  against it, write a new ADR in the same PR that replaces it:
+** Under *Alternatives*, name the old ADR by number and say why its decision
+   was dropped.
+** Take over the old ADR's `Amends` and `Amended by` links, or remove them
+   from the other ADRs if they no longer make sense.
+** Update every link to the old ADR: other ADRs, the glossary, its line in
+   `AGENTS.md`, `.claude/` and `.github/`. Find them with
+   `git grep -nE 'ADR N\b|000N-'`.
+** Delete the old ADR and its row in the index. Git keeps it.
+* If a new ADR adds to an accepted one without replacing it, link both:
+  `Amends: ADR N` in the new one and `Amended by: ADR N` in the old one.
+  Whoever reads one of them reads both.
+* Never rewrite the decision in an accepted ADR. Small clarifications, such as
+  a link or a retirement trigger, are fine.
+* Delete an ADR whose decision no longer applies. Update its links as above,
+  and say why in the commit body.
+* Numbers are never reused, also not those of deleted ADRs or ADRs on other
+  branches. Take the number after the highest one this prints:
+  `git fetch -q && git log --all --name-only --format= -- doc/adr | grep -o '^doc/adr/[0-9]*' | sort -u | tail -1`
+* Statuses: `Proposed` while the PR is open. Set `Accepted`, in the ADR and
+  in the index, as the last change before merging, so `main` only has
+  accepted ADRs.
 
 == Template
 
@@ -41,10 +62,14 @@ Date: YYYY-MM-DD
 
 Applies to: paths or areas of the code
 
+Amends: optional, ADR N when this adds to an ADR without replacing it
+
+Amended by: optional, ADR N when a later ADR adds to this one
+
 Revisit when: optional, what would make us reconsider
 
 == Status
-Accepted | Proposed | Deprecated
+Accepted | Proposed
 
 == Context
 What is the problem or situation that requires a decision?
