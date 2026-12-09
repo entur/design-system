@@ -1,18 +1,20 @@
-== 8. Packages are published from 1.0.0, never on 0.x
+== 17. Packages are published from 1.0.0, never on 0.x
 
-Date: 2026-12-03
+Date: 2026-12-09
 
 Applies to: the version of every package in `packages/`, and new packages
 
 Revisit when: Lerna or the release tooling changes how it bumps 0.x versions.
 
 == Status
-Accepted
+Proposed
 
 == Context
 Eight packages were still on 0.x, some for years, although consumers use them
 in production. On 0.x, semver gives consumers no signal: a caret range such as
-`^0.22.0` takes no minors, and a breaking change looks like a minor.
+`^0.22.0` takes no minors, and a breaking change looks like a minor. Tools
+that merge dependency updates automatically also treat every 0.x minor as
+breaking, so they stop on these packages.
 
 The release tooling keeps packages there. Lerna turns a major on a 0.x
 package into a minor on the stable path, so a `BREAKING CHANGE` never reaches
@@ -24,23 +26,30 @@ package into a minor on the stable path, so a `BREAKING CHANGE` never reaches
   beta rules in xref:0005-public-interface.adoc[ADR 5], never with a 0.x
   version. A package with only experimental components ships them under
   `/beta`, with a minimal main entry.
-* The existing 0.x packages go to 1.0.0 in one round. `@entur/grid` is the
-  exception: it is to be replaced by `Grid` in `@entur/layout`, and is
-  deprecated instead of bumped. The release command
-  is to document how to bump a 0.x package to 1.0.0 past Lerna's rule.
+* All eight 0.x packages go to 1.0.0 in one round, `@entur/grid` included.
+  The release command is to document how to bump a 0.x package to 1.0.0 past
+  Lerna's rule.
+* `@entur/grid` is to be replaced by `Grid` in `@entur/layout`. It is
+  deprecated when layout `Grid` graduates from beta, not before, so consumers
+  have a stable replacement to move to.
 
 == Consequences
 === Positive
 * The version number means the same in every package.
-* Consumers' caret ranges take minors and patches as expected.
+* Consumers' caret ranges, and tools that merge updates automatically, take
+  minors and patches as expected.
 
 === Negative
 * The move to 1.0.0 is a breaking release for each of these packages, and
   every package that depends on them needs a release with the new range.
 * Bumping past Lerna's 0.x rule needs a manual step.
+* `@entur/grid` gets a 1.0.0 although it is to be deprecated later.
 
 == Alternatives
 * *Leave existing 0.x packages as they are*: no release work now, but the
   versions keep telling consumers nothing.
 * *Start new packages at 0.x until they settle*: the old pattern, and how
   packages got stuck there.
+* *Deprecate `@entur/grid` instead of bumping it* (ADR 8): it would stay on
+  0.x until layout `Grid` graduates, with no date for that, and keep blocking
+  automatic updates. ADR 8 is replaced by this ADR.
