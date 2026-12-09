@@ -358,9 +358,9 @@
           },
           {
             "name": "Fill/Selected/Hover/Dark",
-            "value": "#e5e5e959",
-            "var": "Transparent/Ebony-Alpha35",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "value": "#ffffff33",
+            "var": "White/Alpha-20",
+            "rootAlias": "White/Alpha-20"
           },
           {
             "name": "Fill/Selected/Hover/DarkTint",

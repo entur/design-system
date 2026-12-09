@@ -1491,6 +1491,12 @@
             "rootAlias": "Lavender/40"
           },
           {
+            "name": "Components/form/Base menu/Fill/Selected-Hover",
+            "value": "#d9ddf2",
+            "var": "Fill/Secondary/Hover/Light",
+            "rootAlias": "Lavender/20"
+          },
+          {
             "name": "Components/form/Base menu/Fill/White",
             "value": "#ffffff",
             "var": "Fill/Background/Standard/Light",
@@ -1498,6 +1504,12 @@
           },
           {
             "name": "Components/form/Base menu/Icon/Default",
+            "value": "#181c56",
+            "var": "Shape/Accent",
+            "rootAlias": "Lavender/90"
+          },
+          {
+            "name": "Components/form/Base menu/Icon/Selected",
             "value": "#181c56",
             "var": "Shape/Accent",
             "rootAlias": "Lavender/90"
@@ -1516,6 +1528,24 @@
           },
           {
             "name": "Components/form/Base menu/Text/Default",
+            "value": "#181c56",
+            "var": "Text/Accent",
+            "rootAlias": "Lavender/90"
+          },
+          {
+            "name": "Components/form/Base menu/Text/Hover",
+            "value": "#181c56",
+            "var": "Text/Accent",
+            "rootAlias": "Lavender/90"
+          },
+          {
+            "name": "Components/form/Base menu/Text/Selected",
+            "value": "#181c56",
+            "var": "Text/Accent",
+            "rootAlias": "Lavender/90"
+          },
+          {
+            "name": "Components/form/Base menu/Text/Selected hover",
             "value": "#181c56",
             "var": "Text/Accent",
             "rootAlias": "Lavender/90"
@@ -2914,9 +2944,9 @@
           },
           {
             "name": "Components/layout/Card/Standard/Shadow layer2",
-            "value": "#e5e5e959",
+            "value": "#ffffff33",
             "var": "Fill/Selected/Hover/Dark",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "rootAlias": "White/Alpha-20"
           },
           {
             "name": "Components/layout/Card/Standard/Shadow layer3",
@@ -7928,9 +7958,9 @@
           },
           {
             "name": "Components/datepicker/Calendar/DateFill-Hover",
-            "value": "#e5e5e959",
+            "value": "#ffffff33",
             "var": "Fill/Selected/Hover/Dark",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "rootAlias": "White/Alpha-20"
           },
           {
             "name": "Components/datepicker/Calendar/DateFill-Range",
@@ -8300,15 +8330,21 @@
           },
           {
             "name": "Components/form/Base menu/Fill/Hover",
-            "value": "#626493",
-            "var": "Fill/Secondary/Hover/Contrast",
-            "rootAlias": "Blue/70"
+            "value": "#ffffff33",
+            "var": "Fill/Selected/Hover/Dark",
+            "rootAlias": "White/Alpha-20"
           },
           {
             "name": "Components/form/Base menu/Fill/Selected",
-            "value": "#8794d4",
-            "var": "Fill/Secondary/Active/Contrast",
-            "rootAlias": "Lavender/50"
+            "value": "#aeb7e2",
+            "var": "Fill/Primary/Default/Contrast",
+            "rootAlias": "Lavender/40"
+          },
+          {
+            "name": "Components/form/Base menu/Fill/Selected-Hover",
+            "value": "#ffffff33",
+            "var": "Fill/Selected/Hover/Dark",
+            "rootAlias": "White/Alpha-20"
           },
           {
             "name": "Components/form/Base menu/Fill/White",
@@ -8321,6 +8357,12 @@
             "value": "#e5e5e9",
             "var": "Shape/LightAlt",
             "rootAlias": "Ebony/10"
+          },
+          {
+            "name": "Components/form/Base menu/Icon/Selected",
+            "value": "#181c56",
+            "var": "Shape/Accent",
+            "rootAlias": "Lavender/90"
           },
           {
             "name": "Components/form/Base menu/Icon/Disabled",
@@ -8336,6 +8378,24 @@
           },
           {
             "name": "Components/form/Base menu/Text/Default",
+            "value": "#e5e5e9",
+            "var": "Text/LightAlt",
+            "rootAlias": "Ebony/10"
+          },
+          {
+            "name": "Components/form/Base menu/Text/Hover",
+            "value": "#e5e5e9",
+            "var": "Text/LightAlt",
+            "rootAlias": "Ebony/10"
+          },
+          {
+            "name": "Components/form/Base menu/Text/Selected",
+            "value": "#181c56",
+            "var": "Text/Accent",
+            "rootAlias": "Lavender/90"
+          },
+          {
+            "name": "Components/form/Base menu/Text/Selected hover",
             "value": "#e5e5e9",
             "var": "Text/LightAlt",
             "rootAlias": "Ebony/10"
@@ -9350,9 +9410,9 @@
           },
           {
             "name": "Components/layout/Badge/Neutral/Contrast/Fill",
-            "value": "#e5e5e959",
+            "value": "#ffffff33",
             "var": "Fill/Selected/Hover/Dark",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "rootAlias": "White/Alpha-20"
           },
           {
             "name": "Components/layout/Badge/Neutral/Contrast/Icon",
@@ -9386,9 +9446,9 @@
           },
           {
             "name": "Components/layout/Badge/Neutral/Standard/Fill",
-            "value": "#e5e5e959",
+            "value": "#ffffff33",
             "var": "Fill/Selected/Hover/Dark",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "rootAlias": "White/Alpha-20"
           },
           {
             "name": "Components/layout/Badge/Neutral/Standard/Icon",
@@ -9812,9 +9872,9 @@
           },
           {
             "name": "Components/layout/Tag/Fill/Contrast/Neutral",
-            "value": "#e5e5e959",
+            "value": "#ffffff33",
             "var": "Fill/Selected/Hover/Dark",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "rootAlias": "White/Alpha-20"
           },
           {
             "name": "Components/layout/Tag/Fill/Contrast/Peach",
@@ -9896,9 +9956,9 @@
           },
           {
             "name": "Components/layout/Tag/Fill/Default/Neutral",
-            "value": "#e5e5e959",
+            "value": "#ffffff33",
             "var": "Fill/Selected/Hover/Dark",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "rootAlias": "White/Alpha-20"
           },
           {
             "name": "Components/layout/Tag/Fill/Default/Peach",
