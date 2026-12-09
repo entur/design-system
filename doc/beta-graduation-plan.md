@@ -167,7 +167,10 @@ Steps marked **non-blocking** run in parallel or after the release. They never h
 - **menu.** `src/beta/Footer/Footer.tsx:4` imports `Link` from `/beta`; switch it to the main
   entry.
 - **Playground.** In `packages-scope.ts`, drop the `*Beta` aliases and expose the legacy
-  names under their own aliases for the Sanity examples. Update `.design-sync/umbrella.mjs`.
+  names under their own aliases for the Sanity examples. Map `'@entur/typography'` in
+  `modules` to the new main entry; since A3 it points to `/legacy`, which would make
+  snippets importing from the main entry render legacy components. Update
+  `.design-sync/umbrella.mjs`.
 - **Docs files.** Delete `src/beta/README.md` and update `README.md`.
 - **Commit.** `feat(typography)!: …`, with the replace command in the BREAKING body.
   Beta-scoped commits only produce a minor (`tools/conventional-changelog-entur/index.js:136-162`,
