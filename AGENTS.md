@@ -163,8 +163,9 @@ In the PR's Testing section, say which engines were tested. WebKit covers Safari
 
 Jira is the source of truth for what to do and in which order. Plan documents in the repo and local plan files can be out of date.
 
-- Before starting a step, read its Jira issue, and for a step in an epic, the epic's child issues. If a plan document disagrees with Jira, follow Jira and say so.
-- Don't start work that has no Jira issue. When a plan changes or gains a step, draft the issue with the `jira-issue` skill and put its prefilled create link in the reply, so a maintainer can create it in one click.
+- Before starting a step, read its Jira issue, and for a step in an epic, the epic's child issues. Read Jira as "Jira data" in [.claude/skills/uu-audit/SKILL.md](.claude/skills/uu-audit/SKILL.md) describes. Without Jira access, ask the maintainer. If a plan document disagrees with Jira, follow Jira and say so.
+- Work needs a Jira issue. If there is none, draft one and say so. If a maintainer asked for the work, continue while they create it.
+- When a plan changes or gains a step, draft the issue in Norwegian, and put its prefilled create link in the reply, built as "Jira links" in the uu-audit skill describes, so a maintainer can create it in one click.
 - When a step's scope changes, say which Jira issue needs updating, and how.
 
 ## Decisions
