@@ -126,6 +126,8 @@ Only `medium` (500) and `bold` (600) are valid. The other values are removed, so
 
 `Heading` without `as` is now an `h2` with `title-2` (before: `h1` with `title-1`). A non-heading `as` without `variant` also gets `title-2`. Where the page title relied on the default, add `as="h1"`.
 
+Without `variant`, the look follows the level: `h1` is `title-1`, `h2` `title-2`, `h3` `subtitle-1`, `h4` `subtitle-2`, `h5` `section-1` and `h6` `section-2`. Use this to look up the old margin of a `Heading` without `variant`.
+
 ## Lists
 
 No API change.
