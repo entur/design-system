@@ -47,6 +47,10 @@
 
     &__icon {
       margin-left: t.$space-small;
+
+      :where(.eds-dropdown__list__item--selected) & {
+        color: var(--components-form-basemenu-icon-selected);
+      }
     }
 
     &__checkbox {
@@ -78,6 +82,7 @@
     }
 
     &--highlighted {
+      color: var(--components-form-basemenu-text-hover);
       background-color: var(--components-form-basemenu-fill-hover);
 
       // change to hover style for checkbox when list is hovered
@@ -96,7 +101,13 @@
     }
 
     &--selected {
-      background-color: var(--components-form-basemenu-fill-hover);
+      color: var(--components-form-basemenu-text-selected);
+      background-color: var(--components-form-basemenu-fill-selected);
+
+      &:where(.eds-dropdown__list__item--highlighted) {
+        color: var(--components-form-basemenu-text-selectedhover);
+        background-color: var(--components-form-basemenu-fill-selected-hover);
+      }
     }
   }
 }

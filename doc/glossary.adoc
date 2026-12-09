@@ -71,3 +71,9 @@ Legacy entry::
 `@entur/typography/legacy`, which holds the legacy typography (`Heading1`–`6`,
 `Paragraph` and others) while consumers migrate. Removed by usage or date (see
 xref:adr/0007-legacy-typography-entry.adoc[ADR 7]).
+
+Highlighted item::
+The item in a dropdown list that Downshift's `highlightedIndex` points at,
+styled with `eds-dropdown__list__item--highlighted`. It follows both the mouse
+and the arrow keys, so it is the keyboard focus indicator in the list, not only
+a hover state (see xref:adr/0009-contrast-failures-chosen-by-design.adoc[ADR 9]).
