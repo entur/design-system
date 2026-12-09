@@ -9,7 +9,7 @@ Stress-test a plan until we agree on it, and write down what we decide while we 
 
 ## Before the first question
 
-1. Read [doc/adr/README.adoc](../../../doc/adr/README.adoc) and every ADR whose **Applies to** matches the plan, and every ADR an `Amended by` line points to. Note any the plan would contradict.
+1. Read [doc/adr/README.adoc](../../../doc/adr/README.adoc) and every ADR whose **Applies to** matches the plan, and every ADR their `Amends` or `Amended by` lines point to. Note any the plan would contradict.
 2. Read [doc/glossary.adoc](../../../doc/glossary.adoc), and use its terms in the questions.
 
 ## Grilling
