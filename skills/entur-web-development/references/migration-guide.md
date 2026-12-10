@@ -4,7 +4,7 @@ Use this when upgrading `@entur/*` packages or fixing deprecation warnings. Each
 
 Two migrations have their own skill, which the user starts because it changes a lot of code. If the user asks for one, tell them to run the command and don't do the migration without it:
 
-- Moving to the new typography (`@entur/typography/beta`) or the layout beta spacing scale → `/entur-linje:migrate-typography`
+- Moving the old typography components to `@entur/typography/legacy` before 4.0, moving to the new typography (`@entur/typography/beta`), or the layout beta spacing scale → `/entur-linje:migrate-typography`
 - Upgrading from `@entur/*` versions that still accept React 16 or 17 → `/entur-linje:migrate-react-18`
 
 ---

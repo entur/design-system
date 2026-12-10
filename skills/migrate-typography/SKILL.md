@@ -1,31 +1,48 @@
 ---
 name: migrate-typography
-description: Migrate a consumer project to the new Entur typography (`@entur/typography/beta`) and the layout beta spacing scale. Covers the renamed spacing values, text without default spacing and `TextContainer`, renamed and removed variants, new HTML elements, `Label`, quotes, lists, CSS overrides, and moving off the old components (Heading1–6, Paragraph …). Use when upgrading `@entur/typography` or `@entur/layout` beta, or moving from the old typography components.
+description: Migrate a consumer project to the new Entur typography and the layout beta spacing scale. Three modes - upgrade only (move the old components to `@entur/typography/legacy` with no visual change, before typography 4.0), a full migration, or a partial migration of one folder or screen at a time. Covers the renamed spacing values, text without default spacing and `TextContainer`, renamed and removed variants, new HTML elements, `Label`, quotes, lists, CSS overrides, and moving off the old components (Heading1–6, Paragraph …). Use when upgrading `@entur/typography` or `@entur/layout` beta, or moving from the old typography components.
 disable-model-invocation: true
 ---
 
 # Migrate to the new Entur typography
 
-The new typography is `Heading`, `Text`, `Link`, `Label`, `TextContainer` and the lists from `@entur/typography/beta`. It shares the spacing scale `2xs | xs | s | m | lg | xl | 2xl …` with `Flex` and `Grid` in `@entur/layout/beta`.
+The new typography is `Heading`, `Text`, `Link`, `Label`, `TextContainer` and the lists. It shares the spacing scale `2xs | xs | s | m | lg | xl | 2xl …` with `Flex` and `Grid` in `@entur/layout/beta`.
+
+Where each generation is imported from depends on the version of `@entur/typography`:
+
+| Version | New typography                                               | Old components (`Heading1`, `Paragraph` …)  |
+| ------- | ------------------------------------------------------------ | ------------------------------------------- |
+| 3.x     | `@entur/typography/beta`                                     | `@entur/typography`, and `/legacy` from 3.3 |
+| 4.x     | `@entur/typography` (`/beta` still works, but is deprecated) | `@entur/typography/legacy` only             |
+
+The rest of this skill writes `@entur/typography/beta` for the new typography. On 4.x, use the main entry instead.
+
+## Modes
+
+Ask the user which mode they want, unless they said so:
+
+- **Upgrade only:** move every old component to `@entur/typography/legacy`, with no visual change. Do this before or while upgrading to 4.0. Follow **[references/upgrade-only.md](references/upgrade-only.md)** instead of the steps below.
+- **Full migration:** the steps below, for the whole project.
+- **Partial migration:** the steps below for one folder, screen or feature at a time. See "Partial migration" at the end.
 
 ## Steps
 
 ### 1. Inventory
 
-Find what the project uses. Set `SRC` to the folders with source code (in a monorepo, every package), and keep the globs quoted:
+Find what the project uses. Set `SRC` to the folders with source code (in a monorepo, every package), as an array so it works in both bash and zsh, and keep the globs quoted:
 
 ```bash
-SRC="src"
-CODE=(--include='*.tsx' --include='*.ts' --include='*.jsx' --include='*.js' --exclude-dir=node_modules)
-grep -rnE "@entur/typography/beta['\"]" "${CODE[@]}" $SRC
-grep -rnE "from ['\"]@entur/typography['\"]" "${CODE[@]}" $SRC
-grep -rnE "@entur/layout/beta['\"]" "${CODE[@]}" $SRC
-grep -rnE "eds-(text|heading|paragraph|h[1-6]|lead-paragraph|sub-paragraph|small-text|label|sub-label|link|code-text|preformatted-text|strong-text|emphasized-text|blockquote|list-item|unordered-list|numbered-list)\b|var\(--(2xs|xs|s|s-m|m|m-l|l|[0-9]*xl)\)" --include='*.css' --include='*.scss' --include='*.less' "${CODE[@]}" $SRC
+SRC=(src)  # a monorepo: SRC=(apps/web/src packages/ui/src)
+CODE=(--include='*.tsx' --include='*.ts' --include='*.jsx' --include='*.js' --include='*.mdx' --include='*.mjs' --include='*.cjs' --include='*.mts' --include='*.cts' --exclude-dir={node_modules,dist,build,.next,.output,coverage})
+grep -rnE "@entur/typography/beta['\"]" "${CODE[@]}" "${SRC[@]}"
+grep -rnE "from ['\"]@entur/typography(/legacy)?['\"]" "${CODE[@]}" "${SRC[@]}"
+grep -rnE "@entur/layout/beta['\"]" "${CODE[@]}" "${SRC[@]}"
+grep -rnE "eds-(text|heading|paragraph|h[1-6]|lead-paragraph|sub-paragraph|small-text|label|sub-label|link|code-text|preformatted-text|strong-text|emphasized-text|blockquote|list-item|unordered-list|numbered-list)\b|var\(--(2xs|xs|s|s-m|m|m-l|l|[0-9]*xl)\)" --include='*.css' --include='*.scss' --include='*.less' "${CODE[@]}" "${SRC[@]}"
 ```
 
-Report: files using the beta typography, files using the old components, files using layout beta `Flex`/`Grid` spacing, and CSS that targets typography classes or the old spacing variables. Note aliased imports (`Link as LinkText`, `ListItem as LI`), since later greps on component names miss them.
+Report: files using the beta typography, files using the old components (on 4.x, only `/legacy` imports are old: the main entry is the new typography), files using layout beta `Flex`/`Grid` spacing, and CSS that targets typography classes or the old spacing variables. Note aliased imports (`Link as LinkText`, `ListItem as LI`), since later greps on component names miss them.
 
-**Done when:** each of the four groups is listed with a count. Skip the steps for groups that are empty.
+**Done when:** each of the four groups is listed with its number of files (add `-l` and `| wc -l`). A grep with no hits exits with 1, which is not an error. Skip the steps for groups that are empty.
 
 ### 2. Upgrade packages
 
@@ -62,7 +79,7 @@ Text components no longer have margins. Load **[references/spacing.md](reference
 
 Only if the user wants it, or the project already mixes old and new: load **[references/legacy-components.md](references/legacy-components.md)** and replace `Heading1`–`Heading6`, `Paragraph`, `CodeText` and the rest. Step 5 applies to the replaced components too, since the old ones had margins.
 
-**Done when:** no imports of the old components remain from `@entur/typography`, or the user chose to keep them.
+**Done when:** no imports of the old components remain from `@entur/typography` or `@entur/typography/legacy`, or the user chose to keep them.
 
 ### 7. Check CSS overrides
 
@@ -75,23 +92,26 @@ For each override from step 1, check it against "CSS class names" in [references
 - **Global element rules and resets**, also ones that never targeted typography: they now win over the new components (see "CSS class names" in beta-changes.md). Find them, including CSS-in-JS globals (`createGlobalStyle`, `Global`):
 
   ```bash
-  grep -rnE "^(\*|a|p|h[1-6]|ul|ol|li|blockquote|code|pre|label|figure|figcaption)(\s*[,{]|:[a-z]|\s*$)" --include='*.css' --include='*.scss' --include='*.less' "${CODE[@]}" $SRC
+  grep -rnE "^(\*|a|p|h[1-6]|ul|ol|li|blockquote|code|pre|label|figure|figcaption)(\s*[,{]|:[a-z]|\s*$)" --include='*.css' --include='*.scss' --include='*.less' --exclude-dir={node_modules,dist,build,.next,.output,coverage} "${SRC[@]}"
+  grep -rlE "createGlobalStyle|<Global\b|injectGlobal" "${CODE[@]}" "${SRC[@]}"
   ```
 
   It only finds rules at the start of a line. Rules nested in a class in SCSS (`.header { a { … } }`) are scoped and fine. Remove what the components now cover. Move the rest: resets into `@layer core.reset`, element styles into `@layer core.base`, with the layer order lines first in the app's first stylesheet. The recipe is in [the CSS layers guide](../entur-web-development/references/css-layers.md), section "The beta typography and your global CSS".
 
-**Done when:** every override has been kept, renamed or removed, with a reason, and no unlayered global rule hits `*`, `a`, `p`, headings, lists, `figure` or `code`.
+**Done when:** every override has been kept, renamed or removed, with a reason, and no unlayered global rule on `*`, `a`, `p`, headings, lists, `figure` or `code` sets margin, padding, font, colour, `list-style` or `text-decoration`. A rule like `* { box-sizing: border-box }` can stay.
 
 ### 8. Verify
 
-Run the project's own type check, build and tests: the scripts in `package.json`, with the project's package manager (look for `yarn.lock`, `pnpm-lock.yaml` or `package-lock.json`). If there is no type-check script but `typescript` is installed, run `npx --no tsc --noEmit`. `--no` stops npx from downloading anything when the compiler is missing.
+Run the project's own type check, build and tests. If the build needs CI or secret environment variables, say so and rely on the type check and tests: the scripts in `package.json`, with the project's package manager (look for `yarn.lock`, `pnpm-lock.yaml` or `package-lock.json`). If there is no type-check script but `typescript` is installed, run `npx --no tsc --noEmit`. `--no` stops npx from downloading anything when the compiler is missing.
 
 Then search for leftovers:
 
 ```bash
-grep -rnE "variant=['\"](code-text|preformatted-text|link)['\"]|spacing=['\"](xs2|sm|md|[a-z0-9]+-(top|bottom))['\"]" "${CODE[@]}" $SRC
-# No margin or external on the new components. Skip matches on old components from @entur/typography, which still take them
-grep -rnE "<(Heading|Text|Link)\b[^>]*margin=|<Link\b[^>]*\bexternal\b" "${CODE[@]}" $SRC
+grep -rnE "variant=['\"](code-text|preformatted-text|link)['\"]|spacing=['\"](xs2|sm|md|[a-z0-9]+-(top|bottom))['\"]" "${CODE[@]}" "${SRC[@]}"
+# No margin or external on the new components, in the files that import them (on 4.x, change /beta to the main entry).
+# Props often sit on their own lines, so this lists every use. Skip the ones on old components, which still take them
+grep -rlE --null "@entur/typography/beta['\"]" "${CODE[@]}" "${SRC[@]}" \
+  | xargs -0 -r grep -nE "\bmargin=|(^|\s)external(\s|=|/?>|$)"
 ```
 
 Then look at the pages with the most text and the most UI text in the browser, in each `data-view-mode` the project uses. No space between texts in a `TextContainer`, a double underline on links or headings that ignore `variant` mean a global rule from step 7 still wins. In development the console then shows a warning starting with `@entur/typography: global CSS in your app` that names the rules.
@@ -116,3 +136,22 @@ Tell the user:
 - new options worth knowing: `TextContainer`, `Label`, `trim`, `NumberedList variant="steps"`.
 
 **Done when:** the user has the list.
+
+## Partial migration
+
+Migrate one folder, screen or feature at a time, and leave the rest on the old components.
+
+1. **Upgrade only first.** If the project still imports old components from the main entry, do [references/upgrade-only.md](references/upgrade-only.md) for the whole project first. Then everything not yet migrated is clearly marked by its `/legacy` import.
+2. **Pick the unit with the user.** A whole screen or component works better than a few files: the rhythm in a `TextContainer` and the old margins look uneven when they are mixed in one block of text. Keep each piece small enough to review in one PR.
+3. **Upgrade once, for the whole project.** Step 2 upgrades every page, not only the unit. If the project already uses `/beta` typography or `Flex`/`Grid` from `@entur/layout/beta`, their spacing values can mean smaller sizes after the upgrade and still type-check. Run steps 3–5 on the whole project's existing beta code once, as its own PR before the first unit, unless the upgrade-only mode already did. Only what changes the look is needed there. Removing `spacing="none"` changes nothing, so leave it outside the unit.
+4. **Set `SRC` to the unit** and run steps 1 and 5–7 on it. Step 6 is not optional here: moving the unit off the old components is the point. The global rules in step 7 live in the app's own stylesheets, outside the unit, so search for them with `SRC_ALL` instead. Handle them in the first unit, and check a page outside it too.
+5. **Step 8** runs for the whole project: the type check, build and tests, and the browser check on the migrated pages.
+6. **Report** what was migrated, and how much is left:
+
+   ```bash
+   grep -rlE "@entur/typography/legacy['\"]" "${CODE[@]}" "${SRC_ALL[@]}" | wc -l
+   ```
+
+   with `SRC_ALL` set to all source folders, as an array like `SRC`.
+
+A file can import both generations while it is being migrated. Rename the clashing names on import, for example `import { Link as LegacyLink } from '@entur/typography/legacy'`.
