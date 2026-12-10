@@ -4,7 +4,9 @@ import './TopNavigationItem.scss';
 import { PolymorphicComponentProps } from '@entur/utils';
 
 export type TopNavigationItemOwnProps = {
-  /** Om komponenten vises som valgt eller ikke
+  /** Om komponenten vises som valgt eller ikke. Setter aria-current="page".
+   * Markerer den en seksjon og ikke siden brukeren er på, send med
+   * aria-current="true" i tillegg.
    * @default false
    */
   active?: boolean;
@@ -40,6 +42,7 @@ export const TopNavigationItem = <
         className,
         { 'eds-top-navigation-item--active': active },
       ])}
+      aria-current={active ? 'page' : undefined}
       {...rest}
     />
   );

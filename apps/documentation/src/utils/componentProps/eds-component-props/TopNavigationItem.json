@@ -8,7 +8,7 @@
       "defaultValue": {
         "value": false
       },
-      "description": "Om komponenten vises som valgt eller ikke",
+      "description": "Om komponenten vises som valgt eller ikke. Setter aria-current=\"page\".\nMarkerer den en seksjon og ikke siden brukeren er på, send med\naria-current=\"true\" i tillegg.",
       "name": "active",
       "declarations": [
         {
