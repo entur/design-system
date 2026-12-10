@@ -49,15 +49,21 @@ type NavItemProps = {
 const NavItem: React.FC<NavItemProps> = props => {
   return (
     <Location>
-      {({ location }) => (
-        <TopNavigationItem
-          as={Link}
-          to={props.to}
-          active={location.pathname.startsWith(props.to)}
-        >
-          {props.children}
-        </TopNavigationItem>
-      )}
+      {({ location }) => {
+        const path = location.pathname.replace(/\/$/, '');
+        const active = path.startsWith(props.to);
+        return (
+          <TopNavigationItem
+            as={Link}
+            to={props.to}
+            active={active}
+            // A section is current, not the page, when a page below it is open
+            aria-current={active && path !== props.to ? 'true' : undefined}
+          >
+            {props.children}
+          </TopNavigationItem>
+        );
+      }}
     </Location>
   );
 };
