@@ -31,9 +31,11 @@
 - [ ] ⚡️ Ytelsesforbedring
 - [ ] 🏗️ Bygg-/CI-endring
 
-## 🖼️ Skjermbilder
+## 🖼️ Før og etter
 
-<!-- Legg ved hvis det hjelper å forstå endringen -->
+<!-- Visuell endring: lenk til samme kode i sandkassen før og nå, så den som ser over kan åpne dem side om side. Før: https://linje.entur.no/sandkasse/preview/#?code=… (bygget fra main). Nå: <preview-lenken til PR-en>/sandkasse/preview/#?code=… med samme kode. Skriv i koden hva man skal se etter. -->
+<!-- Endrer PR-en farger, legg ved en tabell med én rad per fargepar i hver komponent som berøres: Komponent | Endring | Fargepar | Modus | Krav | Før | Nå. Krav: 4,5:1 for tekst (WCAG 1.4.3), 3:1 for kanter, fyll og fokus (WCAG 1.4.11), – der det ikke er et krav. Uthev verdier under kravet. -->
+<!-- Skjermbilder: legg ved hvis det hjelper å forstå endringen. -->
 
 ## 💬 Tilleggsnotater
 
