@@ -167,6 +167,8 @@ Jira is the source of truth for what to do and in which order. Plan documents in
 - Work needs a Jira issue. If there is none, draft one and say so. If a maintainer asked for the work, continue while they create it.
 - When a plan changes or gains a step, draft the issue in Norwegian, and put its prefilled create link in the reply, built as "Jira links" in the uu-audit skill describes, so a maintainer can create it in one click.
 - When a step's scope changes, say which Jira issue needs updating, and how.
+- When drafting a new issue, say which status it should get: Analyse for requests from users, Backlog for work the team plans but will not start now, and Under arbeid for work the team starts right away or has already started.
+- An issue that changes what consumers get from npm is done when the package is published, not when its PR is merged. Until then it stays in its current status. Changes that need no npm release, such as skills, repo setup, tooling, internal docs, the documentation site and the code playground, are done when merged.
 
 ## Decisions
 

@@ -97,3 +97,10 @@ End the body with the attribution lines the session gives for pull requests, if 
 ## Step 5: Confirm
 
 Give the PR URL, and a short summary: created or updated, which sections changed, and the breaking-change verdict.
+
+Then nudge the user to update the Jira issue from the branch name, with its link (`https://entur.atlassian.net/browse/ETU-…`). Say which status it should get, following "Tasks and Plans" in `AGENTS.md`:
+
+- Changes in `packages/`: it stays in its current status after merge, and goes to Ferdig when the package is published.
+- Everything else: Ferdig when the PR is merged.
+
+Agents cannot write to Jira yet, so the user moves it.
