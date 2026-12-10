@@ -129,6 +129,15 @@ HUSKY=0 yarn lerna publish from-package --yes
 
 Remind them they will be prompted for a 2FA OTP code during this step.
 
+## Step 6: List the Jira issues to close
+
+Issues are done when their work is published (see "Tasks and Plans" in `AGENTS.md`). List the Jira keys from the branch names of the PRs merged since the previous release, with links, so the user can move them to Ferdig once the publish succeeds. Leave out issues whose PRs changed nothing in `packages/`: they were done at merge.
+
+```bash
+prev=$(git log --format=%H --grep='^chore(release): publish' -2 | tail -1)
+git log "$prev"..HEAD --merges --format=%s | grep -o 'ETU-[0-9]*' | sort -u
+```
+
 ## Important rules
 
 - **Never run the publish command yourself** — it requires interactive 2FA input.
