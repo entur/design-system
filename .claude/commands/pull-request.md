@@ -41,6 +41,12 @@ Then fill the two sections the agent is expected to take a stand on. They are a 
 - **Risiko:** what could regress, what was checked against each risk, with numbers ("12 testsuiter, Chromium og WebKit, fire komponenter i mørk modus"), and what must happen before merge, such as a rebase on an updated `main` or a decision still open. With no known risk, say why. Never just "testet, OK". How the tests were run goes under Testing.
 - **Konsekvenser for konsumenter:** who is affected (package users, linje.entur.no users, skill users), what changes and what they must do, including visible changes that need no code change. The breaking verdict from above goes here. When a component in `packages/` changes its API or look, count the repos that use it in the latest scan with the `scanner-data` skill, and give the number with the scan date and the number of scanned repos. If the scanner data is unavailable, say so. Never name consumer repos or teams: the repo is public.
 
+For a visual change, fill **Før og etter**:
+
+- Write one Playroom scenario that shows the changed components in the states that changed, in light and dark mode where it matters (`<Contrast>`, `data-color-mode`). Start the code with a comment that says what to look for.
+- Make two links with the same code: `https://linje.entur.no/sandkasse/preview/#?code=` for before (deployed from `main`) and `<preview link>/sandkasse/preview/#?code=` for now, where the preview link is the one the `github-actions` bot posts on the PR. The code part is `compressToEncodedURIComponent(JSON.stringify({ code }))` from the repo's `lz-string`. Keep it after `#`, so long code never reaches the server. If the preview is not deployed yet, write the before link and add the now link when it is.
+- When colours change, add a table of the colour pairs in the affected components: Fargepar | Modus | Krav | Før | Nå. Measure the computed colours in a browser, lay translucent colours over what is behind them before measuring, and bold a value under the requirement: 4.5:1 for text (WCAG 1.4.3), 3:1 for borders, fills and focus (WCAG 1.4.11).
+
 ## Step 4a: Create
 
 Write the body following the template. Title: the main commit subject, or a summary in the same `type(scope): description` form. Then:
@@ -90,7 +96,7 @@ Norwegian wording rules:
 - Inflect around the English term: `props`-ene, `prop`-en, `children`-en. Never `proppene`, and never invent a Norwegian noun for something the code calls something else.
 - Prefer a comma or full stop over a dash when joining clauses. When a dash is right, use an en-dash (–), never an em-dash.
 
-If a section is genuinely not applicable (e.g. no screenshots for a tooling change), keep it with the existing N/A note or omit gracefully — don't add noise.
+If a section is genuinely not applicable (e.g. no before and after for a tooling change), keep it with the existing N/A note or omit gracefully — don't add noise.
 
 End the body with the attribution lines the session gives for pull requests, if any.
 
