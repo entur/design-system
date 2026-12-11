@@ -7,9 +7,11 @@ import {
   FileRejection,
   useDropzone,
 } from 'react-dropzone';
+import React from 'react';
 import _attrAccept from 'attr-accept';
 import classNames from 'classnames';
 
+import { VisuallyHidden } from '@entur/a11y';
 import { DeleteIcon, FileIcon } from '@entur/icons';
 import { IconButton } from '@entur/button';
 import { Label } from '@entur/typography/legacy';
@@ -65,6 +67,10 @@ type FileUploadProps = Omit<DropzoneOptions, 'accept'> & {
    * @default "Fjern fil"
    */
   removeFileButtonDescription?: string;
+  /** Tekst som leses opp av skjermleser når en fil fjernes, etterfulgt av filnavnet
+   * @default "Fil fjernet"
+   */
+  fileRemovedText?: string;
   [key: string]: any;
 };
 
@@ -79,6 +85,7 @@ export const FileUpload = ({
   files = [],
   label,
   removeFileButtonDescription = 'Fjern fil',
+  fileRemovedText = 'Fil fjernet',
   style,
   validator,
   ...rest
@@ -100,26 +107,97 @@ export const FileUpload = ({
 
   const { getRootProps, getInputProps, isDragActive, isDragReject } =
     useDropzone({
-      onDrop,
+      onDrop: (acceptedFiles, fileRejections, event) => {
+        if (acceptedFiles.length > 0)
+          pendingAction.current = { type: 'upload', files: acceptedFiles };
+        onDrop?.(acceptedFiles, fileRejections, event);
+      },
       validator: validateFile,
       ...rest,
     });
 
   const success = files.length > 0;
 
+  const wrapperRef = React.useRef<HTMLDivElement>(null);
+  // Only the files the user dropped or removed are announced, not a form reset or a server refresh
+  const pendingAction = React.useRef<
+    | { type: 'upload'; files: File[] }
+    | { type: 'remove'; file: File; index: number }
+    | null
+  >(null);
+  const previousFiles = React.useRef(files);
+  const [uploadAnnouncement, setUploadAnnouncement] = React.useState('');
+
+  React.useEffect(() => {
+    const previous = previousFiles.current;
+    previousFiles.current = files;
+    const added = files.filter(file => !previous.includes(file));
+    const removed = previous.filter(file => !files.includes(file));
+    // A consumer may update files later, for example after uploading to a server
+    if (added.length === 0 && removed.length === 0) return;
+
+    const pending = pendingAction.current;
+    pendingAction.current = null;
+    // Matched on name and size too, since a consumer may add new File objects
+    const uploaded =
+      pending?.type === 'upload'
+        ? added.filter(file =>
+            pending.files.some(
+              dropped =>
+                dropped === file ||
+                (dropped.name === file.name && dropped.size === file.size),
+            ),
+          )
+        : [];
+    const removedByUser =
+      pending?.type === 'remove' && removed.includes(pending.file)
+        ? pending
+        : null;
+    if (uploaded.length > 0) {
+      setUploadAnnouncement(
+        `${successText}: ${uploaded.map(file => file.name).join(', ')}`,
+      );
+    } else if (removedByUser) {
+      setUploadAnnouncement(`${fileRemovedText}: ${removedByUser.file.name}`);
+    } else {
+      // Cleared silently, so the same file name is announced again on the next upload
+      setUploadAnnouncement('');
+    }
+
+    if (!removedByUser) return;
+    const deletedIndex = removedByUser.index;
+    // Leaves focus alone when the user has moved it somewhere else
+    if (document.activeElement !== document.body) return;
+    // The next file's remove button, or the upload trigger when no files are left
+    const removeButtons = wrapperRef.current?.querySelectorAll<HTMLElement>(
+      '.eds-file-upload__file-list button',
+    );
+    const nextButton =
+      removeButtons?.[Math.min(deletedIndex, removeButtons.length - 1)];
+    (
+      nextButton ??
+      wrapperRef.current?.querySelector<HTMLElement>('.eds-file-upload__input')
+    )?.focus();
+  }, [files, successText, fileRemovedText]);
+
   return (
-    <div className="eds-file-upload__wrapper" {...style}>
+    <div className="eds-file-upload__wrapper" style={style} ref={wrapperRef}>
       <div
         className="eds-file-upload__input"
         {...getRootProps({ role: 'button' })}
       >
         {label && <Label style={{ display: 'flex' }}>{label}</Label>}
-        <input {...getInputProps({ accept: acceptList.join(',') })} />
+        {/* Users reach the upload through role="button"; the input is only clicked from code */}
+        <input
+          {...getInputProps({ accept: acceptList.join(',') })}
+          tabIndex={-1}
+          aria-hidden="true"
+        />
         <span
           className={classNames(
             'eds-file-upload__dropzone',
             {
-              'eds-file-upload__dropzone--success': success,
+              'eds-file-upload__dropzone--success': success && !errorUpload,
             },
             { 'eds-file-upload__dropzone--active': isDragActive },
             // react-dropzone 14 keeps isDragReject after drop; only show it while dragging
@@ -129,25 +207,34 @@ export const FileUpload = ({
             { 'eds-file-upload__dropzone--error': errorUpload },
           )}
         >
-          {success ? successText : errorUpload ? errorText : standbyText}
+          {errorUpload ? errorText : success ? successText : standbyText}
         </span>
       </div>
+      {/* Live regions sit outside role="button", whose children are presentational */}
+      <VisuallyHidden role="status">{uploadAnnouncement}</VisuallyHidden>
+      <VisuallyHidden role="alert">
+        {errorUpload ? errorText : ''}
+      </VisuallyHidden>
       <div className="eds-file-upload__file-list">
         {files.map((file, index) => (
           <div className="eds-file-upload__file-name" key={index}>
             <FileIcon
-              aria-label="File icon"
+              aria-hidden="true"
               className="eds-file-upload__file-name-icon"
             />
             <span className="eds-field-upload__file-name-path">
               {file.name} - {convertSizeToHuman(file.size)}{' '}
             </span>
             <IconButton
-              onClick={() => onDelete(file)}
+              // Safari does not focus a clicked button, also not with VoiceOver, so focus is recovered either way
+              onClick={() => {
+                pendingAction.current = { type: 'remove', file, index };
+                onDelete(file);
+              }}
               type="button"
               aria-label={`${removeFileButtonDescription}, ${file.name}`}
             >
-              <DeleteIcon />
+              <DeleteIcon aria-hidden="true" />
             </IconButton>
           </div>
         ))}
