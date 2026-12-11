@@ -115,8 +115,8 @@ export const FileUpload = ({
   const success = files.length > 0;
 
   const wrapperRef = React.useRef<HTMLDivElement>(null);
-  // Index of the file whose focused remove button was pressed
-  const deletedWithFocus = React.useRef<number | null>(null);
+  // Index of the file whose remove button was pressed
+  const deletedIndexRef = React.useRef<number | null>(null);
   const previousFiles = React.useRef(files);
   const [uploadAnnouncement, setUploadAnnouncement] = React.useState('');
 
@@ -138,10 +138,10 @@ export const FileUpload = ({
     }
     previousFiles.current = files;
 
-    const deletedIndex = deletedWithFocus.current;
+    const deletedIndex = deletedIndexRef.current;
     if (deletedIndex === null) return;
-    deletedWithFocus.current = null;
-    // Only recovers focus the unmounted remove button dropped on body
+    deletedIndexRef.current = null;
+    // Leaves focus alone when the user has moved it somewhere else
     if (document.activeElement !== document.body) return;
     // The next file's remove button, or the upload trigger when no files are left
     const removeButtons = wrapperRef.current?.querySelectorAll<HTMLElement>(
@@ -201,9 +201,9 @@ export const FileUpload = ({
               {file.name} - {convertSizeToHuman(file.size)}{' '}
             </span>
             <IconButton
-              onClick={event => {
-                deletedWithFocus.current =
-                  event.currentTarget === document.activeElement ? index : null;
+              // Safari does not focus a clicked button, also not with VoiceOver, so focus is recovered either way
+              onClick={() => {
+                deletedIndexRef.current = index;
                 onDelete(file);
               }}
               type="button"

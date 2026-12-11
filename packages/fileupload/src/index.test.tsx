@@ -732,6 +732,24 @@ describe('FileUpload', () => {
     expect(screen.getByText(/a\.txt - /)).toBeVisible();
   });
 
+  test('moves focus to the next remove button when the pressed one never had focus', async () => {
+    const user = userEvent.setup();
+    render(<ControlledUpload />);
+    await user.upload(getFileInput(), [
+      new File(['route'], 'route.txt'),
+      new File(['stop'], 'stop.txt'),
+    ]);
+    const remove = screen.getByRole('button', { name: 'Fjern fil, route.txt' });
+    (document.activeElement as HTMLElement).blur();
+
+    // Like Safari and VoiceOver, which press the button without focusing it
+    fireEvent.click(remove);
+
+    expect(
+      screen.getByRole('button', { name: 'Fjern fil, stop.txt' }),
+    ).toHaveFocus();
+  });
+
   test('leaves focus alone when it moved elsewhere before the file list updated', async () => {
     const user = userEvent.setup();
     const { rerender } = render(
