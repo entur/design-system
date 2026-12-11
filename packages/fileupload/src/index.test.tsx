@@ -336,7 +336,7 @@ describe('FileUpload', () => {
     expect(onDrop).not.toHaveBeenCalled();
     expect(screen.getByText(/second\.txt/)).toBeVisible();
     rerender(<FileUpload files={[first]} onDelete={onDelete} />);
-    expect(screen.queryByText(/second\.txt/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/second\.txt - /)).not.toBeInTheDocument();
     expect(screen.getByText(/first\.txt/)).toBeVisible();
   });
 
@@ -381,7 +381,7 @@ describe('FileUpload', () => {
       await screen.findByRole('button', { name: 'Fjern fil, route.txt' }),
     );
 
-    expect(screen.queryByText(/route\.txt/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/route\.txt - /)).not.toBeInTheDocument();
     expect(screen.queryByText('Opplasting fullført')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: standbyText })).toBeVisible();
   });
@@ -632,11 +632,40 @@ describe('FileUpload', () => {
     await user.click(
       screen.getByRole('button', { name: 'Fjern fil, stop.txt' }),
     );
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Fil fjernet: stop.txt',
+    );
 
     await user.upload(input, new File(['stop'], 'stop.txt'));
     expect(screen.getByRole('status')).toHaveTextContent(
       'Opplasting fullført: stop.txt',
+    );
+  });
+
+  test('announces which file was removed', async () => {
+    const user = userEvent.setup();
+    render(<ControlledUpload />);
+    await user.upload(getFileInput(), new File(['route'], 'route.txt'));
+
+    await user.click(
+      screen.getByRole('button', { name: 'Fjern fil, route.txt' }),
+    );
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Fil fjernet: route.txt',
+    );
+  });
+
+  test('fileRemovedText replaces the removal announcement', () => {
+    const file = new File(['route'], 'route.txt');
+    const { rerender } = render(
+      <FileUpload files={[file]} fileRemovedText="File removed" />,
+    );
+
+    rerender(<FileUpload files={[]} fileRemovedText="File removed" />);
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'File removed: route.txt',
     );
   });
 

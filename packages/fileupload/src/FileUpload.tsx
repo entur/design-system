@@ -67,6 +67,10 @@ type FileUploadProps = Omit<DropzoneOptions, 'accept'> & {
    * @default "Fjern fil"
    */
   removeFileButtonDescription?: string;
+  /** Tekst som leses opp av skjermleser når en fil fjernes, etterfulgt av filnavnet
+   * @default "Fil fjernet"
+   */
+  fileRemovedText?: string;
   [key: string]: any;
 };
 
@@ -81,6 +85,7 @@ export const FileUpload = ({
   files = [],
   label,
   removeFileButtonDescription = 'Fjern fil',
+  fileRemovedText = 'Fil fjernet',
   style,
   validator,
   ...rest
@@ -112,21 +117,26 @@ export const FileUpload = ({
   const wrapperRef = React.useRef<HTMLDivElement>(null);
   // Index of the file whose focused remove button was pressed
   const deletedWithFocus = React.useRef<number | null>(null);
-  const previousFileCount = React.useRef(files.length);
+  const previousFiles = React.useRef(files);
   const [uploadAnnouncement, setUploadAnnouncement] = React.useState('');
 
   React.useEffect(() => {
-    if (files.length > previousFileCount.current) {
+    const previous = previousFiles.current;
+    if (files.length > previous.length) {
       // The file names change the text, so every upload is announced
-      const added = files.slice(previousFileCount.current);
+      const added = files.slice(previous.length);
       setUploadAnnouncement(
         `${successText}: ${added.map(file => file.name).join(', ')}`,
       );
-    } else if (files.length < previousFileCount.current) {
-      // Re-adding a removed file gives the same text, which is only announced after a change
-      setUploadAnnouncement('');
+    } else if (files.length < previous.length) {
+      const removed = previous.filter(file => !files.includes(file));
+      setUploadAnnouncement(
+        removed.length > 0
+          ? `${fileRemovedText}: ${removed.map(file => file.name).join(', ')}`
+          : fileRemovedText,
+      );
     }
-    previousFileCount.current = files.length;
+    previousFiles.current = files;
 
     const deletedIndex = deletedWithFocus.current;
     if (deletedIndex === null) return;
@@ -143,7 +153,7 @@ export const FileUpload = ({
       nextButton ??
       wrapperRef.current?.querySelector<HTMLElement>('.eds-file-upload__input')
     )?.focus();
-  }, [files, successText]);
+  }, [files, successText, fileRemovedText]);
 
   return (
     <div className="eds-file-upload__wrapper" style={style} ref={wrapperRef}>
