@@ -108,7 +108,8 @@ export const FileUpload = ({
   const { getRootProps, getInputProps, isDragActive, isDragReject } =
     useDropzone({
       onDrop: (acceptedFiles, fileRejections, event) => {
-        if (acceptedFiles.length > 0) pendingAction.current = 'upload';
+        if (acceptedFiles.length > 0)
+          pendingAction.current = { type: 'upload', files: acceptedFiles };
         onDrop?.(acceptedFiles, fileRejections, event);
       },
       validator: validateFile,
@@ -118,10 +119,12 @@ export const FileUpload = ({
   const success = files.length > 0;
 
   const wrapperRef = React.useRef<HTMLDivElement>(null);
-  // Only changes to files that follow a drop or a remove button are announced, not a form reset or a server refresh
-  const pendingAction = React.useRef<'upload' | 'remove' | null>(null);
-  // Index of the file whose remove button was pressed
-  const deletedIndexRef = React.useRef<number | null>(null);
+  // Only the files the user dropped or removed are announced, not a form reset or a server refresh
+  const pendingAction = React.useRef<
+    | { type: 'upload'; files: File[] }
+    | { type: 'remove'; file: File; index: number }
+    | null
+  >(null);
   const previousFiles = React.useRef(files);
   const [uploadAnnouncement, setUploadAnnouncement] = React.useState('');
 
@@ -133,21 +136,36 @@ export const FileUpload = ({
     // A consumer may update files later, for example after uploading to a server
     if (added.length === 0 && removed.length === 0) return;
 
-    const action = pendingAction.current;
+    const pending = pendingAction.current;
     pendingAction.current = null;
-    const names = (list: File[]) => list.map(file => file.name).join(', ');
-    if (action === 'upload' && added.length > 0) {
-      setUploadAnnouncement(`${successText}: ${names(added)}`);
-    } else if (action === 'remove' && removed.length > 0) {
-      setUploadAnnouncement(`${fileRemovedText}: ${names(removed)}`);
+    // Matched on name and size too, since a consumer may add new File objects
+    const uploaded =
+      pending?.type === 'upload'
+        ? added.filter(file =>
+            pending.files.some(
+              dropped =>
+                dropped === file ||
+                (dropped.name === file.name && dropped.size === file.size),
+            ),
+          )
+        : [];
+    const removedByUser =
+      pending?.type === 'remove' && removed.includes(pending.file)
+        ? pending
+        : null;
+    if (uploaded.length > 0) {
+      setUploadAnnouncement(
+        `${successText}: ${uploaded.map(file => file.name).join(', ')}`,
+      );
+    } else if (removedByUser) {
+      setUploadAnnouncement(`${fileRemovedText}: ${removedByUser.file.name}`);
     } else {
       // Cleared silently, so the same file name is announced again on the next upload
       setUploadAnnouncement('');
     }
 
-    const deletedIndex = deletedIndexRef.current;
-    if (deletedIndex === null) return;
-    deletedIndexRef.current = null;
+    if (!removedByUser) return;
+    const deletedIndex = removedByUser.index;
     // Leaves focus alone when the user has moved it somewhere else
     if (document.activeElement !== document.body) return;
     // The next file's remove button, or the upload trigger when no files are left
@@ -210,8 +228,7 @@ export const FileUpload = ({
             <IconButton
               // Safari does not focus a clicked button, also not with VoiceOver, so focus is recovered either way
               onClick={() => {
-                pendingAction.current = 'remove';
-                deletedIndexRef.current = index;
+                pendingAction.current = { type: 'remove', file, index };
                 onDelete(file);
               }}
               type="button"

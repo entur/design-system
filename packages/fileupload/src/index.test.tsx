@@ -52,6 +52,48 @@ function ControlledUpload({
   );
 }
 
+function ServerBackedUpload({
+  ignoreDrops = false,
+  ignoreDeletes = false,
+}: {
+  ignoreDrops?: boolean;
+  ignoreDeletes?: boolean;
+}) {
+  const [files, setFiles] = React.useState<File[]>([
+    new File(['route'], 'route.txt'),
+  ]);
+  return (
+    <>
+      <FileUpload
+        files={files}
+        onDrop={accepted => {
+          if (!ignoreDrops) setFiles(current => [...current, ...accepted]);
+        }}
+        onDelete={deleted => {
+          if (!ignoreDeletes)
+            setFiles(current => current.filter(file => file !== deleted));
+        }}
+      />
+      <button
+        type="button"
+        onClick={() =>
+          setFiles(current => [...current, new File(['stop'], 'stop.txt')])
+        }
+      >
+        Refresh
+      </button>
+      <button
+        type="button"
+        onClick={() =>
+          setFiles(current => current.filter(file => file.name !== 'stop.txt'))
+        }
+      >
+        Remove stop on server
+      </button>
+    </>
+  );
+}
+
 describe('FileUpload', () => {
   test('keeps the hidden file input out of the accessibility tree', () => {
     render(
@@ -685,6 +727,33 @@ describe('FileUpload', () => {
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
 
     rerender(<FileUpload files={[]} />);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  test('does not announce a later server refresh as the upload the consumer ignored', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ServerBackedUpload ignoreDrops />);
+    const input =
+      container.querySelector<HTMLInputElement>('input[type="file"]')!;
+
+    await user.upload(input, new File(['route'], 'route.txt'));
+    await user.click(screen.getByRole('button', { name: 'Refresh' }));
+
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  test('does not announce another file removed later as the removal the consumer ignored', async () => {
+    const user = userEvent.setup();
+    render(<ServerBackedUpload ignoreDeletes />);
+    await user.click(screen.getByRole('button', { name: 'Refresh' }));
+
+    await user.click(
+      screen.getByRole('button', { name: 'Fjern fil, route.txt' }),
+    );
+    await user.click(
+      screen.getByRole('button', { name: 'Remove stop on server' }),
+    );
+
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
