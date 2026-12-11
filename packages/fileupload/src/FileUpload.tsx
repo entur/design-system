@@ -122,7 +122,8 @@ export const FileUpload = ({
       setUploadAnnouncement(
         `${successText}: ${added.map(file => file.name).join(', ')}`,
       );
-    } else if (files.length === 0) {
+    } else if (files.length < previousFileCount.current) {
+      // Re-adding a removed file gives the same text, which is only announced after a change
       setUploadAnnouncement('');
     }
     previousFileCount.current = files.length;

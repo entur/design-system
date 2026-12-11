@@ -621,6 +621,25 @@ describe('FileUpload', () => {
     );
   });
 
+  test('announces a file again when it is re-added after a removal', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ControlledUpload />);
+    const input =
+      container.querySelector<HTMLInputElement>('input[type="file"]')!;
+
+    await user.upload(input, new File(['route'], 'route.txt'));
+    await user.upload(input, new File(['stop'], 'stop.txt'));
+    await user.click(
+      screen.getByRole('button', { name: 'Fjern fil, stop.txt' }),
+    );
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+
+    await user.upload(input, new File(['stop'], 'stop.txt'));
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Opplasting fullført: stop.txt',
+    );
+  });
+
   test('announces every file in a multi-file selection', async () => {
     const user = userEvent.setup();
     render(<ControlledUpload />);
