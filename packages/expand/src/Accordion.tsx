@@ -1,7 +1,11 @@
 import React from 'react';
 
 type Id = string | null;
-type AccordionContextType = [Id, (id: Id, silent?: boolean) => void];
+type AccordionContextType = [
+  Id,
+  (id: Id, silent?: boolean) => void,
+  AccordionProps['headingLevel'],
+];
 const AccordionContext = React.createContext<AccordionContextType | null>(null);
 
 export type AccordionProps = {
@@ -13,12 +17,15 @@ export type AccordionProps = {
   onToggle?: (id: Id) => void;
   /** ID-en til panelet som skal være åpent som standard (ukontrollert modus) */
   defaultOpenId?: Id;
+  /** Gjør tittelen i alle AccordionItem-ene til en overskrift på dette nivået, uten å endre utseendet. headingLevel på en AccordionItem overstyrer den. Uten headingLevel er titlene ikke overskrifter. */
+  headingLevel?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 };
 
 export const Accordion = ({
   openId: controlledOpenId,
   onToggle,
   defaultOpenId = null,
+  headingLevel,
   children,
   ...rest
 }: AccordionProps) => {
@@ -44,8 +51,8 @@ export const Accordion = ({
   );
 
   const contextValue = React.useMemo<AccordionContextType>(
-    () => [openId, setOpenId],
-    [openId, setOpenId],
+    () => [openId, setOpenId, headingLevel],
+    [openId, setOpenId, headingLevel],
   );
 
   return (
@@ -63,13 +70,14 @@ type UseAccordionArgs = {
 export const useAccordion: ({ id, defaultOpen }: UseAccordionArgs) => {
   isOpen: boolean;
   toggle: () => void;
+  headingLevel: AccordionProps['headingLevel'];
 } = ({ id, defaultOpen }: UseAccordionArgs) => {
   const contextValue = React.useContext(AccordionContext);
   if (!contextValue) {
     throw new Error('You need to wrap your AccordionItem inside an Accordion');
   }
 
-  const [openId, setOpenId] = contextValue;
+  const [openId, setOpenId, headingLevel] = contextValue;
 
   React.useEffect(() => {
     if (defaultOpen) {
@@ -82,5 +90,6 @@ export const useAccordion: ({ id, defaultOpen }: UseAccordionArgs) => {
   return {
     isOpen,
     toggle: () => setOpenId(isOpen ? null : id),
+    headingLevel,
   };
 };

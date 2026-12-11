@@ -65,6 +65,21 @@
       "type": {
         "name": "Id | undefined"
       }
+    },
+    "headingLevel": {
+      "defaultValue": null,
+      "description": "Gjør tittelen i alle AccordionItem-ene til en overskrift på dette nivået, uten å endre utseendet. headingLevel på en AccordionItem overstyrer den. Uten headingLevel er titlene ikke overskrifter.",
+      "name": "headingLevel",
+      "declarations": [
+        {
+          "fileName": "packages/expand/src/Accordion.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | undefined"
+      }
     }
   }
 }

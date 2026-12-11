@@ -1,5 +1,6 @@
 import { createRef } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { ExpandableText } from '.';
 import {
@@ -15,6 +16,7 @@ import {
 } from '../../../tests/jest/disclosure';
 
 useFakeTimersInSuite();
+expect.extend(toHaveNoViolations);
 
 test('ExpandableText opens and closes with the keyboard', async () => {
   const user = setupUserWithFakeTimers();
@@ -212,4 +214,58 @@ test('applies contentStyle to the content and the disable-animation modifier', (
   expect(
     getControlledElement(screen.getByRole('button', { name: 'Details' })),
   ).toHaveStyle({ marginTop: '7px' });
+});
+
+test.each([
+  ['Heading2', 'eds-h2'],
+  ['Heading5', 'eds-h5'],
+  ['Paragraph', 'eds-paragraph'],
+  ['SubParagraph', 'eds-sub-paragraph'],
+] as const)(
+  'with headingLevel, wraps the trigger in a heading and renders titleElement %s as a span',
+  (titleElement, typographyClass) => {
+    render(
+      <ExpandableText
+        title="Details"
+        titleElement={titleElement}
+        headingLevel="h4"
+      >
+        Journey details
+      </ExpandableText>,
+    );
+    const heading = screen.getByRole('heading', { level: 4, name: 'Details' });
+    const trigger = screen.getByRole('button', { name: 'Details' });
+    expect(heading).toHaveClass('eds-expandable-text__heading');
+    expect(heading).toContainElement(trigger);
+    expect(screen.getAllByRole('heading')).toEqual([heading]);
+    const title = trigger.querySelector(`.${typographyClass}`);
+    expect(title?.tagName).toBe('SPAN');
+    expect(title).toHaveTextContent('Details');
+  },
+);
+
+test('keeps the titleElement inside the button when headingLevel is not set', () => {
+  render(
+    <ExpandableText title="Details" titleElement="Heading2">
+      Journey details
+    </ExpandableText>,
+  );
+  const trigger = screen.getByRole('button', { name: 'Details' });
+  expect(
+    within(trigger).getByRole('heading', { level: 2, name: 'Details' }),
+  ).toBeInTheDocument();
+});
+
+describe('with real timers, because axe waits on setTimeout', () => {
+  beforeAll(() => jest.useRealTimers());
+  afterAll(() => jest.useFakeTimers());
+
+  test('has no axe violations with headingLevel', async () => {
+    const { container } = render(
+      <ExpandableText title="Details" headingLevel="h2" defaultOpen>
+        Journey details
+      </ExpandableText>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
 });
