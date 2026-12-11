@@ -451,6 +451,23 @@
       "type": {
         "name": "string | undefined"
       }
+    },
+    "fileRemovedText": {
+      "defaultValue": {
+        "value": "Fil fjernet"
+      },
+      "description": "Tekst som leses opp av skjermleser når en fil fjernes, etterfulgt av filnavnet",
+      "name": "fileRemovedText",
+      "declarations": [
+        {
+          "fileName": "packages/fileupload/src/FileUpload.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "string | undefined"
+      }
     }
   }
 }

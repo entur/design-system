@@ -32,16 +32,65 @@ function transferFiles(files: File[]) {
   };
 }
 
-function ControlledUpload() {
+function ControlledUpload({
+  combine = (current, accepted) => [...current, ...accepted],
+  fileRemovedText,
+}: {
+  combine?: (current: File[], accepted: File[]) => File[];
+  fileRemovedText?: string;
+}) {
   const [files, setFiles] = React.useState<File[]>([]);
   return (
     <FileUpload
       files={files}
-      onDrop={accepted => setFiles(current => [...current, ...accepted])}
+      fileRemovedText={fileRemovedText}
+      onDrop={accepted => setFiles(current => combine(current, accepted))}
       onDelete={deleted =>
         setFiles(current => current.filter(file => file !== deleted))
       }
     />
+  );
+}
+
+function ServerBackedUpload({
+  ignoreDrops = false,
+  ignoreDeletes = false,
+}: {
+  ignoreDrops?: boolean;
+  ignoreDeletes?: boolean;
+}) {
+  const [files, setFiles] = React.useState<File[]>([
+    new File(['route'], 'route.txt'),
+  ]);
+  return (
+    <>
+      <FileUpload
+        files={files}
+        onDrop={accepted => {
+          if (!ignoreDrops) setFiles(current => [...current, ...accepted]);
+        }}
+        onDelete={deleted => {
+          if (!ignoreDeletes)
+            setFiles(current => current.filter(file => file !== deleted));
+        }}
+      />
+      <button
+        type="button"
+        onClick={() =>
+          setFiles(current => [...current, new File(['stop'], 'stop.txt')])
+        }
+      >
+        Refresh
+      </button>
+      <button
+        type="button"
+        onClick={() =>
+          setFiles(current => current.filter(file => file.name !== 'stop.txt'))
+        }
+      >
+        Remove stop on server
+      </button>
+    </>
   );
 }
 
@@ -336,7 +385,7 @@ describe('FileUpload', () => {
     expect(onDrop).not.toHaveBeenCalled();
     expect(screen.getByText(/second\.txt/)).toBeVisible();
     rerender(<FileUpload files={[first]} onDelete={onDelete} />);
-    expect(screen.queryByText(/second\.txt/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/second\.txt - /)).not.toBeInTheDocument();
     expect(screen.getByText(/first\.txt/)).toBeVisible();
   });
 
@@ -381,7 +430,7 @@ describe('FileUpload', () => {
       await screen.findByRole('button', { name: 'Fjern fil, route.txt' }),
     );
 
-    expect(screen.queryByText(/route\.txt/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/route\.txt - /)).not.toBeInTheDocument();
     expect(screen.queryByText('Opplasting fullført')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: standbyText })).toBeVisible();
   });
@@ -632,9 +681,113 @@ describe('FileUpload', () => {
     await user.click(
       screen.getByRole('button', { name: 'Fjern fil, stop.txt' }),
     );
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Fil fjernet: stop.txt',
+    );
 
     await user.upload(input, new File(['stop'], 'stop.txt'));
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Opplasting fullført: stop.txt',
+    );
+  });
+
+  test('announces which file was removed', async () => {
+    const user = userEvent.setup();
+    render(<ControlledUpload />);
+    await user.upload(getFileInput(), new File(['route'], 'route.txt'));
+
+    await user.click(
+      screen.getByRole('button', { name: 'Fjern fil, route.txt' }),
+    );
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Fil fjernet: route.txt',
+    );
+  });
+
+  test('fileRemovedText replaces the removal announcement', async () => {
+    const user = userEvent.setup();
+    render(<ControlledUpload fileRemovedText="File removed" />);
+    await user.upload(getFileInput(), new File(['route'], 'route.txt'));
+
+    await user.click(
+      screen.getByRole('button', { name: 'Fjern fil, route.txt' }),
+    );
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'File removed: route.txt',
+    );
+  });
+
+  test('does not announce files the consumer adds or clears without a drop or a remove press', () => {
+    const file = new File(['route'], 'route.txt');
+    const { rerender } = render(<FileUpload files={[]} />);
+
+    rerender(<FileUpload files={[file]} />);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+
+    rerender(<FileUpload files={[]} />);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  test('does not announce a later server refresh as the upload the consumer ignored', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ServerBackedUpload ignoreDrops />);
+    const input =
+      container.querySelector<HTMLInputElement>('input[type="file"]')!;
+
+    await user.upload(input, new File(['route'], 'route.txt'));
+    await user.click(screen.getByRole('button', { name: 'Refresh' }));
+
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  test('does not announce another file removed later as the removal the consumer ignored', async () => {
+    const user = userEvent.setup();
+    render(<ServerBackedUpload ignoreDeletes />);
+    await user.click(screen.getByRole('button', { name: 'Refresh' }));
+
+    await user.click(
+      screen.getByRole('button', { name: 'Fjern fil, route.txt' }),
+    );
+    await user.click(
+      screen.getByRole('button', { name: 'Remove stop on server' }),
+    );
+
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  test('announces a file that replaces the previous one', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <ControlledUpload combine={(_, accepted) => accepted} />,
+    );
+
+    const input =
+      container.querySelector<HTMLInputElement>('input[type="file"]')!;
+
+    await user.upload(input, new File(['route'], 'route.txt'));
+    await user.upload(input, new File(['stop'], 'stop.txt'));
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Opplasting fullført: stop.txt',
+    );
+  });
+
+  test('announces a new file that is placed first in the list', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <ControlledUpload
+        combine={(current, accepted) => [...accepted, ...current]}
+      />,
+    );
+
+    const input =
+      container.querySelector<HTMLInputElement>('input[type="file"]')!;
+
+    await user.upload(input, new File(['route'], 'route.txt'));
+    await user.upload(input, new File(['stop'], 'stop.txt'));
+
     expect(screen.getByRole('status')).toHaveTextContent(
       'Opplasting fullført: stop.txt',
     );
@@ -701,6 +854,24 @@ describe('FileUpload', () => {
     expect(dropzone).toHaveClass('eds-file-upload__dropzone--error');
     expect(dropzone).not.toHaveClass('eds-file-upload__dropzone--success');
     expect(screen.getByText(/a\.txt - /)).toBeVisible();
+  });
+
+  test('moves focus to the next remove button when the pressed one never had focus', async () => {
+    const user = userEvent.setup();
+    render(<ControlledUpload />);
+    await user.upload(getFileInput(), [
+      new File(['route'], 'route.txt'),
+      new File(['stop'], 'stop.txt'),
+    ]);
+    const remove = screen.getByRole('button', { name: 'Fjern fil, route.txt' });
+    (document.activeElement as HTMLElement).blur();
+
+    // Like Safari and VoiceOver, which press the button without focusing it
+    fireEvent.click(remove);
+
+    expect(
+      screen.getByRole('button', { name: 'Fjern fil, stop.txt' }),
+    ).toHaveFocus();
   });
 
   test('leaves focus alone when it moved elsewhere before the file list updated', async () => {
