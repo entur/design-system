@@ -32,7 +32,7 @@ export type useTableKeyboardNavigationProps = (
   /** Antall rader i tabellen */
   numberOfRows: number,
   /** Tillate at man kan navigere sirkulært
-   * @default false
+   * @default true
    */
   allowWrap?: boolean,
 ) => {
