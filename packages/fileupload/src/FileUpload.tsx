@@ -162,7 +162,7 @@ export const FileUpload = ({
           className={classNames(
             'eds-file-upload__dropzone',
             {
-              'eds-file-upload__dropzone--success': success,
+              'eds-file-upload__dropzone--success': success && !errorUpload,
             },
             { 'eds-file-upload__dropzone--active': isDragActive },
             // react-dropzone 14 keeps isDragReject after drop; only show it while dragging
@@ -172,13 +172,13 @@ export const FileUpload = ({
             { 'eds-file-upload__dropzone--error': errorUpload },
           )}
         >
-          {success ? successText : errorUpload ? errorText : standbyText}
+          {errorUpload ? errorText : success ? successText : standbyText}
         </span>
       </div>
       {/* Live regions sit outside role="button", whose children are presentational */}
       <VisuallyHidden role="status">{uploadAnnouncement}</VisuallyHidden>
       <VisuallyHidden role="alert">
-        {errorUpload && !success ? errorText : ''}
+        {errorUpload ? errorText : ''}
       </VisuallyHidden>
       <div className="eds-file-upload__file-list">
         {files.map((file, index) => (
