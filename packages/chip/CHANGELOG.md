@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.14.2](https://github.com/entur/design-system/compare/@entur/chip@0.14.1...@entur/chip@0.14.2) (2026-12-11)
+
+### Entur Dependency Updates
+
+- **@entur/form:** `^10.3.3` → `^10.3.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/form/CHANGELOG.md#1034-2026-12-11))
+- **@entur/loader:** `^0.9.3` → `^0.9.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/loader/CHANGELOG.md#094-2026-12-11))
+
 ## [0.14.1](https://github.com/entur/design-system/compare/@entur/chip@0.14.0...@entur/chip@0.14.1) (2026-11-27)
 
 ### Entur Dependency Updates

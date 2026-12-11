@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.5.3](https://github.com/entur/design-system/compare/@entur/menu@7.5.2...@entur/menu@7.5.3) (2026-12-11)
+
+### Entur Dependency Updates
+
+- **@entur/button:** `^5.2.3` → `^5.2.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/button/CHANGELOG.md#524-2026-12-11))
+- **@entur/expand:** `^4.1.3` → `^4.1.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/expand/CHANGELOG.md#414-2026-12-11))
+- **@entur/tooltip:** `^6.1.3` → `^6.1.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/tooltip/CHANGELOG.md#614-2026-12-11))
+- **@entur/typography:** `^3.2.2` → `^3.3.0` ([changelog](https://github.com/entur/design-system/blob/main/packages/typography/CHANGELOG.md#330-2026-12-11))
+
 ## [7.5.2](https://github.com/entur/design-system/compare/@entur/menu@7.5.1...@entur/menu@7.5.2) (2026-11-27)
 
 ### Bug Fixes

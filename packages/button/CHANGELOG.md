@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.2.4](https://github.com/entur/design-system/compare/@entur/button@5.2.3...@entur/button@5.2.4) (2026-12-11)
+
+### Entur Dependency Updates
+
+- **@entur/loader:** `^0.9.3` → `^0.9.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/loader/CHANGELOG.md#094-2026-12-11))
+
 ## [5.2.3](https://github.com/entur/design-system/compare/@entur/button@5.2.2...@entur/button@5.2.3) (2026-11-27)
 
 ### Entur Dependency Updates

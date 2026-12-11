@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.22.4](https://github.com/entur/design-system/compare/@entur/alert@0.22.3...@entur/alert@0.22.4) (2026-12-11)
+
+### Bug Fixes
+
+- **alert/toast:** keep a toast under the mouse when another toast is closed ([3d5006f](https://github.com/entur/design-system/commit/3d5006f9cad7e4b1bc8b35d13435fa5dac4e03b7)) ([#561](https://github.com/entur/design-system/pull/561))
+
+  Closing a toast restarted the countdown of the other toasts, even when the
+  mouse was still over one of them. A toast could then disappear under the
+  mouse, for example when another toast was closed with the keyboard and focus
+  then left the toasts. The countdown now stays paused while the mouse is over
+  a toast, also when the toasts move up after a close, and restarts when the
+  mouse leaves.
+
+- **alert/toast:** let keyboard users pause and close toasts ([b9785c7](https://github.com/entur/design-system/commit/b9785c70336690e3de2e9248ec39ce8acd133238)) ([#561](https://github.com/entur/design-system/pull/561))
+
+  Every toast now has a close button in the tab order. It is shown while the toast is hovered or has keyboard focus, and always on touch screens. Toasts stop counting down while focus is inside one of them, the same way as on hover, so keyboard users get the time they need to read or close them.
+
+  When a toast is closed with the keyboard, focus moves to the close button of the nearest toast that is still shown. When the last toast is closed, focus returns to where it was before it entered the toasts, such as the button that showed the toast. Closing a toast with the mouse does not move focus.
+
+- **alert/toast:** read new toasts with screen readers ([3dc042e](https://github.com/entur/design-system/commit/3dc042e045fc8a3a29a6059de7bd137fae2c33e1)) ([#561](https://github.com/entur/design-system/pull/561))
+
+  VoiceOver did not read toasts when they appeared. Each toast was its own `role="status"` element, inserted with the message already in it, and screen readers only read changes in a live region that already exists.
+
+  ToastProvider now keeps one visually hidden `aria-live="polite"` region mounted from the start, after its children. When a toast appears, its title and content are added there as plain text, without the close button or any links, so each message is read once. The visible toasts keep `role="status"`, with `aria-live="off"`, so tests and code that find toasts with `getByRole('status')` still find only the toasts.
+
 ## [0.22.3](https://github.com/entur/design-system/compare/@entur/alert@0.22.2...@entur/alert@0.22.3) (2026-11-27)
 
 ### Entur Dependency Updates

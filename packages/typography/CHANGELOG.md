@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.3.0](https://github.com/entur/design-system/compare/@entur/typography@3.2.2...@entur/typography@3.3.0) (2026-12-11)
+
+### Deprecations
+
+- **typography:** The old typography components in the main entry of `@entur/typography` will be removed in 4.0.0. Import them from `@entur/typography/legacy` until you migrate, or move to `Heading` and `Text` from `@entur/typography/beta` with the migrate-typography skill.
+
+### Features
+
+- **typography:** add @entur/typography/legacy entry for the old components ([ee89472](https://github.com/entur/design-system/commit/ee8947252ae5bf630185aab9a6b096d727cb5c73)) ([#593](https://github.com/entur/design-system/pull/593))
+
+  The old components (`Heading1`–`Heading6`, `Paragraph`, `Link`, `Label`, lists and the rest) can now be imported from `@entur/typography/legacy`. They are the same components as in the main entry, so nothing changes visually. Moving your imports there now makes the upgrade to 4.0 a version bump.
+  The entry is resolved through the package's `exports`, so tests need Jest 28 or newer, or Vitest.
+
 ## [3.2.2](https://github.com/entur/design-system/compare/@entur/typography@3.2.1...@entur/typography@3.2.2) (2026-11-27)
 
 ### Entur Dependency Updates

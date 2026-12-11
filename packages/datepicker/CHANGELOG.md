@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [12.3.4](https://github.com/entur/design-system/compare/@entur/datepicker@12.3.3...@entur/datepicker@12.3.4) (2026-12-11)
+
+### Entur Dependency Updates
+
+- **@entur/button:** `^5.2.3` → `^5.2.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/button/CHANGELOG.md#524-2026-12-11))
+- **@entur/form:** `^10.3.3` → `^10.3.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/form/CHANGELOG.md#1034-2026-12-11))
+- **@entur/modal:** `^2.1.3` → `^2.1.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/modal/CHANGELOG.md#214-2026-12-11))
+- **@entur/tooltip:** `^6.1.3` → `^6.1.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/tooltip/CHANGELOG.md#614-2026-12-11))
+- **@entur/typography:** removed (was `^3.2.2`)
+
 ## [12.3.3](https://github.com/entur/design-system/compare/@entur/datepicker@12.3.2...@entur/datepicker@12.3.3) (2026-11-27)
 
 ### Bug Fixes

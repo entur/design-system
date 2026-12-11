@@ -1,6 +1,6 @@
 {
   "name": "@entur/loader",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "license": "EUPL-1.2",
   "main": "dist/loader.cjs",
   "module": "dist/loader.mjs",

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.1.4](https://github.com/entur/design-system/compare/@entur/expand@4.1.3...@entur/expand@4.1.4) (2026-12-11)
+
+### Entur Dependency Updates
+
+- **@entur/typography:** `^3.2.2` → `^3.3.0` ([changelog](https://github.com/entur/design-system/blob/main/packages/typography/CHANGELOG.md#330-2026-12-11))
+
 ## [4.1.3](https://github.com/entur/design-system/compare/@entur/expand@4.1.2...@entur/expand@4.1.3) (2026-11-27)
 
 ### Entur Dependency Updates

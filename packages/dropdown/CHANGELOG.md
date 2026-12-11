@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [9.4.2](https://github.com/entur/design-system/compare/@entur/dropdown@9.4.1...@entur/dropdown@9.4.2) (2026-12-11)
+
+### Entur Dependency Updates
+
+- **@entur/button:** `^5.2.3` → `^5.2.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/button/CHANGELOG.md#524-2026-12-11))
+- **@entur/chip:** `^0.14.1` → `^0.14.2` ([changelog](https://github.com/entur/design-system/blob/main/packages/chip/CHANGELOG.md#0142-2026-12-11))
+- **@entur/form:** `^10.3.3` → `^10.3.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/form/CHANGELOG.md#1034-2026-12-11))
+- **@entur/loader:** `^0.9.3` → `^0.9.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/loader/CHANGELOG.md#094-2026-12-11))
+- **@entur/tooltip:** `^6.1.3` → `^6.1.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/tooltip/CHANGELOG.md#614-2026-12-11))
+
 ## [9.4.1](https://github.com/entur/design-system/compare/@entur/dropdown@9.4.0...@entur/dropdown@9.4.1) (2026-11-27)
 
 ### Bug Fixes

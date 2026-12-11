@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.4](https://github.com/entur/design-system/compare/@entur/modal@2.1.3...@entur/modal@2.1.4) (2026-12-11)
+
+### Bug Fixes
+
+- **modal:** type headingsMap as React.ElementType ([9f44501](https://github.com/entur/design-system/commit/9f44501c8baabcd3330eede6a2956432902ff1ad)) ([#597](https://github.com/entur/design-system/pull/597))
+
+  `headingsMap` is now typed `Record<size, React.ElementType>`, so the
+  types of `@entur/modal` no longer refer to `@entur/typography`. Code that
+  uses `headingsMap` keeps working, without prop checking on its entries.
+
 ## [2.1.3](https://github.com/entur/design-system/compare/@entur/modal@2.1.2...@entur/modal@2.1.3) (2026-11-27)
 
 ### Bug Fixes

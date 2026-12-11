@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.2.2](https://github.com/entur/design-system/compare/@entur/travel@8.2.1...@entur/travel@8.2.2) (2026-12-11)
+
+### Entur Dependency Updates
+
+- **@entur/form:** `^10.3.3` → `^10.3.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/form/CHANGELOG.md#1034-2026-12-11))
+- **@entur/layout:** `^5.1.3` → `^5.1.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/layout/CHANGELOG.md#514-2026-12-11))
+
 ## [8.2.1](https://github.com/entur/design-system/compare/@entur/travel@8.2.0...@entur/travel@8.2.1) (2026-11-27)
 
 ### Entur Dependency Updates
