@@ -685,10 +685,22 @@ describe('FileUpload', () => {
     ).toHaveAttribute('aria-hidden', 'true');
   });
 
-  test('announces the same state that is shown when files and an error are both present', () => {
-    render(<FileUpload files={[new File(['a'], 'a.txt')]} errorUpload />);
+  test('shows and announces an error even when files are already listed', () => {
+    const { rerender } = render(
+      <FileUpload files={[new File(['a'], 'a.txt')]} />,
+    );
 
-    expect(screen.getByRole('alert')).toHaveTextContent('');
+    rerender(<FileUpload files={[new File(['a'], 'a.txt')]} errorUpload />);
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Feil ved opplasting av fil',
+    );
+    const dropzone = screen.getByText('Feil ved opplasting av fil', {
+      selector: '.eds-file-upload__dropzone',
+    });
+    expect(dropzone).toHaveClass('eds-file-upload__dropzone--error');
+    expect(dropzone).not.toHaveClass('eds-file-upload__dropzone--success');
+    expect(screen.getByText(/a\.txt - /)).toBeVisible();
   });
 
   test('leaves focus alone when it moved elsewhere before the file list updated', async () => {
