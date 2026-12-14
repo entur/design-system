@@ -250,3 +250,8 @@
     }
   }
 }
+
+// One class, so an app rule such as `.my-calendar th` still sets the weight
+.eds-datepicker__calendar__grid :where(thead th, .eds-datepicker__calendar__grid__weeknumber) {
+  font-weight: t.$font-weights-body;
+}
