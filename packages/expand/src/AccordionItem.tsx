@@ -22,6 +22,8 @@ export type AccordionItemProps = Omit<
    * @default false
    */
   unmountOnClose?: boolean;
+  /** Gjør tittelen til en overskrift på dette nivået, uten å endre utseendet. Overstyrer headingLevel fra Accordion. Uten headingLevel her eller på Accordion er tittelen ikke en overskrift. */
+  headingLevel?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 };
 export const AccordionItem = React.forwardRef<
   HTMLDivElement,
@@ -34,13 +36,18 @@ export const AccordionItem = React.forwardRef<
       contentStyle,
       disableAnimation,
       unmountOnClose,
+      headingLevel,
       ...rest
     },
     ref,
   ) => {
     const randomId = `eds-accordion-item${useId()}`;
     const id = overrideId || randomId;
-    const { isOpen, toggle } = useAccordion({ id, defaultOpen });
+    const {
+      isOpen,
+      toggle,
+      headingLevel: accordionHeadingLevel,
+    } = useAccordion({ id, defaultOpen });
 
     return (
       <BaseExpandablePanel
@@ -52,6 +59,7 @@ export const AccordionItem = React.forwardRef<
         onToggle={toggle}
         open={isOpen}
         unmountOnClose={unmountOnClose}
+        headingLevel={headingLevel ?? accordionHeadingLevel}
       />
     );
   },

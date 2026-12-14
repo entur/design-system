@@ -1,0 +1,38 @@
+{
+  "tags": {},
+  "description": "",
+  "displayName": "TriggerHeading",
+  "methods": [],
+  "props": {
+    "level": {
+      "defaultValue": null,
+      "description": "",
+      "name": "level",
+      "declarations": [
+        {
+          "fileName": "packages/expand/src/TriggerHeading.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | undefined"
+      }
+    },
+    "className": {
+      "defaultValue": null,
+      "description": "",
+      "name": "className",
+      "declarations": [
+        {
+          "fileName": "packages/expand/src/TriggerHeading.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": true,
+      "type": {
+        "name": "string"
+      }
+    }
+  }
+}

@@ -996,8 +996,14 @@
         {
           "symbolName": "Accordion",
           "symbolType": "component",
-          "knownProps": ["children", "openId", "onToggle", "defaultOpenId"],
-          "enumProps": [],
+          "knownProps": [
+            "children",
+            "openId",
+            "onToggle",
+            "defaultOpenId",
+            "headingLevel"
+          ],
+          "enumProps": ["headingLevel"],
           "deprecatedProps": [],
           "deprecated": false
         },
@@ -1009,9 +1015,15 @@
             "defaultOpen",
             "contentStyle",
             "disableAnimation",
-            "unmountOnClose"
+            "unmountOnClose",
+            "headingLevel"
           ],
-          "enumProps": ["defaultOpen", "disableAnimation", "unmountOnClose"],
+          "enumProps": [
+            "defaultOpen",
+            "disableAnimation",
+            "unmountOnClose",
+            "headingLevel"
+          ],
           "deprecatedProps": [],
           "deprecated": false
         },
@@ -1033,13 +1045,15 @@
             "onToggle",
             "contentStyle",
             "disableAnimation",
-            "unmountOnClose"
+            "unmountOnClose",
+            "headingLevel"
           ],
           "enumProps": [
             "defaultOpen",
             "open",
             "disableAnimation",
-            "unmountOnClose"
+            "unmountOnClose",
+            "headingLevel"
           ],
           "deprecatedProps": [],
           "deprecated": false
@@ -1055,14 +1069,16 @@
             "contentStyle",
             "titleElement",
             "disableAnimation",
-            "unmountOnClose"
+            "unmountOnClose",
+            "headingLevel"
           ],
           "enumProps": [
             "defaultOpen",
             "open",
             "titleElement",
             "disableAnimation",
-            "unmountOnClose"
+            "unmountOnClose",
+            "headingLevel"
           ],
           "deprecatedProps": [],
           "deprecated": false

@@ -379,8 +379,8 @@ import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@entur/tab';
   </TableBody>
 </Table>
 
-// Accordion
-<Accordion>
+// Accordion. headingLevel makes each title a heading one level below the section it is in
+<Accordion headingLevel="h3">
   <AccordionItem title="Regler for bagasje">
     Du kan ta med inntil 23 kg innsjekket bagasje.
   </AccordionItem>

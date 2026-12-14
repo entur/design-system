@@ -1,5 +1,6 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { ExpandablePanel } from '.';
 import {
@@ -14,6 +15,7 @@ import {
 } from '../../../tests/jest/disclosure';
 
 useFakeTimersInSuite();
+expect.extend(toHaveNoViolations);
 
 test('ExpandablePanel opens and closes with the keyboard', async () => {
   const user = setupUserWithFakeTimers();
@@ -207,4 +209,36 @@ test('splits consumer props between the panel and its trigger', () => {
   const trigger = screen.getByRole('button', { name: 'Details' });
   expect(trigger).toHaveAttribute('data-consumer', 'value');
   expect(getControlledElement(trigger)).toHaveStyle({ marginTop: '7px' });
+});
+
+test('wraps the trigger in a heading when headingLevel is set', () => {
+  render(
+    <ExpandablePanel title="Details" headingLevel="h3">
+      Journey details
+    </ExpandablePanel>,
+  );
+  const heading = screen.getByRole('heading', { level: 3, name: 'Details' });
+  expect(heading).toHaveClass('eds-expandable-panel__heading');
+  expect(heading).toContainElement(
+    screen.getByRole('button', { name: 'Details' }),
+  );
+});
+
+test('renders no heading when headingLevel is not set', () => {
+  render(<ExpandablePanel title="Details">Journey details</ExpandablePanel>);
+  expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+});
+
+describe('with real timers, because axe waits on setTimeout', () => {
+  beforeAll(() => jest.useRealTimers());
+  afterAll(() => jest.useFakeTimers());
+
+  test('has no axe violations with headingLevel', async () => {
+    const { container } = render(
+      <ExpandablePanel title="Details" headingLevel="h2" defaultOpen>
+        Journey details
+      </ExpandablePanel>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
 });

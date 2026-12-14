@@ -2,6 +2,7 @@ import React, { CSSProperties, useId } from 'react';
 import classNames from 'classnames';
 import { ExpandableTextButton } from './ExpandableTextButton';
 import { BaseExpand } from './BaseExpand';
+import { TriggerHeading } from './TriggerHeading';
 import {
   Heading2,
   Heading3,
@@ -47,6 +48,8 @@ export type ExpandableTextProps = Omit<
    * @default false
    */
   unmountOnClose?: boolean;
+  /** Gjør tittelen til en overskrift på dette nivået, uten å endre utseendet. titleElement bestemmer fortsatt hvordan tittelen ser ut. Bruk headingLevel når tittelen er overskriften til innholdet. Uten headingLevel rendres titleElement inne i knappen, som før. */
+  headingLevel?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 };
 
 export const ExpandableText = React.forwardRef<
@@ -64,6 +67,7 @@ export const ExpandableText = React.forwardRef<
       titleElement = 'Heading5',
       disableAnimation,
       unmountOnClose = false,
+      headingLevel,
       className,
       ...rest
     },
@@ -95,14 +99,27 @@ export const ExpandableText = React.forwardRef<
         })}
         {...rest}
       >
-        <ExpandableTextButton
-          open={isOpen}
-          onToggle={handleToggle}
-          aria-controls={isOpen || !unmountOnClose ? randomId : undefined}
-          as={Element}
+        <TriggerHeading
+          level={headingLevel}
+          className="eds-expandable-text__heading"
         >
-          {title}
-        </ExpandableTextButton>
+          <ExpandableTextButton
+            open={isOpen}
+            onToggle={handleToggle}
+            aria-controls={isOpen || !unmountOnClose ? randomId : undefined}
+            // React.Fragment only accepts children. This works while
+            // ExpandableTextButton passes nothing else to `as`.
+            as={headingLevel ? React.Fragment : Element}
+          >
+            {headingLevel ? (
+              <Element as="span" margin="none">
+                {title}
+              </Element>
+            ) : (
+              title
+            )}
+          </ExpandableTextButton>
+        </TriggerHeading>
         <BaseExpand
           className="eds-expandable-text__content"
           id={randomId}

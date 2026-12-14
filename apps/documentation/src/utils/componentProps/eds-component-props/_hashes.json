@@ -279,14 +279,14 @@
     ]
   },
   "expand/src/Accordion.tsx": {
-    "hash": "6d17912a34c68dabd4d94a8ac842397c",
+    "hash": "1c7bc9dd1d98240964aa75d6bf08f75f",
     "outputs": [
       "Accordion.json",
       "useAccordion.json"
     ]
   },
   "expand/src/AccordionItem.tsx": {
-    "hash": "d68b727bf5fd174e36ebc9c861dff533",
+    "hash": "0e942fe5f0967f607cc3a7df958c2aa7",
     "outputs": [
       "AccordionItem.json"
     ]
@@ -298,7 +298,7 @@
     ]
   },
   "expand/src/BaseExpandablePanel.tsx": {
-    "hash": "5e7fb08d5b976755f46f34ceb553c5a1",
+    "hash": "36041c76de5326b1a026fe3f38ada83c",
     "outputs": [
       "BaseExpandablePanel.json"
     ]
@@ -310,13 +310,13 @@
     ]
   },
   "expand/src/ExpandablePanel.tsx": {
-    "hash": "d4a41b8ec09d7a3f06e55aca78ce6d9f",
+    "hash": "304afd3db5a7f3806cb2aee78075238e",
     "outputs": [
       "ExpandablePanel.json"
     ]
   },
   "expand/src/ExpandableText.tsx": {
-    "hash": "7bacaa371cc85c97957dde7c26824b4c",
+    "hash": "62dce464010c3cea975022cbe88a9bf1",
     "outputs": [
       "ExpandableText.json"
     ]
@@ -1098,6 +1098,12 @@
       "FooterBrand.json",
       "FooterLinkGroup.json",
       "Footer.json"
+    ]
+  },
+  "expand/src/TriggerHeading.tsx": {
+    "hash": "1b2770fe7f9de1cc6150742690ce8614",
+    "outputs": [
+      "TriggerHeading.json"
     ]
   }
 }
