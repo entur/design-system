@@ -20,8 +20,9 @@ stylelint does not run in CI, so these rules are only enforced in review.
 - **An explicit prop beats inherited styling.** An inherited selector must not
   override a value set on the element; exclude it with `:not()` inside
   `:where()` so specificity stays the same.
-- **Cascade layers.** Most packages ship unlayered CSS; only some, such as the
-  typography and layout beta styles, use `@entur/utils/styles/layers`. Do not
+- **Cascade layers.** Most packages ship unlayered CSS. Layered CSS uses the
+  `eds` layer and its sublayers, never `@entur/utils/styles/layers` or generic
+  names like `core` and `components` (ADR 18). Do not
   ask to wrap unlayered CSS in a layer. Moving rules into or out of a layer
   changes which consumer rules win and is breaking.
 - **No reliance on user-agent styles.** Consumer resets such as Tailwind
