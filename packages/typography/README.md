@@ -7,7 +7,6 @@ Entur's official font is Nationale and is created by Playtype Foundry, located i
 This package contains styles and React components for all of our typography.
 
 > 💡 Looking for the [documentation](https://linje.entur.no/komponenter/ressurser/typography)?
-> Looking for the beta [documentation](https://linje.entur.no/komponenter/ressurser/typography-beta)?
 
 ## Installation
 
@@ -17,31 +16,11 @@ npm install @entur/typography
 yarn add @entur/typography
 ```
 
-## 🚀 Quick Start
-
-### Using Stable Typography (Recommended for Production)
+## Usage
 
 ```typescript
-import { Heading1, Paragraph, Link } from '@entur/typography';
+import { Heading, Text, Link } from '@entur/typography';
 import '@entur/typography/styles';
-
-function MyComponent() {
-  return (
-    <div>
-      <Heading1>My Title</Heading1>
-      <Paragraph>My content</Paragraph>
-      <Link href="/more">Learn more</Link>
-    </div>
-  );
-}
-```
-
-### Using Beta Typography (Experimental Features)
-
-```typescript
-import { Heading, Text, Link } from '@entur/typography/beta';
-import '@entur/typography/styles';
-import '@entur/typography/beta/styles';
 
 function MyComponent() {
   return (
@@ -56,45 +35,6 @@ function MyComponent() {
 }
 ```
 
-## 🔄 Migration
-
-**Good news!** This package maintains full backward compatibility. All existing import patterns continue to work exactly as before.
-
-### Backward Compatibility
-
-```typescript
-// ✅ All these still work exactly as before
-import { Heading1 } from '@entur/typography/dist/Heading1';
-import { Paragraph } from '@entur/typography/dist/Paragraph';
-import '@entur/typography/dist/styles.css';
-```
-
-### Modern Imports (Recommended)
-
-```typescript
-// 🚀 But these are now preferred
-import { Heading1, Paragraph } from '@entur/typography';
-import '@entur/typography/styles';
-```
-
-### Migrating to the new typography
-
-Use the [`migrate-typography`](https://github.com/entur/design-system/tree/main/skills/migrate-typography) skill with your AI coding agent. It covers the old components (`Heading1`–`6`, `Paragraph` …), the beta changes and the layout beta spacing scale.
-
-### Update Styles
-
-```scss
-// Replace this
-@import '@entur/typography/dist/styles.css';
-
-// With this
-@import '@entur/typography/styles';
-```
-
-## 🎨 Features
-
-### Beta Typography
-
 - **Semantic variants** - Title, subtitle, section, paragraph, etc.
 - **Size variants** - Extra large, large, medium, small, extra small
 - **Weight variants** - Medium and bold
@@ -103,11 +43,22 @@ Use the [`migrate-typography`](https://github.com/entur/design-system/tree/main/
 - **TextContainer** - Wrap running text to get the rhythm between headings, paragraphs and lists
 - **Accessibility** - Built-in ARIA support and semantic HTML
 
-### Legacy Typography
+`@entur/typography/styles` contains the styles for both the new and the old components.
 
-- **Individual components** - Heading1-6, Paragraph, Link, etc.
-- **Simple API** - Easy to use with minimal configuration
-- **Backward compatibility** - Existing code continues to work
+## Upgrading from 3.x
+
+The old components (`Heading1`–`Heading6`, `Paragraph`, `Label`, `Link`, the lists …) have moved to `@entur/typography/legacy`. Change the import path, and the code looks exactly as before:
+
+```typescript
+// Before
+import { Heading1, Paragraph } from '@entur/typography';
+// After
+import { Heading1, Paragraph } from '@entur/typography/legacy';
+```
+
+`@entur/typography/legacy` is deprecated and will be removed in a later major. `@entur/typography/beta` still works, but import from `@entur/typography` instead. Remove any import of `@entur/typography/beta/styles`: it is now empty, and `@entur/typography/styles` holds everything.
+
+Use the [`migrate-typography`](https://github.com/entur/design-system/tree/main/skills/migrate-typography) skill with your AI coding agent, both to upgrade and to move to the new components one page at a time.
 
 ## Licenses
 

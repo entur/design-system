@@ -5,16 +5,19 @@ import { resolve } from 'path';
 import pkg from './package.json';
 import { DECLARATION_EXCLUDE } from '../../vite.utils';
 
+// The deprecated /beta entry re-exports the main entry, which stays external
 export default defineConfig({
+  // Copies the empty, deprecated beta/styles.css into dist/beta
+  publicDir: resolve(__dirname, 'src/beta/static'),
   plugins: [
     react({
       jsxRuntime: 'automatic',
     }),
     dts({
-      insertTypesEntry: true,
       exclude: DECLARATION_EXCLUDE,
       outDir: 'dist/beta/types',
       entryRoot: 'src/beta',
+      include: ['src/beta'],
       // Stop aliasing @entur to ../../../packages
       pathsToAliases: false,
     }),
@@ -23,13 +26,11 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, 'src/beta/index.tsx'),
       formats: ['es', 'cjs'],
-      fileName: (format, entryName) => {
-        const _format = format === 'es' ? 'esm' : format;
-        return `${_format}/${entryName}.${format === 'es' ? 'mjs' : 'cjs'}`;
-      },
+      fileName: format => (format === 'es' ? 'esm/index.mjs' : 'cjs/index.cjs'),
     },
     rollupOptions: {
       external: [
+        pkg.name,
         ...Object.keys(pkg.dependencies || {}),
         ...Object.keys(pkg.peerDependencies || {}),
         'react',
@@ -37,31 +38,10 @@ export default defineConfig({
         'react/jsx-runtime',
         'react/jsx-dev-runtime',
       ],
-      output: {
-        preserveModules: true,
-        assetFileNames: assetInfo => {
-          if (assetInfo.names[0].endsWith('.css')) {
-            return 'styles/index.css';
-          }
-          // Default for other assets (images, fonts, etc.)
-          return 'assets/[name]-[hash][extname]';
-        },
-      },
     },
     sourcemap: true,
     minify: false,
     outDir: 'dist/beta',
-    emptyOutDir: true, // Clean beta directory on each build
-  },
-  css: {
-    modules: false,
-    preprocessorOptions: {
-      scss: {
-        loadPaths: [
-          resolve(__dirname, '../../packages'),
-          resolve(__dirname, '../../node_modules'),
-        ],
-      },
-    },
+    emptyOutDir: true,
   },
 });

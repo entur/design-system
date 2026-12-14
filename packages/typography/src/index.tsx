@@ -1,26 +1,60 @@
 import { warnAboutMissingStyles } from '@entur/utils';
+import { warnAboutGlobalStyles } from './utils/warnAboutGlobalStyles';
 import './index.scss';
 
 warnAboutMissingStyles('typography');
+warnAboutGlobalStyles();
 
-export * from './Blockquote';
-export * from './CodeText';
-export * from './EmphasizedText';
-export * from './Heading1';
-export * from './Heading2';
-export * from './Heading3';
-export * from './Heading4';
-export * from './Heading5';
-export * from './Heading6';
-export * from './Label';
-export * from './LeadParagraph';
-export * from './Link';
-export * from './ListItem';
-export * from './NumberedList';
-export * from './Paragraph';
-export * from './PreformattedText';
-export * from './SmallText';
-export * from './StrongText';
-export * from './SubLabel';
-export * from './SubParagraph';
-export * from './UnorderedList';
+export { Heading } from './components/Heading';
+export { Text } from './components/Text';
+export { Link } from './components/Link';
+export { Label } from './components/Label';
+export { UnorderedList } from './components/UnorderedList';
+export { NumberedList } from './components/NumberedList';
+export { ListItem } from './components/ListItem';
+export { TextContainer } from './components/TextContainer';
+
+export type {
+  HeadingComponent,
+  HeadingOwnProps,
+  HeadingProps,
+  TypographyHeadingSize,
+  TypographyHeadingVariant,
+} from './components/Heading';
+export type {
+  TextComponent,
+  TextOwnProps,
+  TextProps,
+  TypographyTextSize,
+  TypographyTextVariant,
+  TypographyTone,
+  TypographyWeight,
+} from './components/Text';
+export type { LinkComponent, LinkOwnProps, LinkProps } from './components/Link';
+export type { LabelOwnProps, LabelProps } from './components/Label';
+export type {
+  UnorderedListComponent,
+  UnorderedListOwnProps,
+  UnorderedListProps,
+} from './components/UnorderedList';
+export type {
+  NumberedListComponent,
+  NumberedListOwnProps,
+  NumberedListProps,
+} from './components/NumberedList';
+export type {
+  ListItemComponent,
+  ListItemOwnProps,
+  ListItemProps,
+} from './components/ListItem';
+export type {
+  TextContainerComponent,
+  TextContainerOwnProps,
+  TextContainerProps,
+} from './components/TextContainer';
+
+export type {
+  TypographySize,
+  TypographySpacing,
+  TypographySpacingProps,
+} from './types';
