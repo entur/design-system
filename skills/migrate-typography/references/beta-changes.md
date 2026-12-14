@@ -155,9 +155,9 @@ No API change.
 | `.eds-text--list-item::before` (dash and number rings)                          | Bullets: `::before` on `.eds-text--unordered-list > li`. Numbers: `::marker`. Steps: `.eds-text--steps` |
 | `.eds-heading--<variant>` alone                                                 | `Heading` with `size` gets both `.eds-heading--<variant>` and `.eds-heading--<size>`                    |
 
-The styles live in `@layer components.primitives`, so unlayered project CSS wins without extra specificity. Overrides that only reset margins can go.
+The styles live in the `eds` cascade layer (`@layer components.primitives` before 4.0), so unlayered project CSS wins without extra specificity. Overrides that only reset margins can go.
 
-This also goes for global element rules that never targeted typography: `* { margin: 0 }` removes every gap in `TextContainer`, and `a`, `p`, `h1`–`h6`, list and `code` rules restyle the components. Move resets into `@layer core.reset` and element styles into `@layer core.base`, with the layer order declared first in the app's first stylesheet. The recipe and the symptoms are in [the CSS layers guide](../../entur-web-development/references/css-layers.md), section "The beta typography and your global CSS".
+This also goes for global element rules that never targeted typography: `* { margin: 0 }` removes every gap in `TextContainer`, and `a`, `p`, `h1`–`h6`, list and `code` rules restyle the components. Move them into layers below `eds`, with the layer order declared first in the app's first stylesheet: `@layer reset, base, eds;`. If the app already declares its own order, or uses Tailwind 4, add `eds` to it. The recipe and the symptoms are in [the CSS layers guide](../../entur-web-development/references/css-layers.md), sections "The typography and your global CSS" and "Upgrading from `@entur/typography` 3.x".
 
 Also watch for:
 

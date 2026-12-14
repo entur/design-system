@@ -96,7 +96,7 @@ For each override from step 1, check it against "CSS class names" in [references
   grep -rlE "createGlobalStyle|<Global\b|injectGlobal" "${CODE[@]}" "${SRC[@]}"
   ```
 
-  It only finds rules at the start of a line. Rules nested in a class in SCSS (`.header { a { … } }`) are scoped and fine. Remove what the components now cover. Move the rest: resets into `@layer core.reset`, element styles into `@layer core.base`, with the layer order lines first in the app's first stylesheet. The recipe is in [the CSS layers guide](../entur-web-development/references/css-layers.md), section "The beta typography and your global CSS".
+  It only finds rules at the start of a line. Rules nested in a class in SCSS (`.header { a { … } }`) are scoped and fine. Remove what the components now cover. Move the rest into layers below `eds`, with the layer order first in the app's first stylesheet: `@layer reset, base, eds;`. If the app already declares an order, or uses Tailwind 4, add `eds` to it. The recipe is in [the CSS layers guide](../entur-web-development/references/css-layers.md), section "The typography and your global CSS".
 
 **Done when:** every override has been kept, renamed or removed, with a reason, and no unlayered global rule on `*`, `a`, `p`, headings, lists, `figure` or `code` sets margin, padding, font, colour, `list-style` or `text-decoration`. A rule like `* { box-sizing: border-box }` can stay.
 
