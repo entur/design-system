@@ -50,7 +50,7 @@ $measured-variants: 'leading' 'paragraph' 'subparagraph' 'quote' 'unordered-list
   inherits: false;
 }
 
-@layer components.primitives {
+@layer eds.components {
   // Block flow, so inline elements, floats and text from a CMS behave as usual.
   // Each gap is one top margin: the space after the previous element plus the space before this one.
   // Only one margin meets another, so nothing collapses, and the gaps add up like auto layout.

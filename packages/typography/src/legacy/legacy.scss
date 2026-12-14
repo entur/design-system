@@ -4,7 +4,8 @@
 @use '@entur/utils/dist/breakpoints.scss' as *;
 @use '../componentVariables';
 
-@layer core.reset {
+// Goes with /legacy: our components set their own weight and don't depend on it (ADR 18)
+@layer eds.reset {
   *,
   *::before,
   *::after {
@@ -12,6 +13,8 @@
     font-weight: inherit;
   }
 }
+
+// The rest stays unlayered until /legacy is removed, so it looks the same in every app (ADR 18)
 
 [data-color-mode='light'],
 [data-color-mode='dark'],
