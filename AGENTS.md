@@ -89,6 +89,11 @@ package.json
 - **CSS:** BEM naming with `eds-` prefix, SCSS modules, cascade layers via `@entur/utils/styles/layers`
 - **Dual output:** Each package builds to ESM + CJS with separate CSS bundle and `.d.ts` files
 - **Design tokens:** `@entur/tokens` provides shared tokens as CSS custom properties, SCSS variables, and JS exports
+- **Internal exports:** A building block only other `@entur/*` packages use starts its JSDoc with `Internal: only for @entur/* packages, no semver guarantee.` Don't use `@internal` for it: `stripInternal` hides it from our other packages too ([ADR 3](doc/adr/0003-internal-exports.adoc))
+- **Skill links:** Skill files link to each other with relative paths only, never to a branch on GitHub or to `llms-full.txt`. After a merge that changes `skills/`, move the `entur-linje` pin in entur/ai ([ADR 4](doc/adr/0004-skills-pinned-plugin.adoc))
+- **Beta graduation:** A graduating component moves out of `src/beta/` into the main entry, and `/beta` keeps it as a `@deprecated` re-export until the next major ([ADR 6](doc/adr/0006-beta-graduation.adoc))
+- **Legacy typography:** Our packages and apps import the old typography components from `@entur/typography/legacy`, never from the main entry ([ADR 7](doc/adr/0007-legacy-typography-entry.adoc))
+- **No 0.x versions:** Packages are published from 1.0.0. Put unstable components in the `/beta` entry instead of a 0.x version ([ADR 17](doc/adr/0017-no-zero-major.adoc))
 - **Prop unions stay inline:** Write literal unions directly in the props type. `react-docgen-typescript` does not expand named aliases, so the props table on the docs site would show the alias name instead of the values. Derive the alias from the props type afterwards: `type TagVariant = NonNullable<TagOwnProps['variant']>`
 
 ## Formatting
@@ -154,9 +159,20 @@ In the PR's Testing section, say which engines were tested. WebKit covers Safari
 - Read Copilot's review comments. Fix the valid ones and reply to each thread with the fix or why not, before asking for review.
 - Copilot reviews a PR once by itself. After pushing fixes, request a new review with `gh pr edit <number> --add-reviewer @copilot` and repeat.
 
+## Tasks and Plans
+
+Jira is the source of truth for what to do and in which order. Plan documents in the repo and local plan files can be out of date.
+
+- Before starting a step, read its Jira issue, and for a step in an epic, the epic's child issues. Read Jira as "Jira data" in [.claude/skills/uu-audit/SKILL.md](.claude/skills/uu-audit/SKILL.md) describes. Without Jira access, ask the maintainer. If a plan document disagrees with Jira, follow Jira and say so.
+- Work needs a Jira issue. If there is none, draft one and say so. If a maintainer asked for the work, continue while they create it.
+- When a plan changes or gains a step, draft the issue in Norwegian, and put its prefilled create link in the reply, built as "Jira links" in the uu-audit skill describes, so a maintainer can create it in one click.
+- When a step's scope changes, say which Jira issue needs updating, and how.
+- When drafting a new issue, say which status it should get: Analyse for requests from users, Backlog for work the team plans but will not start now, and Under arbeid for work the team starts right away or has already started.
+- An issue that changes what consumers get from npm is done when the package is published, not when its PR is merged. Until then it stays in its current status. Changes that need no npm release, such as skills, repo setup, tooling, internal docs, the documentation site and the code playground, are done when merged.
+
 ## Decisions
 
-Decisions are recorded as ADRs in [doc/adr/](doc/adr/), and repo terms in [doc/glossary.adoc](doc/glossary.adoc).
+Decisions are recorded as ADRs in [doc/adr/](doc/adr/), and repo terms in [doc/glossary.adoc](doc/glossary.adoc). What accessibility reviews got wrong is in [doc/accessibility-review-notes.adoc](doc/accessibility-review-notes.adoc): read it before reviewing accessibility, and add a line when a finding is rejected or corrected. The keys and screen reader output to expect per component are in [doc/accessibility-component-checks.adoc](doc/accessibility-component-checks.adoc), a recommendation, never a WCAG verdict.
 
 - Before changing code an ADR applies to (see its **Applies to**), read the ADR. If the change goes against it, replace it with a new ADR in the same PR.
 - Before a decision that spans packages, sets or changes a code pattern, changes the public API or is hard to reverse, suggest running `/grill-with-adr`.
@@ -173,7 +189,7 @@ type(scope): short description in imperative form
 
 optional longer description
 
-optional breaking changes
+optional BREAKING CHANGE: and DEPRECATED: footers
 ```
 
 - **type**: `fix`, `feat`, `chore`, `docs`, `refactor`, etc. Drives version bumps: `fix` → patch, `feat` → minor, `BREAKING CHANGE` → major. `fix` and `feat` are ONLY for code that affects consumers (i.e. within `packages/` or `skills/`). Use `test`, `refactor`, `chore`, etc. for non-consumer-facing changes.
@@ -182,6 +198,7 @@ optional breaking changes
 - **Descriptions for `feat` and `fix`**: These end up in the changelog and are read by consumers. Keep them **consumer-focused** — explain what the change means for them and how to use it. Avoid internal technical details.
 - **The longer description also lands in `CHANGELOG.md`**, indented under the entry, so write it for consumers too. Metadata trailers (`AI-assistant`, `Co-authored-by`, `Signed-off-by`, …) are stripped out.
 - **Scopes with a `beta` segment get their own changelog sections** ("Features (beta)", "Bug Fixes (beta)", …), placed after the stable ones, so getting the scope right keeps beta changes out of the stable list.
+- **Keep history granular.** One commit per logical step, so `git log` and `git blame` show how a change came about. Don't squash or rewrite `chore`, `refactor`, `test` or docs-site commits to tidy the history. Commits that land in the changelog are the exception, see [Changelogs](#changelogs).
 
 Branch naming: start with Jira issue ID, e.g. `ETU-38373-branch-name`.
 
@@ -191,6 +208,18 @@ Branch naming: start with Jira issue ID, e.g. `ETU-38373-branch-name`.
 
 - **Backtick every tag name.** `<dialog>`, `<details>`, `<Logo />` and type parameters such as `ReactElement<any>` are read as markdown wherever the changelog is: bare, `<details>` becomes an empty disclosure widget and everything after a `<dialog>` disappears into it.
 - **Explain a shared change in that package's own commit.** A dependent package's entry links to the change and claims nothing about it, so which token moved, what it looks like now, and what a consumer should check belong in the `feat(tokens)`/`fix(tokens)` body that fifteen packages will point at. The same holds for `@entur/utils`, `@entur/icons` and anything else half the repo depends on. That includes saying so when a change is visually neutral — the generator never writes "No visual changes" itself.
+
+The changelogs follow [Entur's changelog guidelines](https://entur.github.io/api-guidelines/changelogs.html) for installed interfaces. What that means here:
+
+- **What is breaking is decided in [ADR 5](doc/adr/0005-public-interface.adoc).** Changing the public interface (exports, props, tokens, stylesheet entries, consumer `data-*` attributes, specificity and layers, prerequisites) is breaking. Changing `eds-*` classes or DOM structure is not, but the body names what moved. A visual change that can lower contrast, shift layout or change meaning gets a verdict in the PR.
+- **Consumer-relevant is wider than breaking.** Class names, DOM structure, how a component looks (colour, size, spacing, radius) and accessibility behaviour (focus, keyboard, ARIA, what a screen reader announces) all go in the changelog. Tests, refactors, stories and the docs site do not; they use `test`, `refactor` or `chore`.
+- **Be specific.** Name the component and the exact prop, class, token or value. Write the old behaviour in past tense and the new in present tense: "The field was cleared on blur. It now keeps its value." No "some", "might", "improved" or "updated styling".
+- **A `BREAKING CHANGE` footer says what breaks, what to do, and what replaces it**, so a consumer can act without asking. "Structural changes might be breaking" tells them nothing. One footer per change. Link the migration skill or migration guide when there is one, and when the change was deprecated earlier, say in which version. commitlint warns about vague words such as "might" and "some".
+- **Deprecate with a `DEPRECATED` footer that names the removal version**, for example `DEPRECATED: The small prop on TextField will be removed in 10.0.0. Use size="small" instead.` (backtick the names in the real footer). Removal happens in a major release ([ADR 5](doc/adr/0005-public-interface.adoc)). commitlint rejects a footer without "removed in" and a version, so a version that only says when the API was deprecated is not enough. The footer gets its own "Deprecations" section, so the deprecation is not hidden in a feature description. Commitizen has no prompt for it, so add it to the long description on its own line, or write the commit by hand.
+- **The changelog lists what needs action first**: "BREAKING CHANGES", then "Deprecations", then fixes and features. That order comes from the preset; no need to put them first in the commit.
+- **Fixing a bug, say when it was introduced** if you know: "since 9.1.0".
+- **A published entry is never corrected by hand.** If it can mislead consumers, such as a wrong removal version or a missing breaking change, correct it in a new commit whose description links the version it corrects.
+- **Fold changelog commits before merge.** While changelogs are generated from commits, a `feat`, `fix` or breaking change says only what ships: never add something in one commit and remove or rewrite it in a later one in the same PR. Everything else stays granular, see [Commit Conventions](#commit-conventions).
 
 ### AI Attribution
 

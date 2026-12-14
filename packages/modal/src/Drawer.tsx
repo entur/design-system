@@ -2,7 +2,7 @@ import React, { useEffect, useId, useRef } from 'react';
 import classNames from 'classnames';
 import { Contrast } from '@entur/layout';
 import { CloseIcon } from '@entur/icons';
-import { Heading3 } from '@entur/typography';
+import { Heading3 } from '@entur/typography/legacy';
 import { IconButton } from '@entur/button';
 import { ConditionalWrapper, getActiveElement } from '@entur/utils';
 import { ModalOverlay } from './ModalOverlay';
@@ -72,7 +72,10 @@ export const Drawer = ({
   if (shouldRemoveFromDOM) return null;
 
   function handleKeyDown(e: React.KeyboardEvent) {
-    if (e.key === 'Escape') {
+    // Skips an Escape that a component inside already handled
+    if (e.key === 'Escape' && !e.defaultPrevented) {
+      // Stops a surrounding modal from closing on the same keypress
+      e.preventDefault();
       e.stopPropagation();
       onDismiss();
     }

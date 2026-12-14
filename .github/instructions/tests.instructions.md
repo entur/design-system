@@ -16,3 +16,6 @@ Follow AGENTS.md "Testing Conventions". In review, flag:
 - Queries on a library's internal ids or markup instead of role, label or text.
 - A new component or interactive variant without a `jest-axe` assertion.
 - New checks that do not run in CI.
+- Tests for an interactive component that leave out keys its type has in
+  `doc/accessibility-component-checks.adoc`. Test them in Jest; use a browser
+  test only for what jsdom cannot, as AGENTS.md "Testing Conventions" says.

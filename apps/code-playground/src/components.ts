@@ -24,7 +24,7 @@ export * from '@entur/table';
 export * from '@entur/tokens';
 export * from '@entur/tooltip';
 export * from '@entur/travel';
-export * from '@entur/typography';
+export * from '@entur/typography/legacy';
 export * as Beta from '@entur/typography/beta';
 
 export { TestBench } from './TestBench';

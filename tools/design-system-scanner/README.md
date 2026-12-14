@@ -133,8 +133,15 @@ the package name cannot distinguish them.
 
 A component or symbol exported from both the root and a subpath (`Link` from `@entur/typography`
 and `@entur/typography/beta`) is reported as two separate rows and events. The `ds_component` and
-`ds_symbol` group keys and distinct ids include the subpath, so the root one stays
+`ds_symbol` group keys include the subpath, so the root one stays
 `@entur/typography::Link` and the beta one is `@entur/typography/beta::Link`.
+
+Each event's `distinct_id` is `repo:<repo_name>`, except `ds_scan_run`, which uses
+`scanner:design-system`. Group identifies use the same ids: `repo:<repo_name>` for `repo` groups,
+`scanner:design-system` for the others. PostHog creates a person per new `distinct_id`, so a new
+repo adds one person and nothing else does. To pick out one package, component or CSS override
+in a query, key on its properties (`repo_name`, `package_name`, `deep_import_path`,
+`component_name`, `file_path`, `line_number`), never on `distinct_id`.
 
 `ds_repo_scanned` also carries repo-level rollups, so a key result is one metric with one filter
 rather than something recomputed from component rows each time:
@@ -202,12 +209,7 @@ usage is analysed in BigQuery.
 
 ## Infrastructure setup
 
-Before the full pipeline can run, the following must be in place:
-
-1. **GitHub App** (`SCANNER_GITHUB_APP`) — for reading code and repo metadata across the org. Requires org admin approval.
-2. **BigQuery dataset** (`ent-edsscan-prd.design_system_scanner`) — provisioned in the infrastructure repo.
-3. **WIF authentication** — already configured via `.entur/github-design-system.yaml`. Vars `CI_WORKLOAD_IDENTITY_PROVIDER` and `CI_SERVICE_ACCOUNT` must be set in the `prd` GitHub Environment.
-4. **Slack** (`SLACK_INTERNAL_CHANNEL_ID`) — bot must be invited to the channel for failure notifications.
+The scheduled pipeline and its infrastructure live in the private `entur/design-system-infrastructure` repo.
 
 ## Catalog
 

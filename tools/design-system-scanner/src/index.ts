@@ -488,7 +488,8 @@ function exportForBigQuery(args: ParsedArgs): void {
 
   for (const [filename, rows] of files) {
     const filePath = path.join(outputDir, filename);
-    fs.writeFileSync(filePath, rows.join('\n') + '\n');
+    // A lone newline is a row to bq load, and an unparseable one
+    fs.writeFileSync(filePath, rows.length ? rows.join('\n') + '\n' : '');
     console.log(`BigQuery export: ${rows.length} rows → ${filePath}`);
   }
 }

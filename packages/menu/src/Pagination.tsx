@@ -3,7 +3,7 @@ import classNames from 'classnames';
 
 import { DownArrowIcon, LeftArrowIcon, RightArrowIcon } from '@entur/icons';
 import { VisuallyHidden } from '@entur/a11y';
-import { Label } from '@entur/typography';
+import { Label } from '@entur/typography/legacy';
 
 import { PaginationPage } from './PaginationPage';
 import { PaginationInput } from './PaginationInput';

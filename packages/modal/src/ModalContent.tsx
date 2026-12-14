@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 import classNames from 'classnames';
-import { Heading4, Heading3, Heading2 } from '@entur/typography';
+import { Heading4, Heading3, Heading2 } from '@entur/typography/legacy';
 
 export type ModalContentProps = {
   /** Innholdet i modalen */
@@ -17,13 +17,14 @@ export type ModalContentProps = {
   align?: 'start' | 'center' | 'end';
 } & Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>;
 
-export const headingsMap = {
-  extraSmall: Heading4,
-  small: Heading3,
-  medium: Heading2,
-  large: Heading2,
-  extraLarge: Heading2,
-};
+export const headingsMap: Record<ModalContentProps['size'], React.ElementType> =
+  {
+    extraSmall: Heading4,
+    small: Heading3,
+    medium: Heading2,
+    large: Heading2,
+    extraLarge: Heading2,
+  };
 
 export const ModalContent = ({
   children,

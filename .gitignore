@@ -39,7 +39,8 @@ coverage
 !/.claude/commands/
 /.claude/commands/*
 !/.claude/commands/commit.md
-!/.claude/commands/update-pr.md
+!/.claude/commands/pull-request.md
+!/.claude/commands/publish.md
 .playwright-mcp
 
 # GitHub
@@ -65,3 +66,6 @@ ds-bundle/
 .design-sync/learnings/
 .design-sync/node_modules
 .design-sync/overrides/dts.mjs
+
+# uu-audit reports
+/.uu-audit/

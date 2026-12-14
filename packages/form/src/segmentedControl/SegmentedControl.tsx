@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 import classNames from 'classnames';
-import { Label } from '@entur/typography';
+import { Label } from '@entur/typography/legacy';
 import { ExtendableProps } from '@entur/utils';
 import './SegmentedControl.scss';
 

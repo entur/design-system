@@ -1,6 +1,5 @@
 import React from 'react';
 
-import { Label } from '@entur/typography';
 import { Switch } from '@entur/form';
 import { ToastProvider } from '@entur/alert';
 
@@ -47,14 +46,12 @@ const FrameComponent = ({ children }: FrameComponentProps) => {
           />
         </nav>
         <div style={{ paddingBottom: '1rem', display: 'flex', gap: '1rem' }}>
-          <Label>
+          <Switch checked={darkMode} onChange={toggleDarkMode}>
             Dark mode
-            <Switch checked={darkMode} onChange={toggleDarkMode} />
-          </Label>
-          <Label>
+          </Switch>
+          <Switch checked={contrast} onChange={toggleContrast}>
             Kontrast
-            <Switch checked={contrast} onChange={toggleContrast} />
-          </Label>
+          </Switch>
         </div>
         <div style={{ margin: '2rem' }}>
           <TestBench />

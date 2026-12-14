@@ -2,7 +2,7 @@ import React, { useId } from 'react';
 
 import { CloseIcon } from '@entur/icons';
 import { IconButton } from '@entur/button';
-import { Heading2 } from '@entur/typography';
+import { Heading2 } from '@entur/typography/legacy';
 
 import { ModalOverlay } from './ModalOverlay';
 import { ModalContent, headingsMap } from './ModalContent';

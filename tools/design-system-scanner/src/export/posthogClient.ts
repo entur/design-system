@@ -6,7 +6,7 @@
  *
  * Events emitted per scan:
  *   ds_scan_run         — one per scan execution
- *   ds_repo_scanned     — one per repository (stable distinctId for weekly timelines)
+ *   ds_repo_scanned     — one per repository
  *   ds_package_used     — one per (repo, @entur/* package)
  *   ds_component_used   — one per (repo, JSX component) from react-scanner
  *   ds_symbol_used      — one per (repo, non-JSX symbol) from import analyzer
@@ -14,6 +14,9 @@
  *   ds_color_token_used — one per (repo, colour token)
  *   ds_hardcoded_color  — one per (repo, normalised hardcoded colour)
  *   ds_repo_team        — one per (repo, owning team)
+ *
+ * Every repo event and repo group uses distinctId `repo:<name>`; the scan run and
+ * cross-repo groups use SCANNER_DISTINCT_ID. A new id makes PostHog create a person.
  */
 
 import type {
@@ -57,10 +60,19 @@ export interface CapturePayload {
 export interface GroupIdentifyPayload {
   groupType: string;
   groupKey: string;
+  /** Without it, posthog-node falls back to `$<groupType>_<groupKey>` and creates a person per group. */
+  distinctId: string;
   properties: Record<string, unknown>;
 }
 
 const DEFAULT_POSTHOG_HOST = 'https://eu.i.posthog.com';
+
+/** Fixed id for events and groups not tied to one repo. */
+export const SCANNER_DISTINCT_ID = 'scanner:design-system';
+
+function repoDistinctId(repoName: string): string {
+  return `repo:${repoName}`;
+}
 
 // ── Public API ──────────────────────────────────────────────────────────────
 
@@ -80,7 +92,7 @@ export function buildScanEvents(
 
   // ds_scan_run — one per execution
   events.push({
-    distinctId: `scan-run:${scanId}`,
+    distinctId: SCANNER_DISTINCT_ID,
     event: 'ds_scan_run',
     timestamp: new Date(ts),
     properties: {
@@ -117,6 +129,7 @@ export function buildGroupIdentifies(
     identifies.push({
       groupType: 'repo',
       groupKey: repo.name,
+      distinctId: repoDistinctId(repo.name),
       properties: {
         name: repo.name,
         url: repo.url,
@@ -140,6 +153,7 @@ export function buildGroupIdentifies(
         identifies.push({
           groupType: 'ds_package',
           groupKey: pkg.name,
+          distinctId: SCANNER_DISTINCT_ID,
           properties: { name: pkg.name },
         });
       }
@@ -153,6 +167,7 @@ export function buildGroupIdentifies(
         identifies.push({
           groupType: 'ds_component',
           groupKey: key,
+          distinctId: SCANNER_DISTINCT_ID,
           properties: {
             package_name: comp.packageName,
             component_name: comp.componentName,
@@ -170,6 +185,7 @@ export function buildGroupIdentifies(
         identifies.push({
           groupType: 'ds_symbol',
           groupKey: key,
+          distinctId: SCANNER_DISTINCT_ID,
           properties: {
             package_name: imp.packageName,
             symbol_name: imp.symbolName,
@@ -273,9 +289,9 @@ function symbolGroupKey(imp: ImportUsage): string {
 
 function buildRepoEvents(repo: RepositoryUsage, ts: string): CapturePayload[] {
   const events: CapturePayload[] = [];
-  const repoId = `repo:${repo.name}`;
+  const repoId = repoDistinctId(repo.name);
 
-  // ds_repo_scanned — stable distinctId so weekly scans stitch into a timeline
+  // ds_repo_scanned
   events.push({
     distinctId: repoId,
     event: 'ds_repo_scanned',
@@ -362,7 +378,7 @@ function buildPackageEvent(
   ts: string,
 ): CapturePayload {
   return {
-    distinctId: `repo:${repoName}:package:${pkg.name}`,
+    distinctId: repoDistinctId(repoName),
     event: 'ds_package_used',
     timestamp: new Date(ts),
     groups: { repo: repoName, ds_package: pkg.name },
@@ -386,7 +402,7 @@ function buildComponentEvent(
 ): CapturePayload {
   const groupKey = componentGroupKey(comp);
   return {
-    distinctId: `repo:${repoName}:component:${groupKey}`,
+    distinctId: repoDistinctId(repoName),
     event: 'ds_component_used',
     timestamp: new Date(ts),
     groups: {
@@ -415,7 +431,7 @@ function buildSymbolEvent(
 ): CapturePayload {
   const groupKey = symbolGroupKey(imp);
   return {
-    distinctId: `repo:${repoName}:symbol:${groupKey}`,
+    distinctId: repoDistinctId(repoName),
     event: 'ds_symbol_used',
     timestamp: new Date(ts),
     groups: {
@@ -443,7 +459,7 @@ function buildCssOverrideEvent(
   ts: string,
 ): CapturePayload {
   return {
-    distinctId: `repo:${repoName}:css:${override.filePath}:${override.lineNumber}`,
+    distinctId: repoDistinctId(repoName),
     event: 'ds_css_override',
     timestamp: new Date(ts),
     groups: { repo: repoName },
@@ -467,7 +483,7 @@ function buildColorTokenEvent(
   ts: string,
 ): CapturePayload {
   return {
-    distinctId: `repo:${repoName}:colortoken:${token.tokenName}`,
+    distinctId: repoDistinctId(repoName),
     event: 'ds_color_token_used',
     timestamp: new Date(ts),
     groups: { repo: repoName },
@@ -489,7 +505,7 @@ function buildHardcodedColorEvent(
   ts: string,
 ): CapturePayload {
   return {
-    distinctId: `repo:${repoName}:color:${color.value}`,
+    distinctId: repoDistinctId(repoName),
     event: 'ds_hardcoded_color',
     timestamp: new Date(ts),
     groups: { repo: repoName },
@@ -514,7 +530,7 @@ function buildRepoTeamEvent(
   ts: string,
 ): CapturePayload {
   return {
-    distinctId: `repo:${repoName}:team:${teamSlug}`,
+    distinctId: repoDistinctId(repoName),
     event: 'ds_repo_team',
     timestamp: new Date(ts),
     groups: { repo: repoName },

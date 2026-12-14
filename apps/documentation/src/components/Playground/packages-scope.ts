@@ -20,7 +20,7 @@ import * as table from '@entur/table';
 import * as tokens from '@entur/tokens';
 import * as tooltip from '@entur/tooltip';
 import * as travel from '@entur/travel';
-import * as typography from '@entur/typography';
+import * as typography from '@entur/typography/legacy';
 import * as typographyBeta from '@entur/typography/beta';
 import * as utils from '@entur/utils';
 
@@ -50,7 +50,7 @@ export const packages = {
   ...tokens,
   ...tooltip,
   ...travel,
-  // Beta first so the stable typography wins name clashes; clashing beta
+  // Beta first so the legacy typography wins name clashes; clashing beta
   // components are reachable through Beta-suffixed aliases.
   ...typographyBeta,
   ...typography,
@@ -87,6 +87,7 @@ export const modules: Record<string, Record<string, unknown>> = {
   '@entur/tooltip': tooltip,
   '@entur/travel': travel,
   '@entur/typography': typography,
+  '@entur/typography/legacy': typography,
   '@entur/typography/beta': typographyBeta,
   '@entur/utils': utils,
 };

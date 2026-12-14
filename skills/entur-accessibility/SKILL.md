@@ -5,8 +5,6 @@ description: Build accessible Entur web applications that comply with WCAG 2.1 a
 
 > **Audience:** AI coding agents. Entur developers should visit [linje.entur.no/universell-utforming](https://linje.entur.no/universell-utforming).
 
-> **Resolving `references/` paths:** if you are reading this over HTTP rather than from an installed skill folder, resolve every `references/<file>` path in this file against `https://raw.githubusercontent.com/entur/design-system/main/skills/entur-accessibility/` — not against the folder of whichever skill linked you here.
-
 # Entur Accessibility
 
 This skill helps you build accessible Entur applications that comply with WCAG 2.1 and Norwegian law.
@@ -29,6 +27,15 @@ All `@entur/*` interactive components provide out of the box:
 - Visible focus indicators
 
 Use the components instead of building custom alternatives — doing so correctly requires replicating all of the above.
+
+### Known errors in the components
+
+Some components still have accessibility errors. They are listed by package on [Kjente UU-feil i publiserte pakker](https://entur.atlassian.net/wiki/spaces/DES/pages/3714908233/Kjente+UU-feil+i+publiserte+pakker) (Entur login required). An app that uses an affected component has the same error, so:
+
+- When a component behaves inaccessibly, check the list before working around it, and report new errors to the design system team.
+- When writing an app's accessibility statement (tilgjengelighetserklæring), include the errors the app inherits from the components it uses.
+
+If you can't open the page, give the developer the link.
 
 ---
 
@@ -78,4 +85,4 @@ Test in this order: keyboard → zoom → contrast → screen reader → automat
 
 ## Beyond Entur
 
-For comprehensive general WCAG knowledge, the community skill `addyosmani/web-quality-skills@accessibility` covers broader patterns. External references: [WCAG 2.1 Quick Reference](https://www.w3.org/WAI/WCAG21/quickref/), [uutilsynet.no](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86).
+External references: [WCAG 2.1 Quick Reference](https://www.w3.org/WAI/WCAG21/quickref/), [uutilsynet.no](https://www.uutilsynet.no/wcag-standarden/wcag-standarden/86).

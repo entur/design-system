@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import { Heading5, SmallText } from '@entur/typography';
+import { Heading5, SmallText } from '@entur/typography/legacy';
 
 export type LoaderProps = {
   /** Tekst som beskriver prosessen */

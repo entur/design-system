@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UU-revisjon</title>
+    <!-- Entur Linje: tokens, fonts and component styles from the published packages -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@entur/tokens@4.4.0/dist/primitive.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@entur/tokens@4.4.0/dist/semantic.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@entur/tokens@4.4.0/dist/transport.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@entur/tokens@4.4.0/dist/base.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@entur/tokens@4.4.0/dist/spacing.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@entur/typography@3.2.2/dist/styles.no-base-tokens.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@entur/button@5.2.3/dist/styles.no-base-tokens.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@entur/form@10.3.3/dist/styles.no-base-tokens.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@entur/layout@5.1.3/dist/styles.no-base-tokens.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@entur/alert@0.22.3/dist/styles.no-base-tokens.css"
+    />
+    <style>
+      :root {
+        --page-width: 56rem;
+        --marker-high: var(--stroke-negative, #d31b1b);
+        --marker-medium: var(--stroke-warning, #e9b200);
+        --marker-low: var(--stroke-neutral, #8d8ea4);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow-wrap: anywhere;
+        font-family: Nationale, system-ui, sans-serif;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--basecolors-text-accent, #181c56);
+        background: var(--basecolors-frame-subdued, #f6f6f9);
+      }
+      a {
+        color: var(--basecolors-text-accent, #181c56);
+        text-underline-offset: 0.2em;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 0.125rem solid var(--basecolors-stroke-focus-standard, #181c56);
+        outline-offset: 0.125rem;
+      }
+      code {
+        font-family: var(--font-family-mono, ui-monospace, monospace);
+        font-size: 0.9em;
+        padding: 0 0.25rem;
+        border-radius: 0.25rem;
+        background: var(--basecolors-frame-tint, #e5e5e9);
+      }
+      .skip {
+        position: absolute;
+        left: -999rem;
+      }
+      .skip:focus {
+        left: 1rem;
+        top: 1rem;
+        padding: 0.5rem 1rem;
+        background: var(--basecolors-frame-default, #fff);
+      }
+      header,
+      main {
+        max-width: var(--page-width);
+        margin: 0 auto;
+        padding: 0 var(--space-default, 1rem);
+      }
+      header {
+        padding-top: var(--space-extra-large, 2rem);
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+        margin: 0 0 0.5rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+        margin: 0 0 1rem;
+      }
+      h3 {
+        font-size: 1.125rem;
+        margin: 0 0 0.5rem;
+      }
+      .hint {
+        margin: 0 0 0.5rem;
+        color: var(--basecolors-text-subdued, #54568c);
+      }
+      .disclaimer {
+        margin-bottom: 1.5rem;
+      }
+      section {
+        margin: 0 0 1.5rem;
+        padding: var(--space-large, 1.5rem);
+        border-radius: 0.5rem;
+        background: var(--basecolors-frame-default, #fff);
+      }
+      .result {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        gap: 0.75rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .result li {
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-left: 0.375rem solid
+          var(--marker, var(--basecolors-stroke-subdued, #8d8ea4));
+        background: var(--basecolors-frame-subdued, #f6f6f9);
+      }
+      .result .count {
+        display: block;
+        font-size: 2rem;
+        font-weight: 600;
+        line-height: 1;
+      }
+      .high {
+        --marker: var(--marker-high);
+      }
+      .medium {
+        --marker: var(--marker-medium);
+      }
+      .low {
+        --marker: var(--marker-low);
+      }
+      .steps {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+      .steps > li {
+        counter-increment: step;
+        padding: 1.25rem 0;
+        border-top: 0.0625rem solid var(--basecolors-stroke-subdued, #e5e5e9);
+      }
+      .steps > li:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .steps h3::before {
+        content: counter(step) '. ';
+      }
+      .rows {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .rows > li {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+      }
+      .rows .eds-checkbox {
+        flex: 1 1 20rem;
+      }
+      .rows .eds-checkbox__label {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.5rem;
+        align-items: center;
+      }
+      .rows input:checked ~ .eds-checkbox__label .title {
+        color: var(--basecolors-text-subdued, #54568c);
+        text-decoration: line-through;
+      }
+      .actions {
+        display: flex;
+        gap: 0.5rem;
+        flex: none;
+      }
+      .sub {
+        display: block;
+        padding-left: 2.25rem;
+        width: 100%;
+        color: var(--basecolors-text-subdued, #54568c);
+        font-size: 0.875rem;
+      }
+      details {
+        margin: 0 0 0.75rem;
+        border-radius: 0.5rem;
+        border-left: 0.375rem solid
+          var(--marker, var(--basecolors-stroke-subdued, #8d8ea4));
+        background: var(--basecolors-frame-subdued, #f6f6f9);
+      }
+      summary {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.5rem 1rem;
+        margin: 0;
+        padding: 0 1rem 1rem;
+      }
+      details dt {
+        font-weight: 600;
+      }
+      details dd {
+        margin: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 0.5rem;
+        border-bottom: 0.0625rem solid var(--basecolors-stroke-subdued, #e5e5e9);
+      }
+      ul.plain {
+        margin: 0;
+        padding-left: 1.25rem;
+      }
+      ul.plain li {
+        margin: 0.25rem 0;
+      }
+      .copy.eds-copyable-text {
+        display: inline-block;
+        vertical-align: middle;
+        margin: 0 0.25rem;
+        width: auto;
+      }
+      .copy .eds-copyable-text__preformatted-text {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+      }
+      .finding fieldset {
+        margin: 0 0 1rem;
+        padding: 0.75rem 1rem;
+        border: 0.0625rem solid var(--basecolors-stroke-subdued, #e5e5e9);
+        border-radius: 0.5rem;
+      }
+      .finding legend {
+        font-weight: 600;
+        padding: 0 0.25rem;
+      }
+      .finding .choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        margin: 0.25rem 0 0.5rem;
+      }
+      .finding label.comment {
+        display: block;
+        font-size: 0.875rem;
+      }
+      .finding input[type='text'] {
+        width: 100%;
+        margin-top: 0.25rem;
+        padding: 0.5rem;
+        font: inherit;
+        color: inherit;
+        background: var(--basecolors-frame-default, #fff);
+        border: 0.0625rem solid var(--basecolors-stroke-default, #181c56);
+        border-radius: 0.25rem;
+      }
+      .finding input[type='text']:focus-visible {
+        outline: 0.125rem solid var(--basecolors-stroke-focus-standard, #181c56);
+        outline-offset: 0.125rem;
+      }
+      .finding {
+        margin: 0 0 1rem;
+        padding: 1rem 1.25rem;
+        border-radius: 0.5rem;
+        border-left: 0.375rem solid
+          var(--marker, var(--basecolors-stroke-subdued, #8d8ea4));
+        background: var(--basecolors-frame-subdued, #f6f6f9);
+      }
+      .finding h3 {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin: 0 0 0.25rem;
+      }
+      .finding .verify p {
+        margin: 0.5rem 0;
+      }
+      .finding fieldset.verdict {
+        margin: 0.75rem 0;
+        padding: 0.5rem 0.75rem;
+        border: 0.0625rem solid var(--basecolors-stroke-subdued, #e5e5e9);
+        border-radius: 0.5rem;
+      }
+      .finding details {
+        margin: 0;
+        border: 0;
+        background: none;
+      }
+      .finding summary {
+        display: list-item;
+        padding: 0.25rem 0;
+        font-weight: 400;
+      }
+      .finding details dl {
+        padding: 0.5rem 0 0;
+      }
+      .phase {
+        margin: 0 0 1.5rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        background: var(--basecolors-frame-tint, #e5e5e9);
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      @media (max-width: 40rem) {
+        details dl {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#innhold">Hopp til innhold</a>
+    <header>
+      <h1 id="title">UU-revisjon</h1>
+      <p class="hint disclaimer">
+        Rapporten er hjelp til manuell testing. Den viser ikke at pakken er i
+        samsvar med WCAG.
+      </p>
+      <p class="phase" id="phase"></p>
+    </header>
+    <main id="innhold"></main>
+    <div id="status" class="visually-hidden" role="status"></div>
+
+    <!-- The skill replaces the JSON below with the audit's data. -->
+    <script type="application/json" id="data">
+      {}
+    </script>
+    <script>
+      (function () {
+        const data = JSON.parse(
+          document.getElementById('data').textContent || '{}',
+        );
+        const main = document.getElementById('innhold');
+        // Round 1 «review»: judge the findings. Round 2 «act»: Claude has applied the review and added the Jira links.
+        const phase = data.phase === 'act' ? 'act' : 'review';
+        const levels = {
+          high: { label: 'Høy', cls: 'high', tag: 'negative' },
+          medium: { label: 'Middels', cls: 'medium', tag: 'warning' },
+          low: { label: 'Lav', cls: 'low', tag: 'neutral' },
+        };
+        const verdicts = [
+          'Riktig',
+          'Feil',
+          'Feil kriterium',
+          'Kunne ikke teste',
+        ];
+        const verdictTag = {
+          Riktig: 'success',
+          Feil: 'negative',
+          'Feil kriterium': 'warning',
+          'Kunne ikke teste': 'neutral',
+        };
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-color-mode', 'dark');
+        }
+
+        const esc = s =>
+          String(s ?? '').replace(
+            /[&<>"']/g,
+            c =>
+              ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;',
+              }[c]),
+          );
+        // Escapes text, then turns `code` into <code>.
+        // Bare URLs in text become short links, so a long sandbox or Jira link never breaks the layout.
+        const urlLabel = url =>
+          /\/sandkasse\//.test(url)
+            ? 'Åpne i sandkassen'
+            : /\/browse\/([A-Z]+-\d+)/.test(url)
+            ? url.match(/\/browse\/([A-Z]+-\d+)/)[1]
+            : 'Åpne lenke';
+        const fmt = s =>
+          esc(s)
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(
+              /https?:\/\/[^\s<]+/g,
+              url =>
+                `<a href="${url}" target="_blank" rel="noopener">${urlLabel(
+                  url,
+                )}<span class="visually-hidden"> (åpnes i ny fane)</span></a>`,
+            );
+        const plain = t => String(t ?? '').replace(/`/g, '');
+        const newTab =
+          '<span class="visually-hidden"> (åpnes i ny fane)</span>';
+        const link = (text, url) =>
+          url
+            ? `<a href="${esc(url)}" target="_blank" rel="noopener">${fmt(
+                text,
+              )}${newTab}</a>`
+            : fmt(text);
+        // Button, Tag, Checkbox, Radio and CopyableText use the classes of the published @entur packages.
+        const button = (text, url, context, variant = 'secondary') =>
+          url
+            ? `<a class="eds-button eds-button--variant-${variant} eds-button--size-small" href="${esc(
+                url,
+              )}" target="_blank" rel="noopener">${esc(
+                text,
+              )}<span class="visually-hidden">: ${esc(
+                plain(context),
+              )} (åpnes i ny fane)</span></a>`
+            : '';
+        const tag = (text, variant) =>
+          `<span class="eds-tag eds-tag--variant-${variant} eds-tag--size-small">${esc(
+            text,
+          )}</span>`;
+        const priority = p =>
+          levels[p] ? tag(levels[p].label, levels[p].tag) : '';
+        const copyIcon =
+          '<svg class="eds-copyable-text__button__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.9601116,3.3993144c0.357111,0,0.6466064,0.3007789,0.6466064,0.6718082l0,0v10.2570686C11.6067181,14.6992216,11.3172226,15,10.9601116,15l0,0H2.646606C2.2894955,15,2,14.6992216,2,14.3281918l0,0V4.0711226c0-0.3710294,0.2894955-0.6718082,0.646606-0.6718082l0,0H10.9601116z M10.3135061,4.7429304H3.2932119v8.9129734h7.0202942V4.7429304z M13.3533936,1c0.3273516,0,0.597888,0.2527376,0.6407032,0.5806477L14,1.671808V12.926774h-1.2932119L12.7059479,2.343616h-8.421833V1H13.3533936z"/></svg>';
+        const copyable = value =>
+          `<div class="copy eds-copyable-text eds-copyable-text--size-small"><pre class="eds-preformatted-text eds-copyable-text__preformatted-text"><span class="eds-copyable-text__displayed-text">${esc(
+            value,
+          )}</span><button type="button" class="eds-icon-button eds-icon-button--size-small eds-copyable-text__button" data-copy="${esc(
+            value,
+          )}" aria-label="Kopier ${esc(
+            value,
+          )}">${copyIcon}</button></pre></div>`;
+        const status = document.getElementById('status');
+        const copy = async text => {
+          try {
+            await navigator.clipboard.writeText(text);
+            status.textContent = 'Kopiert til utklippstavlen';
+          } catch (e) {
+            status.textContent =
+              'Kunne ikke kopiere – merk teksten og kopier den selv';
+          }
+        };
+        const section = (id, title, body) =>
+          body
+            ? `<section aria-labelledby="${id}"><h2 id="${id}">${esc(
+                title,
+              )}</h2>${body}</section>`
+            : '';
+
+        const title = `UU-revisjon – ${data.package || ''}${
+          data.date ? ', ' + data.date : ''
+        }`;
+        document.title = title;
+        document.getElementById('title').textContent = title;
+        document.getElementById('phase').textContent =
+          phase === 'review'
+            ? 'Runde 1 av 2: vurder funnene. Jira-lenkene kommer når Claude har fått vurderingen.'
+            : 'Runde 2 av 2: vurderingen er lagt inn. Opprett sakene og rydd i Jira.';
+
+        // Ticks, verdicts and comments are remembered in this browser only.
+        const storeKey = `uu-audit:${data.package}:${data.date}`;
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(storeKey) || '{}');
+        } catch (e) {}
+        const review = (saved.review = saved.review || {});
+        const ticks = (saved.ticks = saved.ticks || {});
+        const store = () => {
+          try {
+            localStorage.setItem(storeKey, JSON.stringify(saved));
+          } catch (e) {}
+        };
+
+        // One checklist row: an Entur checkbox with the text, and the action button beside it.
+        const row = (id, labelHtml, actions = '', sub = '') => `<li>
+            <label class="eds-checkbox eds-checkbox__container">
+              <input type="checkbox" data-tick="${id}" ${
+          ticks[id] ? 'checked' : ''
+        }>
+              <span class="eds-checkbox__icon"><svg class="eds-checkbox-icon" width="11px" height="9px" viewBox="6 11 37 33" aria-hidden="true"><path d="M14.1 27.2l7.1 7.2 14.6-14.8" fill="none"></path></svg></span>
+              <span class="eds-checkbox__label">${labelHtml}</span>
+            </label>
+            ${actions ? `<span class="actions">${actions}</span>` : ''}
+            ${sub ? `<div class="sub">${sub}</div>` : ''}
+          </li>`;
+        const rows = items => `<ul class="rows">${items.join('')}</ul>`;
+        const findings = data.findings || [];
+
+        // Resultat
+        const r = data.result || {};
+        const cards = [
+          ['high', r.high, 'høy'],
+          ['medium', r.medium, 'middels'],
+          ['low', r.low, 'lav'],
+          ['', r.manual, 'må testes'],
+          ['', r.close, 'kan lukkes'],
+          ['', r.jira, 'Jira-saker å rydde'],
+        ]
+          .filter(c => c[1])
+          .map(
+            c =>
+              `<li class="${c[0]}"><span class="count">${c[1]}</span>${c[2]}</li>`,
+          )
+          .join('');
+        const resultHtml = section(
+          'resultat',
+          'Resultat',
+          cards && `<ul class="result">${cards}</ul>`,
+        );
+        let nextStepsHtml = '';
+        let html = '';
+
+        // Funn – one card each. In round 1 the card holds the check and the verdict.
+        const details = f =>
+          [
+            ['criterion', 'Kriterium'],
+            ['where', 'Hvor'],
+            ['evidence', 'Bevis'],
+            ['impact', 'Konsekvens'],
+            ['fix', 'Fiks'],
+            ['risk', 'Konsumentrisiko'],
+            ['note', 'Merk'],
+          ]
+            .filter(([k]) => f[k])
+            .map(([k, label]) => `<dt>${label}</dt><dd>${fmt(f[k])}</dd>`)
+            .join('');
+        const card = (f, i) => {
+          const v = review[i] || {};
+          const head = `<h3>${priority(f.priority)}${
+            phase === 'act' && f.verdict
+              ? tag(f.verdict, verdictTag[f.verdict] || 'neutral')
+              : ''
+          }<span>${i + 1}. ${fmt(f.title)}</span></h3>`;
+          const check =
+            phase === 'review' && f.verify
+              ? `<div class="verify"><p><strong>Slik bekrefter du:</strong> ${fmt(
+                  f.verify.how,
+                )}</p>${
+                  f.verify.test
+                    ? `<p>${button(
+                        'Åpne test',
+                        f.verify.test.url,
+                        f.title,
+                      )} <span class="hint">${fmt(
+                        f.verify.test.with,
+                      )}</span></p>`
+                    : ''
+                }</div>`
+              : '';
+          const choose =
+            phase === 'review'
+              ? `<fieldset class="verdict"><legend>Vurdering</legend><div class="choices">${verdicts
+                  .map(
+                    label =>
+                      `<label class="eds-form-component--radio__container"><input type="radio" name="funn-${i}" value="${label}" ${
+                        v.verdict === label ? 'checked' : ''
+                      }><span class="eds-form-component--radio__radio"><span class="eds-form-component--radio__circle"></span></span><span class="eds-form-component--radio__label">${label}</span></label>`,
+                  )
+                  .join(
+                    '',
+                  )}</div><label class="comment">Kommentar (valgfri)<input type="text" name="kommentar-${i}" value="${esc(
+                  v.comment,
+                )}"></label></fieldset>`
+              : f.comment
+              ? `<p class="hint">Kommentar: ${fmt(f.comment)}</p>`
+              : '';
+          return `<article class="finding ${
+            levels[f.priority]?.cls || ''
+          }" aria-labelledby="funn-tittel-${i}">${head.replace(
+            '<h3>',
+            `<h3 id="funn-tittel-${i}">`,
+          )}${
+            f.criterion ? `<p class="hint">${fmt(f.criterion)}</p>` : ''
+          }${check}${choose}<details><summary>Vis detaljer</summary><dl>${details(
+            f,
+          )}</dl></details></article>`;
+        };
+        html += section(
+          'funn',
+          phase === 'review' ? 'Funn – vurder hvert funn' : 'Funn',
+          findings.length &&
+            `${
+              phase === 'review'
+                ? '<p class="hint">Test der det står hvordan, og velg vurdering. Noen funn kan avgjøres bare ved å lese beviset.</p>'
+                : ''
+            }${findings.map(card).join('')}`,
+        );
+
+        // Round 1 ends with sending the review back to Claude.
+        if (phase === 'review' && findings.length)
+          html += section(
+            'send',
+            'Send vurderingen',
+            `<p class="hint">Kopier vurderingen og lim den inn i Claude Code-chatten. Claude oppdaterer denne siden med Jira-lenker for funnene du bekreftet, med rettede etiketter der kriteriet var feil.</p><button type="button" class="eds-button eds-button--variant-primary eds-button--size-small" id="copy-review">Kopier vurderingen</button>`,
+          );
+
+        // Round 2: the actions, now that the findings are settled.
+        if (phase === 'act') {
+          const s = data.steps || {};
+          const parts = [];
+          const create = findings
+            .map((f, i) => ({ f, i }))
+            .filter(({ f }) => f.jira?.url && !f.jira.key);
+          if (create.length)
+            parts.push(
+              `<h3>Opprett Jira-saker</h3><p class="hint">«Lag oppgave» åpner Jira med feltene fylt ut.</p>${rows(
+                create.map(({ f, i }) =>
+                  row(
+                    `lag-${i}`,
+                    `${priority(f.priority)}<span class="title">${fmt(
+                      f.title,
+                    )}</span>`,
+                    button('Lag oppgave', f.jira.url, f.title, 'primary'),
+                    f.parent
+                      ? `Sett forelder ${copyable(f.parent.key)} etterpå`
+                      : '',
+                  ),
+                ),
+              )}`,
+            );
+          if (s.close?.length)
+            parts.push(
+              `<h3>Lukk eller oppdater saker</h3>${rows(
+                s.close.map(c =>
+                  row(
+                    `lukk-${c.key}`,
+                    `<span class="title">${esc(c.key)} – ${fmt(
+                      c.reason,
+                    )}</span>`,
+                    button('Åpne sak', c.url, c.key),
+                  ),
+                ),
+              )}`,
+            );
+          if (s.jira?.length)
+            parts.push(
+              `<h3>Rydd i Jira</h3>${rows(
+                s.jira.map((j, n) =>
+                  row(
+                    `rydd-${n}`,
+                    `<span class="title">${fmt(j.title)}</span>`,
+                    button('Åpne i Jira', j.url, j.title),
+                    j.keys.map(k => link(k.key, k.url)).join(', '),
+                  ),
+                ),
+              )}`,
+            );
+          if (s.workingTree?.length)
+            parts.push(
+              `<h3>Før du committer</h3>${rows(
+                s.workingTree.map((w, n) =>
+                  row(`commit-${n}`, `<span class="title">${fmt(w)}</span>`),
+                ),
+              )}`,
+            );
+          parts.push(
+            `<h3>Rydd opp</h3>${rows([
+              row(
+                'rydd-opp',
+                '<span class="title">Si fra i Claude Code-chatten når sakene er opprettet, så tilbyr Claude å fjerne rapporten og de midlertidige filene</span>',
+              ),
+            ])}`,
+          );
+          const nextSteps = section(
+            'neste-steg',
+            'Neste steg',
+            parts.length &&
+              `<ol class="steps">${parts
+                .map(p => `<li>${p}</li>`)
+                .join('')}</ol>`,
+          );
+          // In round 2 the actions come right after the result.
+          nextStepsHtml = nextSteps;
+        }
+
+        html += section(
+          'forkastet',
+          'Forkastet',
+          data.rejected?.length &&
+            `<ul class="plain">${data.rejected
+              .map(x => `<li>${fmt(x)}</li>`)
+              .join('')}</ul>`,
+        );
+        html += section(
+          'dekning',
+          'Dekning',
+          data.coverage?.length &&
+            `<table><thead><tr><th scope="col">Status</th><th scope="col">Kriterier</th></tr></thead><tbody>${data.coverage
+              .map(
+                c =>
+                  `<tr><th scope="row">${esc(c.status)}</th><td>${fmt(
+                    c.criteria,
+                  )}</td></tr>`,
+              )
+              .join(
+                '',
+              )}</tbody></table><p class="hint">«Ingen funn» betyr at revisjonen ikke fant noe, ikke at kriteriet er oppfylt.</p>`,
+        );
+        html += section(
+          'erklaering',
+          'Erklæring',
+          data.statement?.length &&
+            `<ul class="plain">${data.statement
+              .map(x => `<li>${fmt(x)}</li>`)
+              .join('')}</ul>`,
+        );
+        html += section(
+          'grunnlag',
+          'Grunnlag',
+          data.basis?.length &&
+            `<ul class="plain">${data.basis
+              .map(
+                b =>
+                  `<li><strong>${esc(b.label)}:</strong> ${fmt(b.text)}</li>`,
+              )
+              .join('')}</ul>`,
+        );
+        main.innerHTML = resultHtml + nextStepsHtml + html;
+
+        const readReview = () => {
+          findings.forEach((f, i) => {
+            const verdict = main.querySelector(
+              `input[name="funn-${i}"]:checked`,
+            )?.value;
+            const comment = main
+              .querySelector(`input[name="kommentar-${i}"]`)
+              ?.value.trim();
+            review[i] = { verdict, comment };
+          });
+        };
+        main.addEventListener('change', e => {
+          if (e.target.dataset.tick)
+            ticks[e.target.dataset.tick] = e.target.checked;
+          if (e.target.type === 'radio') readReview();
+          store();
+        });
+        main.addEventListener('input', () => {
+          readReview();
+          store();
+        });
+        main.addEventListener('click', e => {
+          const btn = e.target.closest('button');
+          if (!btn) return;
+          if (btn.dataset.copy) copy(btn.dataset.copy);
+          if (btn.id === 'copy-review') {
+            readReview();
+            store();
+            const lines = findings.map((f, i) => {
+              const v = review[i] || {};
+              return `- ${i + 1}. ${plain(f.title)}: ${
+                v.verdict || 'ikke vurdert'
+              }${v.comment ? ' – ' + v.comment : ''}`;
+            });
+            copy(
+              [
+                `Vurdering av uu-audit for ${data.package} (${data.date}):`,
+                ...lines,
+              ].join('\n'),
+            );
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
