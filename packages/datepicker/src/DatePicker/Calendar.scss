@@ -66,6 +66,7 @@
     thead tr th {
       color: var(--components-datepicker-calendar-text-subdued);
       font-size: t.$font-sizes-small;
+      font-weight: t.$font-weights-body;
     }
 
     &__weeknumber-header,
