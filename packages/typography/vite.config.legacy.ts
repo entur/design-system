@@ -5,7 +5,7 @@ import { resolve } from 'path';
 import pkg from './package.json';
 import { DECLARATION_EXCLUDE } from '../../vite.utils';
 
-// The legacy entry re-exports the main entry, which stays external
+// The old components, built on their own. Their styles are in the main stylesheet.
 export default defineConfig({
   plugins: [
     react({
@@ -28,7 +28,6 @@ export default defineConfig({
     },
     rollupOptions: {
       external: [
-        pkg.name,
         ...Object.keys(pkg.dependencies || {}),
         ...Object.keys(pkg.peerDependencies || {}),
         'react',
