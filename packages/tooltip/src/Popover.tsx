@@ -192,7 +192,6 @@ export const PopoverContent = React.forwardRef<
       {...rest}
       className={classNames(className, 'eds-popover')}
       {...popoverContentProps}
-      // The trigger names the dialog unless the consumer names it
       aria-labelledby={
         rest['aria-labelledby'] ??
         (rest['aria-label']
