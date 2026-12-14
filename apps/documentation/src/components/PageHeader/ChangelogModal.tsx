@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import { Loader } from '@entur/loader';
 import { Modal } from '@entur/modal';
-import { Text } from '@entur/typography/beta';
+import { Text } from '@entur/typography';
 
 import { MarkdownParser } from './MarkdownParser';
 

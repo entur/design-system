@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Tag } from '@entur/layout';
-import { Text } from '@entur/typography/beta';
+import { Text } from '@entur/typography';
 import {
   DataCell,
   HeaderCell,

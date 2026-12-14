@@ -1,7 +1,7 @@
 import React from 'react';
 import { graphql } from 'gatsby';
 import { getGatsbyImageData } from 'gatsby-source-sanity';
-import { Text } from '@entur/typography/beta';
+import { Text } from '@entur/typography';
 import { ImageDisplay } from '@components/Media/ImageDisplay';
 import { MediaType } from '../types';
 import { SANITY_PROJECT } from 'src/utils/constants';

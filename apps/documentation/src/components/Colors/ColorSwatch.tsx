@@ -3,7 +3,7 @@ import { colors, space } from '@entur/tokens';
 import hexrgb from 'hex-rgb';
 import { BaseCard } from '@entur/layout';
 import { GridItem } from '@entur/grid';
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 import { formatVariable } from '../../utils/formatVariable';
 import { useSettings } from '@providers/SettingsContext';
 import { useColorContext } from '@providers/ColorProvider';

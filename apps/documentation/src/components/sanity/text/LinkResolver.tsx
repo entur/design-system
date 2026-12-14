@@ -2,7 +2,7 @@ import React from 'react';
 import { Link as GatsbyLink, graphql } from 'gatsby';
 import { getGatsbyImageData } from 'gatsby-source-sanity';
 import { MediaCard, NavigationCard } from '@entur/layout';
-import { Link } from '@entur/typography/beta';
+import { Link } from '@entur/typography';
 import { PrimaryButton, SecondaryButton } from '@entur/button';
 import { getIconByName } from 'src/utils/utils';
 import { ImageDisplay } from '@components/Media/ImageDisplay';

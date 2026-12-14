@@ -24,7 +24,7 @@ import {
   Text,
   TextContainer,
   UnorderedList,
-} from '@entur/typography/beta';
+} from '@entur/typography';
 import { HeadingAnchor } from '@components/sanity/HeadingAnchor';
 import { DocH2, DocH3, DocH4, DocH5 } from '@components/Common/DocHeadings';
 

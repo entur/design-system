@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSettings } from '@providers/SettingsContext';
-import { Text } from '@entur/typography/beta';
+import { Text } from '@entur/typography';
 
 const PackageManager = (): React.ReactNode => {
   const { packageManager } = useSettings();

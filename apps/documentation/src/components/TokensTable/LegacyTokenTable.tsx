@@ -8,7 +8,7 @@ import {
   TableHead,
   TableRow,
 } from '@entur/table';
-import { Text } from '@entur/typography/beta';
+import { Text } from '@entur/typography';
 import { formatTokenValue, formatVariable } from '../../utils/formatVariable';
 import { flatten } from '../../utils/flatten';
 import { CopyButton } from './CopyButton';

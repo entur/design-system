@@ -1,6 +1,6 @@
 import React from 'react';
 import { LinkIcon } from '@entur/icons';
-import { Link } from '@entur/typography/beta';
+import { Link } from '@entur/typography';
 import { useHeadingIds } from './HeadingIdContext';
 import { sanitizeText } from 'src/utils/utils';
 import { handleHashLinkClick } from 'src/utils/scrollUtils';

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Link } from 'gatsby';
 import { graphql } from 'gatsby';
 
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 import { PrimaryButton } from '@entur/button';
 import { ImageDisplay } from '@components/Media/ImageDisplay';
 import { useSettings } from '@providers/SettingsContext';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text } from '@entur/typography/beta';
+import { Text } from '@entur/typography';
 import { OverflowMenu, OverflowMenuItem } from '@entur/menu';
 import { SmallAlertBox } from '@entur/alert';
 

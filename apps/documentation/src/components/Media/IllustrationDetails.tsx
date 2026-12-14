@@ -6,7 +6,7 @@ import { SecondaryButton } from '@entur/button';
 import { Radio, RadioGroup, Switch } from '@entur/form';
 import { DownloadIcon } from '@entur/icons';
 import { Modal } from '@entur/modal';
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 
 import { categoryLabel } from './illustrationCategories';
 import {

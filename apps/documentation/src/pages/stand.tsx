@@ -20,7 +20,7 @@ import { LoadingDots } from '@entur/loader';
 import { SmallAlertBox } from '@entur/alert';
 import { BreadcrumbItem, BreadcrumbNavigation, Logo } from '@entur/menu';
 import { TravelTag } from '@entur/travel';
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 
 import { SEO } from '@components/seo/SEO';
 import {

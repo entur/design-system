@@ -10,7 +10,7 @@ import { SourceCodeIcon } from '@entur/icons';
 import { Contrast } from '@entur/layout';
 import { Flex } from '@entur/layout/beta';
 import { componentColors } from '@entur/tokens';
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 import { ConditionalWrapper } from '@entur/utils';
 import { useSettings } from '@providers/SettingsContext';
 
