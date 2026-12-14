@@ -115,7 +115,7 @@ All packages use named exports only — never default exports:
 ```tsx
 import { PrimaryButton, SecondaryButton } from '@entur/button';
 import { TextField, Checkbox } from '@entur/form';
-import { Heading1, Paragraph } from '@entur/typography';
+import { Heading, Text } from '@entur/typography';
 ```
 
 ## TypeScript types

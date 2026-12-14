@@ -84,20 +84,20 @@ Polymorphic — renders as `<a>` when needed:
 
 Package: `@entur/typography`
 
-Use semantic heading levels (`Heading1`–`Heading6`) for document structure, not for visual sizing. Pair with `Paragraph`, `LeadParagraph`, `SmallText`, and `Label` for body content. Don't wrap button, checkbox or other component text in typography components to restyle it — components set their own text styles.
+Set the heading level with `as` and the look with `variant`: pick the level from the document structure, not from the size. Use `Text` with a `variant` for body content. Don't wrap button, checkbox or other component text in typography components to restyle it — components set their own text styles.
 
 ```tsx
-import { Heading1, Heading2, Paragraph, LeadParagraph, SmallText, Label, SubLabel, Link } from '@entur/typography';
+import { Heading, Text, Link } from '@entur/typography';
 
-<Heading1>Finn din neste reise</Heading1>
-<LeadParagraph>Søk blant tusenvis av avganger i Norge.</LeadParagraph>
-<Paragraph>Bruk reiseplanleggeren for å finne beste rute.</Paragraph>
-<SmallText>* Avgangstider kan avvike</SmallText>
-<Label>Velg dato</Label>
+<Heading as="h1" variant="title-1">Finn din neste reise</Heading>
+<Text variant="leading">Søk blant tusenvis av avganger i Norge.</Text>
+<Text variant="paragraph">Bruk reiseplanleggeren for å finne beste rute.</Text>
+<Text variant="caption">* Avgangstider kan avvike</Text>
+<Text variant="label">Velg dato</Text>
 <Link href="/hjelp">Trenger du hjelp?</Link>
 ```
 
-### Running text with `@entur/typography/beta`
+### Running text
 
 Text components in the new typography have no margins. Put running text (articles, help pages, terms, rich text from a CMS) in a `TextContainer`, which spaces its children like the Figma text styles. Outside it, use `Flex gap` or `spacing`.
 
@@ -108,7 +108,7 @@ import {
   Text,
   UnorderedList,
   ListItem,
-} from '@entur/typography/beta';
+} from '@entur/typography';
 
 <TextContainer>
   <Heading as="h2" variant="title-2">
