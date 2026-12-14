@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from '@reach/router';
 import classNames from 'classnames';
-import { Heading } from '@entur/typography/beta';
+import { Heading } from '@entur/typography';
 import { ExpandablePanel } from '@entur/expand';
 import {
   getNavbarHeightPx,

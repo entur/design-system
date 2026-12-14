@@ -1,6 +1,6 @@
 import React from 'react';
-import { Heading } from '@entur/typography/beta';
-import type { HeadingProps } from '@entur/typography/beta';
+import { Heading } from '@entur/typography';
+import type { HeadingProps } from '@entur/typography';
 
 type Props = Omit<HeadingProps<'h2'>, 'as' | 'variant'>;
 

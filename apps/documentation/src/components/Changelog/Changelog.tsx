@@ -4,7 +4,7 @@ import { useLocation } from '@reach/router';
 
 import { ForwardIcon } from '@entur/icons';
 import { Tag } from '@entur/layout';
-import { Text } from '@entur/typography/beta';
+import { Text } from '@entur/typography';
 
 import { ChangelogModal } from '../PageHeader/ChangelogModal';
 import { useGetChangelog } from '../PageHeader/useGetChangelog';

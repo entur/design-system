@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { HeadProps, Link, graphql } from 'gatsby';
 import { NavigationCard } from '@entur/layout';
 import { Grid } from '@entur/layout/beta';
-import { TextContainer } from '@entur/typography/beta';
+import { TextContainer } from '@entur/typography';
 import { PortableText } from '@components/sanity';
 import { BasePageHeader } from '@components/PageHeader/BasePageHeader';
 import { TableOfContent } from '@components/Navigations/TableOfContent/TableOfContent';

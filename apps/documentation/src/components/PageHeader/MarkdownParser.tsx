@@ -20,7 +20,7 @@ import {
   Text,
   TextContainer,
   UnorderedList,
-} from '@entur/typography/beta';
+} from '@entur/typography';
 
 import './MarkdownParser.scss';
 

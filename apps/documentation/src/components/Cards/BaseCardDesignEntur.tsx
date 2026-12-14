@@ -1,7 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import { PolymorphicComponentProps } from '@entur/utils';
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 import { DownwardIcon } from '@entur/icons';
 
 import './BaseCardDesignEntur.scss';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TextContainer } from '@entur/typography/beta';
+import { TextContainer } from '@entur/typography';
 import { DocH2 } from '@components/Common/DocHeadings';
 import { PortableText } from './PortableText';
 import { HeadingAnchor } from './HeadingAnchor';

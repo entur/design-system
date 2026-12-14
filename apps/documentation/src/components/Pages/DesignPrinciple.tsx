@@ -1,5 +1,5 @@
 import { GridItem } from '@entur/grid';
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 import React from 'react';
 import './DesignPrinciple.scss';
 

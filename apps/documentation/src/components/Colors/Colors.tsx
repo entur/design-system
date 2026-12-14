@@ -16,7 +16,7 @@ import {
   TableRow,
 } from '@entur/table';
 import { colors } from '@entur/tokens';
-import { Heading, Link as LinkText, Text } from '@entur/typography/beta';
+import { Heading, Link as LinkText, Text } from '@entur/typography';
 import './Colors.scss';
 
 export const ColorDrawer: React.FC<{

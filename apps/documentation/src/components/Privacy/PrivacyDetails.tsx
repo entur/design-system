@@ -4,7 +4,7 @@ import { CopyableText } from '@entur/alert';
 import { PrimaryButton } from '@entur/button';
 import { ExpandablePanel } from '@entur/expand';
 import { Checkbox, Fieldset } from '@entur/form';
-import { Heading, Text, TextContainer } from '@entur/typography/beta';
+import { Heading, Text, TextContainer } from '@entur/typography';
 import { DocH2 } from '@components/Common/DocHeadings';
 
 import {

@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { Radio, RadioGroup } from '@entur/form';
 import { Modal } from '@entur/modal';
 import { Tooltip } from '@entur/tooltip';
-import { Text } from '@entur/typography/beta';
+import { Text } from '@entur/typography';
 
 import { DownloadList, IllustrationPreview } from './IllustrationDetails';
 import {
