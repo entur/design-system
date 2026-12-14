@@ -10,7 +10,7 @@
       "name": "as",
       "declarations": [
         {
-          "fileName": "packages/typography/src/BaseHeading.tsx",
+          "fileName": "packages/typography/src/legacy/BaseHeading.tsx",
           "name": "TypeLiteral"
         },
         {
@@ -20,7 +20,7 @@
       ],
       "required": false,
       "type": {
-        "name": "(string & ElementType<any>) | (ComponentClass<any, any> & ElementType<any>) | (FunctionComponent<any> & ElementType<...>)"
+        "name": "(string & ElementType<any, keyof IntrinsicElements>) | (ComponentClass<any, any> & ElementType<any, keyof IntrinsicElements>) | (FunctionComponent<...> & ElementType<...>)"
       }
     },
     "className": {
@@ -29,7 +29,7 @@
       "name": "className",
       "declarations": [
         {
-          "fileName": "packages/typography/src/BaseHeading.tsx",
+          "fileName": "packages/typography/src/legacy/BaseHeading.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -44,7 +44,7 @@
       "name": "children",
       "declarations": [
         {
-          "fileName": "packages/typography/src/BaseHeading.tsx",
+          "fileName": "packages/typography/src/legacy/BaseHeading.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -59,7 +59,7 @@
       "name": "margin",
       "declarations": [
         {
-          "fileName": "packages/typography/src/BaseHeading.tsx",
+          "fileName": "packages/typography/src/legacy/BaseHeading.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -74,7 +74,7 @@
       "name": "level",
       "declarations": [
         {
-          "fileName": "packages/typography/src/BaseHeading.tsx",
+          "fileName": "packages/typography/src/legacy/BaseHeading.tsx",
           "name": "TypeLiteral"
         }
       ],

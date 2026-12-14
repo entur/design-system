@@ -1,5 +1,7 @@
 {
-  "tags": {},
+  "tags": {
+    "deprecated": "Use `figcaption` inside the `figure` around `<Text variant=\"quote\">` from `@entur/typography`. `@entur/typography/legacy` will be removed in a later major."
+  },
   "description": "",
   "displayName": "BlockquoteFooter",
   "methods": [],
@@ -10,7 +12,7 @@
       "name": "className",
       "declarations": [
         {
-          "fileName": "packages/typography/src/Blockquote.tsx",
+          "fileName": "packages/typography/src/legacy/Blockquote.tsx",
           "name": "TypeLiteral"
         },
         {
