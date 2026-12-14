@@ -4,6 +4,8 @@ Date: 2026-12-03
 
 Applies to: `@entur/typography` (its main, `beta` and `legacy` entries), and every `@entur/*` package that imports the legacy typography
 
+Amended by: xref:0018-typography-eds-layer.adoc[ADR 18]
+
 Revisit when: `/legacy` meets its removal criteria below, or another redesign replaces a group of components whose names clash with the current ones.
 
 == Status

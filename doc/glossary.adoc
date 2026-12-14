@@ -82,3 +82,8 @@ Legacy entry::
 `@entur/typography/legacy`, which holds the legacy typography (`Heading1`–`6`,
 `Paragraph` and others) while consumers migrate. Removed by usage or date (see
 xref:adr/0007-legacy-typography-entry.adoc[ADR 7]).
+
+`eds` layer::
+The cascade layer that holds our layered CSS, with the sublayers `eds.reset`,
+`eds.base` and `eds.components`. Apps with their own layers put `eds` in their
+order (see xref:adr/0018-typography-eds-layer.adoc[ADR 18]).
