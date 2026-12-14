@@ -1,6 +1,6 @@
 @use '@entur/tokens/dist/styles' as t;
 
-@layer components.primitives {
+@layer eds.components {
   // Code in hyphenated text keeps its words whole
   :where(.eds-text, .eds-text-container) :where(code, kbd, samp, pre) {
     hyphens: manual;

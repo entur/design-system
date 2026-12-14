@@ -47,7 +47,7 @@ function MyComponent() {
 
 ## Upgrading from 3.x
 
-The old components (`Heading1`–`Heading6`, `Paragraph`, `Label`, `Link`, the lists …) have moved to `@entur/typography/legacy`. Change the import path, and the code looks exactly as before:
+The old components (`Heading1`–`Heading6`, `Paragraph`, `Label`, `Link`, the lists …) have moved to `@entur/typography/legacy`. Change the import path, and they look the same as before:
 
 ```typescript
 // Before
@@ -57,6 +57,8 @@ import { Heading1, Paragraph } from '@entur/typography/legacy';
 ```
 
 `@entur/typography/legacy` is deprecated and will be removed in a later major. `@entur/typography/beta` still works, but import from `@entur/typography` instead. Remove any import of `@entur/typography/beta/styles`: it is now empty, and `@entur/typography/styles` holds everything.
+
+If your app uses `@layer` in its own CSS, or uses Tailwind 4, add `eds` to your list of layers at the very top of your first stylesheet, for example `@layer theme, base, eds, components, utilities;`. See [CSS layers](https://github.com/entur/design-system/tree/main/skills/entur-web-development/references/css-layers.md).
 
 Use the [`migrate-typography`](https://github.com/entur/design-system/tree/main/skills/migrate-typography) skill with your AI coding agent, both to upgrade and to move to the new components one page at a time.
 
