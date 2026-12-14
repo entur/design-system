@@ -1,7 +1,7 @@
 import React, { useId } from 'react';
 import { IconButton } from '@entur/button';
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from '@entur/icons';
-import { Link } from '@entur/typography/beta';
+import { Link } from '@entur/typography';
 // Package entry, so the beta bundle does not duplicate Logo and its styles
 import { Logo } from '@entur/menu';
 import classNames from 'classnames';
