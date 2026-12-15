@@ -55,10 +55,15 @@ Every published package. Reach for one of these before writing custom UI.
 | `@entur/tokens`     | Design tokens as CSS variables and JS exports                           |
 | `@entur/tooltip`    | Tooltips and popovers                                                   |
 | `@entur/travel`     | Travel headers, transport tags, journey legs                            |
-| `@entur/typography` | Headings, paragraphs, labels, links, lists, code                        |
+| `@entur/typography` | `Heading`, `Text`, `Link`, `Label`, lists and `TextContainer`           |
 | `@entur/utils`      | Shared utilities and types                                              |
 
-Two packages also ship a `beta` subpath — `@entur/layout/beta` (`Grid`, `Flex`, `Template.Portal` app shell) and `@entur/typography/beta` (`Heading`, `Text`). Beta APIs can change between minors, so reach for them when you need what the stable package lacks — a CSS-grid layout primitive or a portal shell — and stay on the stable exports otherwise.
+`@entur/layout` and `@entur/menu` also ship a `beta` subpath — `@entur/layout/beta` (`Grid`, `Flex`, `Template.Portal` app shell) and `@entur/menu/beta` (`SideNavigation`, `Footer`). Beta APIs can change between minors, so reach for them when you need what the stable package lacks — a CSS-grid layout primitive or a portal shell — and stay on the stable exports otherwise.
+
+Check the installed version of `@entur/typography` before you import from it:
+
+- **4.x:** the main entry is the new typography. `@entur/typography/legacy` holds the old typography (`Heading1`–`Heading6`, `Paragraph` …) for code that is not migrated yet; never use it in new code. `@entur/typography/beta` is a deprecated alias of the main entry, so import from `@entur/typography`.
+- **3.x:** the main entry is the old typography. Import the new typography from `@entur/typography/beta`, and load `@entur/typography/beta/styles` too. Leave existing `/beta` imports as they are until the project is on 4.x.
 
 Every export of every package: `references/packages-overview.md`
 
@@ -102,7 +107,7 @@ Read these when you need specifics:
 
 Two migrations have their own skill, which the user starts because it changes a lot of code. If the user asks for one, tell them to run the command and don't do the migration without it:
 
-- Moving to the new typography (`@entur/typography/beta`) or the layout beta spacing scale → `/entur-linje:migrate-typography`
+- Upgrading to `@entur/typography` 4.0 (the old components moved to `@entur/typography/legacy`), moving off the old components to the new typography, or the layout beta spacing scale → `/entur-linje:migrate-typography`
 - Upgrading from `@entur/*` versions that still accept React 16 or 17 → `/entur-linje:migrate-react-18`
 
 ## Beyond Entur
