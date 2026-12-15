@@ -58,7 +58,9 @@ const NavItem: React.FC<NavItemProps> = props => {
             to={props.to}
             active={active}
             // A section is current, not the page, when a page below it is open
-            aria-current={active && path !== props.to ? 'true' : undefined}
+            aria-current={
+              active ? (path === props.to ? 'page' : 'true') : undefined
+            }
           >
             {props.children}
           </TopNavigationItem>
