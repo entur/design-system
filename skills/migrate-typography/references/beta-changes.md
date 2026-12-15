@@ -1,4 +1,8 @@
-# API changes in `@entur/typography/beta`
+# API changes in the new typography
+
+These changed while the new typography was in `@entur/typography/beta`. Code written against an older beta needs them.
+
+The imports below are for 4.x, where the new typography is the main entry. If the project stays on 3.x, as in an upgrade-only migration to 3.3, import the new components from `@entur/typography/beta` and keep `@entur/typography/beta/styles`. On 3.x, `Link` and `Label` from the main entry are the old components.
 
 For spacing values and default margins, see [spacing.md](spacing.md).
 
@@ -26,7 +30,7 @@ Use `Link`:
 </Text>;
 
 // After
-import { Link } from '@entur/typography/beta';
+import { Link } from '@entur/typography';
 <Link href="/vilkar">Vilkår</Link>;
 ```
 
@@ -89,7 +93,7 @@ Without a source, `<Text variant="quote">` alone is enough.
   <Text variant="label" as="label" htmlFor="navn">Navn</Text>
 
   // After
-  import { Label } from '@entur/typography/beta';
+  import { Label } from '@entur/typography';
   <Label htmlFor="navn">Navn</Label>
   ```
 

@@ -1,6 +1,6 @@
 ---
 name: migrate-typography
-description: Migrate a consumer project to the new Entur typography and the layout beta spacing scale. Three modes - upgrade only (move the old components to `@entur/typography/legacy` with no visual change, before typography 4.0), a full migration, or a partial migration of one folder or screen at a time. Covers the renamed spacing values, text without default spacing and `TextContainer`, renamed and removed variants, new HTML elements, `Label`, quotes, lists, CSS overrides, and moving off the old components (Heading1–6, Paragraph …). Use when upgrading `@entur/typography` or `@entur/layout` beta, or moving from the old typography components.
+description: Migrate a consumer project to the new Entur typography and the layout beta spacing scale. Three modes - upgrade only (move the old components to `@entur/typography/legacy` with no visual change, before or while upgrading to typography 4.0), a full migration, or a partial migration of one folder or screen at a time. Covers the renamed spacing values, text without default spacing and `TextContainer`, renamed and removed variants, new HTML elements, `Label`, quotes, lists, CSS overrides, and moving off the old components (Heading1–6, Paragraph …). Use when upgrading `@entur/typography` or `@entur/layout` beta, or moving from the old typography components.
 disable-model-invocation: true
 ---
 
@@ -15,9 +15,11 @@ Where each generation is imported from depends on the version of `@entur/typogra
 | 3.x     | `@entur/typography/beta`                                     | `@entur/typography`, and `/legacy` from 3.3 |
 | 4.x     | `@entur/typography` (`/beta` still works, but is deprecated) | `@entur/typography/legacy` only             |
 
-The rest of this skill writes `@entur/typography/beta` for the new typography. On 4.x, use the main entry instead.
+The full and partial migrations upgrade to 4.x, so the rest of this skill imports the new typography from `@entur/typography` and the old components from `@entur/typography/legacy`.
 
 ## Modes
+
+Whatever the mode, if the project ends up on 4.x, run the pre-upgrade checks first: step 2 of [references/upgrade-only.md](references/upgrade-only.md) (tools and CSS layers), and "On 4.x, check libraries outside `@entur/*`" in its step 3. They matter also when the project already imports from `/legacy` or uses only `/beta`. The upgrade-only mode runs them itself.
 
 Ask the user which mode they want, unless they said so:
 
@@ -40,15 +42,29 @@ grep -rnE "@entur/layout/beta['\"]" "${CODE[@]}" "${SRC[@]}"
 grep -rnE "eds-(text|heading|paragraph|h[1-6]|lead-paragraph|sub-paragraph|small-text|label|sub-label|link|code-text|preformatted-text|strong-text|emphasized-text|blockquote|list-item|unordered-list|numbered-list)\b|var\(--(2xs|xs|s|s-m|m|m-l|l|[0-9]*xl)\)" --include='*.css' --include='*.scss' --include='*.less' "${CODE[@]}" "${SRC[@]}"
 ```
 
-Report: files using the beta typography, files using the old components (on 4.x, only `/legacy` imports are old: the main entry is the new typography), files using layout beta `Flex`/`Grid` spacing, and CSS that targets typography classes or the old spacing variables. Note aliased imports (`Link as LinkText`, `ListItem as LI`), since later greps on component names miss them.
+Report: files using the new typography (`/beta`, and on 4.x the main entry), files using the old components (on 3.x the main entry and `/legacy`, on 4.x only `/legacy`), files using layout beta `Flex`/`Grid` spacing, and CSS that targets typography classes or the old spacing variables. Note aliased imports (`Link as LinkText`, `ListItem as LI`), since later greps on component names miss them.
 
 **Done when:** each of the four groups is listed with its number of files (add `-l` and `| wc -l`). A grep with no hits exits with 1, which is not an error. Skip the steps for groups that are empty.
 
 ### 2. Upgrade packages
 
-Upgrade `@entur/typography`, `@entur/layout` and `@entur/tokens` to the latest versions in one command, together with any other `@entur/*` package that depends on them. Import `@entur/typography/beta/styles` next to `@entur/typography/styles`, where the app imports its other styles.
+If the project imports old components from the main entry `@entur/typography`, do [references/upgrade-only.md](references/upgrade-only.md) first. That is every main-entry import on 3.x, and on 4.x the files that still import old names such as `Heading1` or `Paragraph` from it. In 4.x the main entry is the new typography, so those imports break or get the new `Label`, `Link` and lists.
 
-**Done when:** the packages are on the latest version, the project installs and the beta styles are imported.
+Upgrade `@entur/typography`, `@entur/layout` and `@entur/tokens` to the latest versions in one command, together with any other `@entur/*` package that depends on them. `@entur/typography/styles` holds both generations, so make sure the app imports it.
+
+`/beta` is deprecated in 4.x. Move its imports to the main entry, and remove the imports of `@entur/typography/beta/styles`, which is now empty:
+
+```bash
+grep -rlE --null "@entur/typography/beta['\"]" "${CODE[@]}" "${SRC[@]}" \
+  | xargs -0 -r perl -pi -e "s#(['\"])\@entur/typography/beta\1#\1\@entur/typography\1#g"
+grep -rnE "@entur/typography/beta/styles" "${CODE[@]}" --include='*.css' --include='*.scss' --include='*.less' "${SRC[@]}"
+```
+
+A file that now imports from `@entur/typography` twice can keep both imports, or merge them if the project's lint asks for it.
+
+If the upgrade-only mode added a lint warning on `@entur/typography/legacy` whose message names `@entur/typography/beta`, change the message to `@entur/typography`. It is in the ESLint or Biome config, which the commands above don't search.
+
+**Done when:** the packages are on the latest version, the project installs, no import from `@entur/typography/beta` is left, and `@entur/typography/styles` is imported.
 
 ### 3. Rename spacing values
 
@@ -79,7 +95,7 @@ Text components no longer have margins. Load **[references/spacing.md](reference
 
 Only if the user wants it, or the project already mixes old and new: load **[references/legacy-components.md](references/legacy-components.md)** and replace `Heading1`–`Heading6`, `Paragraph`, `CodeText` and the rest. Step 5 applies to the replaced components too, since the old ones had margins.
 
-**Done when:** no imports of the old components remain from `@entur/typography` or `@entur/typography/legacy`, or the user chose to keep them.
+**Done when:** no imports from `@entur/typography/legacy` remain, or the user chose to keep them.
 
 ### 7. Check CSS overrides
 
@@ -96,7 +112,7 @@ For each override from step 1, check it against "CSS class names" in [references
   grep -rlE "createGlobalStyle|<Global\b|injectGlobal" "${CODE[@]}" "${SRC[@]}"
   ```
 
-  It only finds rules at the start of a line. Rules nested in a class in SCSS (`.header { a { … } }`) are scoped and fine. Remove what the components now cover. Move the rest into layers below `eds`, with the layer order first in the app's first stylesheet: `@layer reset, base, eds;`. If the app already declares an order, or uses Tailwind 4, add `eds` to it. The recipe is in [the CSS layers guide](../entur-web-development/references/css-layers.md), section "The typography and your global CSS".
+  It only finds rules at the start of a line. Rules nested in a class in SCSS (`.header { a { … } }`) are scoped and fine. Remove what the components now cover. Move the rest into layers below `eds`, with the layer order first in the app's first stylesheet: `@layer reset, base, eds;`. If the app already declares an order, or uses Tailwind 4, add `eds` to it. The recipe is in [the CSS layers guide](../entur-web-development/references/css-layers.md), section "The typography and your global CSS". Tailwind 3 puts its preflight outside any layer, and it can't be moved below `eds`: turn it off as described in the guide's "Tailwind CSS v3" section, or headings, links and lists lose their styles.
 
 **Done when:** every override has been kept, renamed or removed, with a reason, and no unlayered global rule on `*`, `a`, `p`, headings, lists, `figure` or `code` sets margin, padding, font, colour, `list-style` or `text-decoration`. A rule like `* { box-sizing: border-box }` can stay.
 
@@ -108,9 +124,9 @@ Then search for leftovers:
 
 ```bash
 grep -rnE "variant=['\"](code-text|preformatted-text|link)['\"]|spacing=['\"](xs2|sm|md|[a-z0-9]+-(top|bottom))['\"]" "${CODE[@]}" "${SRC[@]}"
-# No margin or external on the new components, in the files that import them (on 4.x, change /beta to the main entry).
+# No margin or external on the new components, in the files that import them.
 # Props often sit on their own lines, so this lists every use. Skip the ones on old components, which still take them
-grep -rlE --null "@entur/typography/beta['\"]" "${CODE[@]}" "${SRC[@]}" \
+grep -rlE --null "@entur/typography['\"]" "${CODE[@]}" "${SRC[@]}" \
   | xargs -0 -r grep -nE "\bmargin=|(^|\s)external(\s|=|/?>|$)"
 ```
 
@@ -143,7 +159,7 @@ Migrate one folder, screen or feature at a time, and leave the rest on the old c
 
 1. **Upgrade only first.** If the project still imports old components from the main entry, do [references/upgrade-only.md](references/upgrade-only.md) for the whole project first. Then everything not yet migrated is clearly marked by its `/legacy` import.
 2. **Pick the unit with the user.** A whole screen or component works better than a few files: the rhythm in a `TextContainer` and the old margins look uneven when they are mixed in one block of text. Keep each piece small enough to review in one PR.
-3. **Upgrade once, for the whole project.** Step 2 upgrades every page, not only the unit. If the project already uses `/beta` typography or `Flex`/`Grid` from `@entur/layout/beta`, their spacing values can mean smaller sizes after the upgrade and still type-check. Run steps 3–5 on the whole project's existing beta code once, as its own PR before the first unit, unless the upgrade-only mode already did. Only what changes the look is needed there. Removing `spacing="none"` changes nothing, so leave it outside the unit.
+3. **Upgrade once, for the whole project.** Step 2 upgrades every page, not only the unit. If the project already uses `/beta` typography or `Flex`/`Grid` from `@entur/layout/beta`, their spacing values can mean smaller sizes after the upgrade and still type-check. Run steps 3–5 on the whole project's existing beta code once, as its own PR before the first unit, unless the upgrade-only mode already did. List the `/beta` files before step 2: it moves their imports to the main entry, and then a search for `/beta` no longer finds them. Only what changes the look is needed there. Removing `spacing="none"` changes nothing, so leave it outside the unit.
 4. **Set `SRC` to the unit** and run steps 1 and 5–7 on it. Step 6 is not optional here: moving the unit off the old components is the point. The global rules in step 7 live in the app's own stylesheets, outside the unit, so search for them with `SRC_ALL` instead. Handle them in the first unit, and check a page outside it too.
 5. **Step 8** runs for the whole project: the type check, build and tests, and the browser check on the migrated pages.
 6. **Report** what was migrated, and how much is left:
