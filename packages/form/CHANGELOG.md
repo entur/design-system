@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [10.3.5](https://github.com/entur/design-system/compare/@entur/form@10.3.4...@entur/form@10.3.5) (2026-12-15)
+
+### Entur Dependency Updates
+
+- **@entur/tooltip:** `^6.1.4` → `^6.1.5` ([changelog](https://github.com/entur/design-system/blob/main/packages/tooltip/CHANGELOG.md#615-2026-12-15))
+
 ## [10.3.4](https://github.com/entur/design-system/compare/@entur/form@10.3.3...@entur/form@10.3.4) (2026-12-11)
 
 ### Entur Dependency Updates
