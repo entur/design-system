@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Time, ZonedDateTime, parseAbsolute } from '@internationalized/date';
 import { axe, toHaveNoViolations } from 'jest-axe';
@@ -14,6 +14,28 @@ expect.extend(toHaveNoViolations);
    and for other locals than no-NO in jest. Tests should be updated to use locale no-NO if the reason for this is solved.
    In the mean time, locale="en-GB" is used, as this one is correctly applied and ensures stability no mater where the
    test is run */
+
+function Consumer({
+  initialTime = new Time(10, 0),
+  onChange,
+}: {
+  initialTime?: Time | null;
+  onChange?: (time: Time | null) => void;
+}) {
+  const [time, setTime] = React.useState<Time | null>(initialTime);
+  return (
+    <TimePicker
+      label="Departure"
+      selectedTime={time}
+      onChange={value => {
+        onChange?.(value);
+        setTime(value);
+      }}
+      locale="en-GB"
+      forcedReturnType="Time"
+    />
+  );
+}
 
 describe('TimePicker', () => {
   afterEach(() => jest.restoreAllMocks());
@@ -190,22 +212,7 @@ describe('TimePicker', () => {
   test('subtracts across midnight and accepts keyboard minute wrapping', async () => {
     const user = userEvent.setup();
     const onChange = jest.fn<void, [Time | null]>();
-    function Consumer() {
-      const [time, setTime] = React.useState<Time | null>(new Time(0, 0));
-      return (
-        <TimePicker
-          label="Departure"
-          selectedTime={time}
-          onChange={value => {
-            onChange(value);
-            setTime(value);
-          }}
-          locale="en-GB"
-          forcedReturnType="Time"
-        />
-      );
-    }
-    render(<Consumer />);
+    render(<Consumer initialTime={new Time(0, 0)} onChange={onChange} />);
     await user.click(
       screen.getByRole('button', { name: 'Trekk fra 30 minutter' }),
     );
@@ -220,6 +227,211 @@ describe('TimePicker', () => {
     await user.keyboard('{Backspace}');
     await user.keyboard('{ArrowLeft}{Backspace}{Backspace}');
     expect(onChange).toHaveBeenLastCalledWith(null);
+  });
+
+  describe('arrow buttons', () => {
+    // The feedback text under the field is a status region too
+    const getAnnouncement = () =>
+      screen
+        .getAllByRole('status')
+        .find(region => !region.classList.contains('eds-feedback-text'));
+
+    test('are left out of the tab order', async () => {
+      const user = userEvent.setup();
+      render(<Consumer />);
+
+      await user.tab();
+      await user.tab();
+      await user.tab();
+
+      for (const button of screen.getAllByRole('button')) {
+        expect(button).toHaveAttribute('tabindex', '-1');
+        expect(button).not.toHaveFocus();
+      }
+    });
+
+    test('keep focus when a screen reader moves to them, so they can be pressed', async () => {
+      const user = userEvent.setup();
+      render(<Consumer />);
+      const addButton = screen.getByRole('button', {
+        name: 'Legg til 30 minutter',
+      });
+
+      addButton.focus();
+      expect(addButton).toHaveFocus();
+      await user.keyboard('{Enter}');
+
+      expect(addButton).toHaveFocus();
+      expect(getAnnouncement()).toHaveTextContent('valgt tid: 10:30');
+    });
+
+    test('leave focus in the time field on a mouse click', async () => {
+      const user = userEvent.setup();
+      render(<Consumer />);
+      const minute = screen.getByRole('spinbutton', {
+        name: 'minute, Departure',
+      });
+
+      await user.click(minute);
+      await user.click(
+        screen.getByRole('button', { name: 'Trekk fra 30 minutter' }),
+      );
+
+      expect(minute).toHaveFocus();
+      expect(getAnnouncement()).toHaveTextContent('valgt tid: 09:30');
+    });
+
+    test('do not announce a change from the keyboard after an arrow press', async () => {
+      const user = userEvent.setup();
+      render(<Consumer />);
+
+      await user.click(
+        screen.getByRole('button', { name: 'Legg til 30 minutter' }),
+      );
+      expect(getAnnouncement()).toHaveTextContent('valgt tid: 10:30');
+
+      await user.click(
+        screen.getByRole('spinbutton', { name: 'minute, Departure' }),
+      );
+      await user.keyboard('{ArrowUp}');
+
+      expect(getAnnouncement()).toBeEmptyDOMElement();
+    });
+
+    test('do not announce a later change when the consumer ignores an arrow press', async () => {
+      const user = userEvent.setup();
+      const props = {
+        label: 'Departure',
+        onChange: () => undefined,
+        locale: 'en-GB',
+        forcedReturnType: 'Time' as const,
+      };
+      const { rerender } = render(
+        <TimePicker {...props} selectedTime={new Time(10, 0)} />,
+      );
+
+      await user.click(
+        screen.getByRole('button', { name: 'Legg til 30 minutter' }),
+      );
+      rerender(<TimePicker {...props} selectedTime={new Time(11, 0)} />);
+
+      expect(getAnnouncement()).toBeEmptyDOMElement();
+    });
+
+    test('do not announce again when a prop changes after an arrow press', async () => {
+      const user = userEvent.setup();
+      function ToggleSeconds() {
+        const [time, setTime] = React.useState<Time | null>(new Time(10, 0));
+        const [showSeconds, setShowSeconds] = React.useState(false);
+        return (
+          <>
+            <TimePicker
+              label="Departure"
+              selectedTime={time}
+              onChange={setTime}
+              locale="en-GB"
+              forcedReturnType="Time"
+              showSeconds={showSeconds}
+            />
+            <button onClick={() => setShowSeconds(true)}>Show seconds</button>
+          </>
+        );
+      }
+      render(<ToggleSeconds />);
+
+      await user.click(
+        screen.getByRole('button', { name: 'Legg til 30 minutter' }),
+      );
+      await user.click(screen.getByRole('button', { name: 'Show seconds' }));
+
+      expect(getAnnouncement()).toHaveTextContent(/^valgt tid: 10:30$/);
+    });
+
+    test('announce an arrow press that the consumer applies after another render', async () => {
+      const user = userEvent.setup();
+      function DelayedConsumer() {
+        const [minutes, setMinutes] = React.useState(10 * 60);
+        const [, setSaving] = React.useState(false);
+        return (
+          <TimePicker
+            label="Departure"
+            // A new object with the same time on every render
+            selectedTime={new Time(Math.floor(minutes / 60), minutes % 60)}
+            onChange={value => {
+              setSaving(true);
+              setTimeout(() =>
+                setMinutes(value === null ? 0 : value.hour * 60 + value.minute),
+              );
+            }}
+            locale="en-GB"
+            forcedReturnType="Time"
+          />
+        );
+      }
+      render(<DelayedConsumer />);
+
+      await user.click(
+        screen.getByRole('button', { name: 'Legg til 30 minutter' }),
+      );
+
+      await waitFor(() =>
+        expect(getAnnouncement()).toHaveTextContent('valgt tid: 10:30'),
+      );
+    });
+
+    test('do not announce a change from the keyboard to the time of an ignored arrow press', async () => {
+      const user = userEvent.setup();
+      function IgnoreFirstChange() {
+        const [time, setTime] = React.useState<Time | null>(new Time(10, 29));
+        const ignored = React.useRef(false);
+        return (
+          <TimePicker
+            label="Departure"
+            selectedTime={time}
+            onChange={value => {
+              if (ignored.current) setTime(value);
+              ignored.current = true;
+            }}
+            locale="en-GB"
+            forcedReturnType="Time"
+          />
+        );
+      }
+      render(<IgnoreFirstChange />);
+
+      await user.click(
+        screen.getByRole('button', { name: 'Legg til 30 minutter' }),
+      );
+      await user.click(
+        screen.getByRole('spinbutton', { name: 'minute, Departure' }),
+      );
+      await user.keyboard('{ArrowUp}');
+
+      expect(
+        screen.getByRole('spinbutton', { name: 'minute, Departure' }),
+      ).toHaveTextContent('30');
+      expect(getAnnouncement()).toBeEmptyDOMElement();
+    });
+
+    test('announce the same time again after a change from the keyboard', async () => {
+      const user = userEvent.setup();
+      render(<Consumer />);
+      const addButton = screen.getByRole('button', {
+        name: 'Legg til 30 minutter',
+      });
+
+      await user.click(addButton);
+      expect(getAnnouncement()).toHaveTextContent('valgt tid: 10:30');
+
+      await user.click(
+        screen.getByRole('spinbutton', { name: 'minute, Departure' }),
+      );
+      await user.keyboard('{Home}');
+      expect(getAnnouncement()).toBeEmptyDOMElement();
+
+      await user.click(addButton);
+      expect(getAnnouncement()).toHaveTextContent('valgt tid: 10:30');
+    });
   });
 
   test.each(['disabled', 'readOnly'] as const)(

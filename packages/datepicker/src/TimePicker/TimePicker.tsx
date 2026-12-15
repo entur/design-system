@@ -1,4 +1,4 @@
-import React, { useId, useRef } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import classNames from 'classnames';
 import { useTimeField } from '@react-aria/datepicker';
 import { I18nProvider, useLocale } from '@react-aria/i18n';
@@ -17,7 +17,7 @@ import { VariantType } from '@entur/utils';
 
 import { FieldSegment } from '../shared/FieldSegment';
 import { TimePickerArrowButton } from './TimePickerArrowButton';
-import { convertValueToType, focusSegment, modulo } from '../shared/utils';
+import { convertValueToType, modulo } from '../shared/utils';
 
 import './TimePicker.scss';
 
@@ -104,6 +104,16 @@ type BaseTimePickerProps<TimeType extends TimeValue> = {
   style?: React.CSSProperties;
 };
 
+const timeKey = (time: TimeValue) =>
+  `${time.hour}:${time.minute}:${time.second}`;
+
+const formatSelectedTime = (time: TimeValue, showSeconds: boolean) =>
+  'valgt tid: ' +
+  time.hour.toString().padStart(2, '0') +
+  ':' +
+  time.minute.toString().padStart(2, '0') +
+  (showSeconds ? ':' + time.second.toString().padStart(2, '0') : '');
+
 export type TimePickerProps<TimeType extends TimeValue> =
   BaseTimePickerProps<TimeType> & ExtendedTimePickerProps<TimeType>;
 
@@ -159,8 +169,14 @@ export const TimePicker = <TimeType extends TimeValue>({
     onChange(value);
   };
 
+  // The time an arrow press asked for. Only that value is announced, since
+  // the consumer may update selectedTime later, or not at all
+  const pendingArrowValue = useRef<string | null>(null);
   const state = useTimeFieldState({
-    onChange: handleOnChange,
+    onChange: value => {
+      pendingArrowValue.current = null;
+      handleOnChange(value);
+    },
     label: label,
     locale,
     value: selectedTime,
@@ -186,26 +202,48 @@ export const TimePicker = <TimeType extends TimeValue>({
     return getCurrentTimeWithCorrectType;
   };
 
+  const selectedTimeKey = selectedTime === null ? null : timeKey(selectedTime);
+  const formatAnnouncement = useRef<() => string>(() => '');
+  formatAnnouncement.current = () =>
+    selectedTime === null ? '' : formatSelectedTime(selectedTime, showSeconds);
+  // The text is kept as it was announced, so a later prop change does not
+  // announce it again
+  const [announcement, setAnnouncement] = useState<{
+    timeKey: string;
+    text: string;
+  } | null>(null);
+  useEffect(() => {
+    const expected = pendingArrowValue.current;
+    pendingArrowValue.current = null;
+    // A live region only announces changed text, so other changes empty it.
+    // A segment with focus also announces its own new value, so an arrow
+    // press while the field has focus can be read twice
+    setAnnouncement(
+      selectedTimeKey !== null && selectedTimeKey === expected
+        ? { timeKey: selectedTimeKey, text: formatAnnouncement.current() }
+        : null,
+    );
+  }, [selectedTimeKey]);
+  const arrowButtonAnnouncement =
+    announcement?.timeKey === selectedTimeKey ? announcement.text : '';
+
   const handleOnClickArrowButton = (operation: 'add' | 'subtract') => {
-    if (selectedTime === null) return handleOnChange(getCurrentTime());
-    switch (operation) {
-      case 'add':
-        return handleOnChange(
-          selectedTime.add({
+    const newTime =
+      selectedTime === null
+        ? getCurrentTime()
+        : operation === 'add'
+        ? (selectedTime.add({
             minutes:
               minuteIncrementForArrowButtons -
               modulo(selectedTime.minute, minuteIncrementForArrowButtons),
-          }) as MappedTimeValue<TimeType>,
-        );
-      case 'subtract':
-        return handleOnChange(
-          selectedTime.subtract({
+          }) as MappedTimeValue<TimeType>)
+        : (selectedTime.subtract({
             minutes:
               modulo(selectedTime.minute - 1, minuteIncrementForArrowButtons) +
               1,
-          }) as MappedTimeValue<TimeType>,
-        );
-    }
+          }) as MappedTimeValue<TimeType>);
+    pendingArrowValue.current = timeKey(newTime);
+    handleOnChange(newTime);
   };
 
   return (
@@ -219,7 +257,6 @@ export const TimePicker = <TimeType extends TimeValue>({
               disabled={disabled || readOnly}
               aria-label={rightArrowButtonAriaLabel}
               onClick={() => handleOnClickArrowButton('add')}
-              onFocus={() => focusSegment(timeFieldRef, 'last')}
             />
           </div>
         }
@@ -249,7 +286,6 @@ export const TimePicker = <TimeType extends TimeValue>({
               disabled={disabled || readOnly}
               aria-label={leftArrowButtonAriaLabel}
               onClick={() => handleOnClickArrowButton('subtract')}
-              onFocus={() => focusSegment(timeFieldRef, 'first')}
             />
             {prepend}
           </div>
@@ -274,15 +310,10 @@ export const TimePicker = <TimeType extends TimeValue>({
         </span>
         <VisuallyHidden id={timePickerId + 'description'}>
           {selectedTime !== null
-            ? 'valgt tid: ' +
-              selectedTime.hour.toString().padStart(2, '0') +
-              ':' +
-              selectedTime.minute.toString().padStart(2, '0') +
-              (showSeconds
-                ? ':' + selectedTime.second.toString().padStart(2, '0')
-                : '')
+            ? formatSelectedTime(selectedTime, showSeconds)
             : ''}
         </VisuallyHidden>
+        <VisuallyHidden role="status">{arrowButtonAnnouncement}</VisuallyHidden>
       </BaseFormControl>
     </I18nProvider>
   );
