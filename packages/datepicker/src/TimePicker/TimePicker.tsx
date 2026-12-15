@@ -115,13 +115,21 @@ const formatSelectedTime = (
   time: TimeValue,
   showSeconds: boolean,
   ariaLabel: string,
+  locale: string,
+  hourCycle?: 12 | 24,
 ) =>
   ariaLabel +
   ': ' +
-  time.hour.toString().padStart(2, '0') +
-  ':' +
-  time.minute.toString().padStart(2, '0') +
-  (showSeconds ? ':' + time.second.toString().padStart(2, '0') : '');
+  new Intl.DateTimeFormat(locale, {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: showSeconds ? '2-digit' : undefined,
+    hourCycle:
+      hourCycle === undefined ? undefined : hourCycle === 12 ? 'h12' : 'h23',
+    timeZone: 'UTC',
+  }).format(
+    new Date(Date.UTC(2000, 0, 1, time.hour, time.minute, time.second)),
+  );
 
 export type TimePickerProps<TimeType extends TimeValue> =
   BaseTimePickerProps<TimeType> & ExtendedTimePickerProps<TimeType>;
@@ -212,12 +220,19 @@ export const TimePicker = <TimeType extends TimeValue>({
     return getCurrentTimeWithCorrectType;
   };
 
+  const fieldShowsSeconds = state.granularity === 'second';
   const selectedTimeKey = selectedTime === null ? null : timeKey(selectedTime);
   const formatAnnouncement = useRef<() => string>(() => '');
   formatAnnouncement.current = () =>
     selectedTime === null
       ? ''
-      : formatSelectedTime(selectedTime, showSeconds, selectedTimeAriaLabel);
+      : formatSelectedTime(
+          selectedTime,
+          fieldShowsSeconds,
+          selectedTimeAriaLabel,
+          locale,
+          rest.hourCycle,
+        );
   // The text is kept as it was announced, so a later prop change does not
   // announce it again
   const [announcement, setAnnouncement] = useState<{
@@ -324,8 +339,10 @@ export const TimePicker = <TimeType extends TimeValue>({
           {selectedTime !== null
             ? formatSelectedTime(
                 selectedTime,
-                showSeconds,
+                fieldShowsSeconds,
                 selectedTimeAriaLabel,
+                locale,
+                rest.hourCycle,
               )
             : ''}
         </VisuallyHidden>

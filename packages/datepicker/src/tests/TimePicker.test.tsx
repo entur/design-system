@@ -485,6 +485,75 @@ describe('TimePicker', () => {
 });
 
 describe('SimpleTimePicker', () => {
+  test('reads the time in the format of the locale', async () => {
+    const user = userEvent.setup();
+    function TwelveHourConsumer() {
+      const [time, setTime] = React.useState<Time | null>(new Time(20, 0));
+      return (
+        <TimePicker
+          label="Departure"
+          selectedTime={time}
+          onChange={setTime}
+          locale="en-US"
+          forcedReturnType="Time"
+        />
+      );
+    }
+    render(<TwelveHourConsumer />);
+    const hour = screen.getByRole('spinbutton', { name: 'hour, Departure' });
+
+    expect(hour).toHaveAccessibleDescription(/valgt tid: 08:00\sPM/);
+
+    await user.click(
+      screen.getByRole('button', { name: 'Legg til 30 minutter' }),
+    );
+
+    expect(hour).toHaveAccessibleDescription(/valgt tid: 08:30\sPM/);
+  });
+
+  test.each([
+    ['en-US', 24, '20:00'],
+    ['en-GB', 12, '08:00\\spm'],
+  ] as const)(
+    'reads the time with the hour cycle of the field (%s, hourCycle %s)',
+    (locale, hourCycle, expected) => {
+      render(
+        <TimePicker
+          label="Departure"
+          selectedTime={new Time(20, 0)}
+          onChange={() => undefined}
+          locale={locale}
+          hourCycle={hourCycle}
+        />,
+      );
+
+      expect(
+        screen.getByRole('spinbutton', { name: /^hour/ }),
+      ).toHaveAccessibleDescription(new RegExp(`valgt tid: ${expected}`));
+      expect(screen.getAllByRole('spinbutton')).toHaveLength(
+        hourCycle === 12 ? 3 : 2,
+      );
+    },
+  );
+
+  test('reads the seconds when the field shows them', () => {
+    render(
+      <TimePicker
+        label="Departure"
+        selectedTime={new Time(10, 0, 15)}
+        onChange={() => undefined}
+        locale="en-GB"
+        granularity="second"
+      />,
+    );
+
+    expect(
+      screen.getByRole('spinbutton', { name: 'second, Departure' }),
+    ).toHaveAccessibleDescription(
+      expect.stringContaining('valgt tid: 10:00:15'),
+    );
+  });
+
   test('handles all allowed string inputs', async () => {
     const user = userEvent.setup();
     const spy = jest.fn();
