@@ -133,17 +133,9 @@
   &__icon {
     display: inline-block;
     flex: 0 0 1em;
-    font-size: 1.2rem; // Required since the icons are a tiny bit too small
+    font-size: 1lh;
     margin-right: 0.5em;
     margin-top: 0;
-
-    .eds-alert-box--banner &,
-    .eds-alert-box--toast & {
-      @include breakpoint.for-desktop {
-        font-size: t.$space-extra-large; // standalone icon size
-        margin-top: -(t.$space-extra-small2);
-      }
-    }
   }
 
   &__title {
