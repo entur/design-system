@@ -1,0 +1,66 @@
+== 19. Components should keep working inside a shadow root
+
+Date: 2026-12-15
+
+Applies to: every package in `packages/`, first the B2B app template in `packages/layout/src/beta/templates/`
+
+Amends: xref:0013-b2b-app-template-uniformen-first.adoc[ADR 13]
+
+Revisit when: no app renders our components in a shadow root any more, or apps can keep two versions of our styles apart without one.
+
+== Status
+Accepted
+
+== Context
+Some apps render their UI and our stylesheets inside a shadow root, so their
+styles stay apart from those of micro frontends they host on the same page.
+The tokens are declared in the document and inherited into the root.
+
+CSS inside a shadow root cannot match elements outside it. The B2B app
+template collapsed its sidebar with `:root[data-uniformen-sidebar='collapsed']`,
+as ADR 13 decided, so inside a shadow root the sidebar never collapsed.
+Dropdown needed shadow DOM fixes earlier too, in PR 298 and PR 446.
+
+== Decision
+As a principle, components should keep working when an app renders them and
+their styles inside a shadow root:
+
+* Read state from the component's own element or an ancestor, not from
+  `<html>` alone. An app in a shadow root can then set it on an element inside
+  the root, as it already does with `data-color-mode`.
+* Find elements through `getRootNode()` rather than `document` alone.
+* Keep portals inside the root.
+
+This is a guideline for new and changed code, not a guarantee for every
+component. We fix gaps when an app reports them.
+
+For the B2B app template, the collapsed state is read from
+`data-uniformen-sidebar` on any ancestor of the sidebar, not only on `<html>`.
+Uniformen still sets it on `<html>`, so apps in the normal document change
+nothing. An app in a shadow root sets it on `Template.B2BApp` or an element
+above it inside the root, and keeps it in step with Uniformen's
+`uniformen:sidebar` event. The attribute is a consumer `data-*` attribute and
+part of the public interface (xref:0005-public-interface.adoc[ADR 5]).
+
+== Consequences
+=== Positive
+* Apps in a shadow root no longer need to rewrite our selectors.
+* Apps in the normal document keep the server-rendered state from ADR 13.
+* The selector is at the same specificity as before.
+
+=== Negative
+* In a shadow root, the collapsed state follows the app's own copy, so it is
+  right before scripts run only if the app renders it on the server.
+* `aria-labelledby` and `for` cannot point across the shadow boundary. A label
+  outside the root can never name a field inside it.
+* Nested shadow roots are not covered.
+
+== Alternatives
+* *A controlled `collapsed` prop on `Template.B2BApp`*, as ADR 13 left open:
+  a typed API, but more to design and test than the case needs. It can still
+  be added later without breaking the attribute.
+* *The template copies the attribute from `<html>` itself*: no setup for apps,
+  but it needs a `MutationObserver` in the template, and the state still only
+  applies after scripts run.
+* *A guarantee for every component*: would need an audit of all packages and
+  a shadow-root test for each, before any app has asked for more.
