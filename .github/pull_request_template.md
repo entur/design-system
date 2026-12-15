@@ -15,6 +15,7 @@
 
 <!-- Hvem blir påvirket, hva endrer seg, og hva må de gjøre? Ta med synlige endringer selv om ingen kode må endres, og det brukere av linje.entur.no ser. -->
 <!-- Breaking change: hva brytes, og hvordan migrerer man? Visuell endring: skriv om den er breaking eller ikke, og hvorfor. Se doc/adr/0005-public-interface.adoc -->
+<!-- Endret token i semantic.json: list alle komponentene som bruker den, med kontrast før og etter, og skriv at design har bekreftet endringen (doc/adr/0010-semantic-token-changes.adoc). Kjente kontrastbrudd design har valgt: list dem med Jira-saken (doc/adr/0009-contrast-failures-chosen-by-design.adoc). -->
 <!-- Eksempel uten handling: Nye tokens for kantlinjer er tilgjengelige. Ingen komponenter bruker dem ennå, så konsumentene trenger ikke gjøre noe. -->
 <!-- Eksempel med handling: Den nye fokusfargen har lavere kontrast mot egne mørke bakgrunner. Overstyrer appen bakgrunnen på feltet, sjekk tastaturfokus og juster overstyringen. -->
 

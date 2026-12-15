@@ -1,0 +1,47 @@
+== 10. A semantic token change lists every component it reaches
+
+Date: 2026-12-08
+
+Applies to: `packages/tokens/src/semantic.json`, and token syncs from the design files that change it
+
+Revisit when: a tool lists the components and contrast pairs a token reaches, so the list no longer has to be made by hand.
+
+== Status
+Accepted
+
+== Context
+Component tokens point to semantic tokens, and one semantic token is shared by
+many components. A token sync for one component can bring in a changed semantic
+token, and with it changes to components nobody asked to change. In one fix for
+the dropdown list, a semantic hover fill also changed tags, badges, the calendar
+and the light mode shadow of cards. Nobody saw that until the sync was in the
+branch, and design had not meant all of it.
+
+== Decision
+*A semantic token change can ship in the same pull request as the component
+change that needs it*, when the pull request has:
+
+* a list of every component that uses the token, in every mode, with the
+  contrast before and after for each colour pair the token is part of
+* a confirmation from design that the change is meant for all of them
+
+Without the confirmation, the component that needs the new colour gets its own
+component token instead, and the semantic token stays as it is. New contrast
+failures the change brings are handled by
+xref:0009-contrast-failures-chosen-by-design.adoc[ADR 9].
+
+== Consequences
+=== Positive
+* Changes to shared tokens are a visible decision, made by design for every
+  component they reach.
+* A fix does not wait for a separate pull request.
+
+=== Negative
+* Making the list by hand takes time, and a pair can be missed.
+* A pull request can stall while it waits for design to confirm.
+
+== Alternatives
+* *Always a separate pull request for semantic tokens*: the clearest history,
+  but slower, and the component fix cannot ship without it.
+* *Sync whatever the design files hold*: fast, but shared changes slip in
+  without anyone deciding them.

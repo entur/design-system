@@ -124,9 +124,9 @@
           },
           {
             "name": "Fill/Boolean/False/Dark",
-            "value": "#e5e5e959",
-            "var": "Transparent/Ebony-Alpha35",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "value": "#ffffff99",
+            "var": "White/Alpha-60",
+            "rootAlias": "White/Alpha-60"
           },
           {
             "name": "Fill/Boolean/False/Light",
@@ -358,9 +358,9 @@
           },
           {
             "name": "Fill/Selected/Hover/Dark",
-            "value": "#e5e5e959",
-            "var": "Transparent/Ebony-Alpha35",
-            "rootAlias": "Transparent/Ebony-Alpha35"
+            "value": "#ffffff33",
+            "var": "White/Alpha-20",
+            "rootAlias": "White/Alpha-20"
           },
           {
             "name": "Fill/Selected/Hover/DarkTint",

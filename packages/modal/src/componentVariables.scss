@@ -24,12 +24,12 @@
   --components-modal-drawer-contrast-text: #{$text-lightalt};
   --components-modal-drawer-standard-background: #{$fill-background-overlay-solid};
   --components-modal-drawer-standard-text: #{$text-lightalt};
-  --components-modal-modal-contrast-border: #{$stroke-colorless};
-  --components-modal-modal-contrast-fill: #{$fill-background-overlay-solidalt};
+  --components-modal-modal-contrast-border: #{$stroke-darkalt};
+  --components-modal-modal-contrast-fill: #{$fill-background-contrast-dark};
   --components-modal-modal-contrast-icon: #{$text-lightalt};
   --components-modal-modal-contrast-text: #{$text-lightalt};
-  --components-modal-modal-standard-border: #{$stroke-colorless};
-  --components-modal-modal-standard-fill: #{$fill-background-overlay-solidalt};
+  --components-modal-modal-standard-border: #{$stroke-darkalt};
+  --components-modal-modal-standard-fill: #{$fill-background-contrast-dark};
   --components-modal-modal-standard-icon: #{$text-lightalt};
   --components-modal-modal-standard-text: #{$text-lightalt};
 }
