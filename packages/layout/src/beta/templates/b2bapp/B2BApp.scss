@@ -70,14 +70,15 @@ $sidebar-width: var(--eds-sidebar-width, 20rem);
   }
 
   // State selectors sit in :where(), so they stay at the specificity of one class
-  // and a consumer class can override them
-  :where(:root[data-uniformen-sidebar='collapsed']) & {
+  // and a consumer class can override them. They match the attribute on any ancestor,
+  // so an app in a shadow root, which cannot see <html>, can set it inside the root
+  :where([data-uniformen-sidebar='collapsed']) & {
     width: var(--eds-b2bapp-sidebar-collapsed-width);
     transition-duration: $close-duration;
   }
 
   // Widens the hover area of the collapsed strip to 1rem without changing how it looks
-  :where(:root[data-uniformen-sidebar='collapsed']) &::after {
+  :where([data-uniformen-sidebar='collapsed']) &::after {
     content: '';
     position: absolute;
     inset-block: 0;
@@ -112,7 +113,7 @@ $sidebar-width: var(--eds-sidebar-width, 20rem);
     transition: opacity ease-in $open-duration;
   }
 
-  :where(:root[data-uniformen-sidebar='collapsed']) & {
+  :where([data-uniformen-sidebar='collapsed']) & {
     // Above the app's sticky elements, but under Uniformen's bar (popover level) and its shadow
     z-index: t.$z-indexes-popover - 1;
     width: var(--eds-b2bapp-sidebar-collapsed-width);
@@ -129,7 +130,7 @@ $sidebar-width: var(--eds-sidebar-width, 20rem);
   // Also stays open while focus is inside, such as in a dropdown the user is typing in
   // and while a dialog opened from it is open, so focus can return to its trigger
   :where(
-      :root[data-uniformen-sidebar='collapsed']
+      [data-uniformen-sidebar='collapsed']
         .eds-layout-template-b2bapp__sidebar:is(:hover, :focus-within, .eds-layout-template-b2bapp__sidebar--peek-held):not(
           .eds-layout-template-b2bapp__sidebar--peek-dismissed
         )
