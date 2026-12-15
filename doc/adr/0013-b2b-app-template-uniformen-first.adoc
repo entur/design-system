@@ -6,6 +6,8 @@ Applies to: the B2B app template in `packages/layout/src/beta/templates/`
 
 Amends: xref:0012-new-b2b-app-template.adoc[ADR 12]
 
+Amended by: xref:0019-components-work-in-a-shadow-root.adoc[ADR 19]
+
 Revisit when: a team needs the template in an app that cannot use Uniformen, for example a single-page app without a backend that can fetch the header.
 
 == Status
