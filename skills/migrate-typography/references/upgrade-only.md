@@ -56,13 +56,30 @@ node -p "require('react-scripts/package.json').version"
 
 Run the last two in each folder the first one finds. They read the installed copy, and fail when the package isn't installed there. Don't use `npx jest --version`: it prints npm's version, or a cached Jest the project doesn't have. `react-scripts` (Create React App) bundles its own Jest, version 27 in `react-scripts` 5, which can't read `exports`. Tell the user if Jest must be upgraded, since that is a separate piece of work.
 
-**Done when:** both tools read `exports`, or the user knows what must change first.
+**CSS layers:** 4.x puts the typography CSS in a cascade layer named `eds`, where 3.x used `core` and `components`. This only matters when the target is 4.x. Look for layer order lines:
+
+```bash
+grep -rnE "@layer[^;{]*[,;]" --include='*.css' --include='*.scss' --include='*.less' --exclude-dir={node_modules,dist,build,.next,.output,coverage} .
+```
+
+- **An order line that names `core` or `components` but not `eds`:** add `eds` to it, after the resets and base styles and before the components and utilities, for example `@layer theme, core, eds, components, utilities, app;`. Without it, the browser puts `eds` above every layer, and the typography reset beats the app's layered CSS, Tailwind utilities included. Nothing fails, so don't skip this.
+- **A host or a micro frontend** (module federation, single-spa, scripts or styles loaded from other apps): 3.x and 4.x CSS on the same page break each other's components, depending on which loads first. Ask the user whether every app on the page moves to 4.x together. If not, the host must declare `@layer core, eds, components;` as its first CSS statement until they do.
+
+**Done when:** both tools read `exports`, the layer order names `eds` (or the target is 3.x), or the user knows what must change first.
 
 ## 3. Upgrade the packages
 
 Upgrade `@entur/typography` to 3.3 or later. Upgrade every other `@entur/*` package in the project in the same command, to the latest version within its current major (on 0.x, within its current minor, since a 0.x minor can break). In a monorepo, update every `package.json` that lists them, also where versions are pinned exactly. The other packages depend on `@entur/typography`, so mixing versions can install two copies.
 
 Stop and ask the user if a package other than `@entur/typography` would need a new major to work with it. In particular, if the project is not on React 18 yet, the `migrate-react-18` skill comes first.
+
+**On 4.x, check libraries outside `@entur/*`.** An internal library that lists `@entur/typography` as a peer dependency and imports old components from the main entry breaks on 4.x: the build fails on `Heading1` or `Paragraph`, and `Label`, `Link` and the lists quietly become the new ones. A peer range such as `>=1.5.0` gives no warning, and Yarn and pnpm only warn on `^3`. List the installed libraries that import the main entry:
+
+```bash
+grep -rlE "(from ?|require\()['\"]@entur/typography['\"]" node_modules --include='*.js' --include='*.mjs' --include='*.cjs' 2>/dev/null | grep -v "node_modules/@entur/" | sort -u
+```
+
+Each hit that also uses an old name (the `OLD` list from step 1, or `Label`, `Link` and the lists in a library built for 3.x) needs a newer version of the library that imports `@entur/typography/legacy`. If there is none, stop and tell the user: the project stays on 3.3 until the library is released. With Yarn Plug'n'Play there is no `node_modules`, so read the libraries' versions and changelogs instead.
 
 **Done when:** the packages are upgraded and the project installs.
 
@@ -123,14 +140,16 @@ A warning on `/legacy` stops new code from using the old components, and shows h
 
 The message must say where the new typography is: `@entur/typography/beta` on 3.x, `@entur/typography` on 4.x.
 
-**ESLint** (flat config, `eslint.config.*`; the message is for 3.x):
+On 3.x, use the message `Old typography. In new code, use Heading, Text and the other components from @entur/typography/beta.` On 4.x, use the one in the samples below. The full migration changes a 3.x message when the project moves to 4.x.
+
+**ESLint** (flat config, `eslint.config.*`, with the 4.x message):
 
 ```js
 rules: {
   'no-restricted-imports': ['warn', {
     paths: [{
       name: '@entur/typography/legacy',
-      message: 'Old typography. In new code, use Heading, Text and the other components from @entur/typography/beta.',
+      message: 'Old typography. In new code, use Heading, Text and the other components from @entur/typography.',
     }],
   }],
 },
@@ -147,7 +166,7 @@ rules: {
   "level": "warn",
   "options": {
     "paths": {
-      "@entur/typography/legacy": "Old typography. In new code, use Heading, Text and the other components from @entur/typography/beta."
+      "@entur/typography/legacy": "Old typography. In new code, use Heading, Text and the other components from @entur/typography."
     }
   }
 }
