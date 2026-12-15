@@ -384,6 +384,22 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     toPath: '/komponenter/navigasjon/footer/beta',
   });
 
+  // The B2B patterns moved under the B2B app pattern.
+  createRedirect({
+    fromPath: '/monster/monster/portal-sidebar-b2b',
+    toPath: '/monster/monster/b2b-app/sidebar-b2b',
+  });
+
+  createRedirect({
+    fromPath: '/monster/monster/topbar-b2b/beta',
+    toPath: '/monster/monster/b2b-app/topbar-b2b',
+  });
+
+  createRedirect({
+    fromPath: '/monster/monster/navbar-b2b/beta',
+    toPath: '/monster/monster/b2b-app/topbar-b2b',
+  });
+
   await createDocumentationPagesFromSanity(graphql, actions, reporter);
 };
 
