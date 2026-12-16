@@ -38,7 +38,7 @@ yarn lint:fix                 # Auto-fix lint issues
 - Keep regression tests for fixed bugs, even when they assert classes.
 - Mark a reproduced component bug with `test.failing` and a comment linking its Jira issue, so CI reports when the bug is fixed. Never classify a jsdom limitation as a component bug.
 
-Browser tests (Playwright, in Chromium, Firefox and WebKit) live in `tests/browser/` with a `.browser.ts` suffix so Jest does not collect them. They cover only what jsdom cannot: native dialog focus trapping and restoration, skip-link focus transfer and `inert`. Do not mock native dialog or `inert` behavior. The fixture consumes built packages, so run `yarn build:packages` first. Install the browsers once with `yarn playwright install chromium firefox webkit`.
+Browser tests (Playwright, in Chromium, Firefox and WebKit) live in `tests/browser/` with a `.browser.ts` suffix so Jest does not collect them. They cover only what jsdom cannot: native dialog focus trapping and restoration, skip-link focus transfer, `inert`, and the B2B app template inside a shadow root. Do not mock native dialog or `inert` behavior. The fixture consumes built packages, so run `yarn build:packages` first. Install the browsers once with `yarn playwright install chromium firefox webkit`.
 
 ## Architecture
 
@@ -93,6 +93,7 @@ package.json
 - **Skill links:** Skill files link to each other with relative paths only, never to a branch on GitHub or to `llms-full.txt`. After a merge that changes `skills/`, move the `entur-linje` pin in entur/ai ([ADR 4](doc/adr/0004-skills-pinned-plugin.adoc))
 - **Beta graduation:** A graduating component moves out of `src/beta/` into the main entry, and `/beta` keeps it as a `@deprecated` re-export until the next major ([ADR 6](doc/adr/0006-beta-graduation.adoc))
 - **Legacy typography:** Our packages and apps import the old typography components from `@entur/typography/legacy`, never from the main entry ([ADR 7](doc/adr/0007-legacy-typography-entry.adoc))
+- **Shadow DOM:** Components should keep working when an app renders them and their styles inside a shadow root. Read state from the component's own element or an ancestor, not from `<html>` alone, find elements through `getRootNode()`, and keep portals inside the root ([ADR 19](doc/adr/0019-components-work-in-a-shadow-root.adoc))
 - **No 0.x versions:** Packages are published from 1.0.0. Put unstable components in the `/beta` entry instead of a 0.x version ([ADR 17](doc/adr/0017-no-zero-major.adoc))
 - **Prop unions stay inline:** Write literal unions directly in the props type. `react-docgen-typescript` does not expand named aliases, so the props table on the docs site would show the alias name instead of the values. Derive the alias from the props type afterwards: `type TagVariant = NonNullable<TagOwnProps['variant']>`
 
@@ -211,7 +212,7 @@ Branch naming: start with Jira issue ID, e.g. `ETU-38373-branch-name`.
 
 The changelogs follow [Entur's changelog guidelines](https://entur.github.io/api-guidelines/changelogs.html) for installed interfaces. What that means here:
 
-- **What is breaking is decided in [ADR 5](doc/adr/0005-public-interface.adoc).** Changing the public interface (exports, props, tokens, stylesheet entries, consumer `data-*` attributes, specificity and layers, prerequisites) is breaking. Changing `eds-*` classes or DOM structure is not, but the body names what moved. A visual change that can lower contrast, shift layout or change meaning gets a verdict in the PR.
+- **What is breaking is decided in [ADR 5](doc/adr/0005-public-interface.adoc).** Changing the public interface (exports, props, tokens, CSS variables listed in the docs, stylesheet entries, consumer `data-*` attributes, specificity and layers, prerequisites) is breaking. A public CSS variable is only read, with its default as fallback, never set by the component ([ADR 16](doc/adr/0016-documented-css-variables-are-public.adoc)). Changing `eds-*` classes or DOM structure is not, but the body names what moved. A visual change that can lower contrast, shift layout or change meaning gets a verdict in the PR.
 - **Consumer-relevant is wider than breaking.** Class names, DOM structure, how a component looks (colour, size, spacing, radius) and accessibility behaviour (focus, keyboard, ARIA, what a screen reader announces) all go in the changelog. Tests, refactors, stories and the docs site do not; they use `test`, `refactor` or `chore`.
 - **Be specific.** Name the component and the exact prop, class, token or value. Write the old behaviour in past tense and the new in present tense: "The field was cleared on blur. It now keeps its value." No "some", "might", "improved" or "updated styling".
 - **A `BREAKING CHANGE` footer says what breaks, what to do, and what replaces it**, so a consumer can act without asking. "Structural changes might be breaking" tells them nothing. One footer per change. Link the migration skill or migration guide when there is one, and when the change was deprecated earlier, say in which version. commitlint warns about vague words such as "might" and "some".

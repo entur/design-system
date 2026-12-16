@@ -3,6 +3,33 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [5.3.0](https://github.com/entur/design-system/compare/@entur/layout@5.2.0...@entur/layout@5.3.0) (2026-12-15)
+
+### Features (beta)
+
+- **layout/beta/b2b app template:** let apps in a shadow root collapse the sidebar ([ab21ff4](https://github.com/entur/design-system/commit/ab21ff4dc84975352c5f1a54badab49e16767c99)) ([#616](https://github.com/entur/design-system/pull/616))
+
+  Template.B2BApp now reads data-uniformen-sidebar from any ancestor of the
+  sidebar, not only from <html>. An app that renders the template in a shadow
+  root sets data-uniformen-sidebar on Template.B2BApp, or an element above it
+  inside the root, and updates it on Uniformen's uniformen:sidebar event.
+  Apps in the normal document need no changes. The specificity is unchanged.
+
+# [5.2.0](https://github.com/entur/design-system/compare/@entur/layout@5.1.4...@entur/layout@5.2.0) (2026-12-15)
+
+### Features (beta)
+
+- **layout/beta/b2b app template:** add Template.B2BApp for apps with Uniformen's top bar ([5405a4f](https://github.com/entur/design-system/commit/5405a4f3106c716a6bfd57360777eca4accb1bee)) ([#598](https://github.com/entur/design-system/pull/598))
+
+  Template.B2BApp from @entur/layout/beta places a sidebar and the main
+  content under Uniformen's top bar. The sidebar collapses and expands with
+  Uniformen's sidebar button, and peeks out on hover while collapsed.
+  Put the dataset picker in Sidebar.Data and the footer in Sidebar.Footer.
+  Give the sidebar contrast with <Contrast as={Template.B2BApp.Sidebar}>.
+  Main scrolls, not the window, so scroll Main to the top on navigation.
+  Adjust the layout with --eds-viewport-height, --eds-sidebar-width and
+  --eds-b2bapp-main-padding.
+
 ## [5.1.4](https://github.com/entur/design-system/compare/@entur/layout@5.1.3...@entur/layout@5.1.4) (2026-12-11)
 
 ### Entur Dependency Updates

@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.1.6](https://github.com/entur/design-system/compare/@entur/tooltip@6.1.5...@entur/tooltip@6.1.6) (2026-12-15)
+
+### Entur Dependency Updates
+
+- **@entur/layout:** `^5.2.0` → `^5.3.0` ([changelog](https://github.com/entur/design-system/blob/main/packages/layout/CHANGELOG.md#530-2026-12-15))
+
+## [6.1.5](https://github.com/entur/design-system/compare/@entur/tooltip@6.1.4...@entur/tooltip@6.1.5) (2026-12-15)
+
+### Entur Dependency Updates
+
+- **@entur/layout:** `^5.1.4` → `^5.2.0` ([changelog](https://github.com/entur/design-system/blob/main/packages/layout/CHANGELOG.md#520-2026-12-15))
+
 ## [6.1.4](https://github.com/entur/design-system/compare/@entur/tooltip@6.1.3...@entur/tooltip@6.1.4) (2026-12-11)
 
 ### Entur Dependency Updates

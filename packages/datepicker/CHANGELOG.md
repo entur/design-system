@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [12.3.6](https://github.com/entur/design-system/compare/@entur/datepicker@12.3.5...@entur/datepicker@12.3.6) (2026-12-15)
+
+### Entur Dependency Updates
+
+- **@entur/form:** `^10.3.5` → `^10.3.6` ([changelog](https://github.com/entur/design-system/blob/main/packages/form/CHANGELOG.md#1036-2026-12-15))
+- **@entur/modal:** `^2.1.5` → `^2.1.6` ([changelog](https://github.com/entur/design-system/blob/main/packages/modal/CHANGELOG.md#216-2026-12-15))
+- **@entur/tooltip:** `^6.1.5` → `^6.1.6` ([changelog](https://github.com/entur/design-system/blob/main/packages/tooltip/CHANGELOG.md#616-2026-12-15))
+
+## [12.3.5](https://github.com/entur/design-system/compare/@entur/datepicker@12.3.4...@entur/datepicker@12.3.5) (2026-12-15)
+
+### Entur Dependency Updates
+
+- **@entur/form:** `^10.3.4` → `^10.3.5` ([changelog](https://github.com/entur/design-system/blob/main/packages/form/CHANGELOG.md#1035-2026-12-15))
+- **@entur/modal:** `^2.1.4` → `^2.1.5` ([changelog](https://github.com/entur/design-system/blob/main/packages/modal/CHANGELOG.md#215-2026-12-15))
+- **@entur/tooltip:** `^6.1.4` → `^6.1.5` ([changelog](https://github.com/entur/design-system/blob/main/packages/tooltip/CHANGELOG.md#615-2026-12-15))
+
 ## [12.3.4](https://github.com/entur/design-system/compare/@entur/datepicker@12.3.3...@entur/datepicker@12.3.4) (2026-12-11)
 
 ### Entur Dependency Updates

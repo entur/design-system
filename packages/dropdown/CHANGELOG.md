@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [9.4.4](https://github.com/entur/design-system/compare/@entur/dropdown@9.4.3...@entur/dropdown@9.4.4) (2026-12-15)
+
+### Entur Dependency Updates
+
+- **@entur/chip:** `^0.14.3` → `^0.14.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/chip/CHANGELOG.md#0144-2026-12-15))
+- **@entur/form:** `^10.3.5` → `^10.3.6` ([changelog](https://github.com/entur/design-system/blob/main/packages/form/CHANGELOG.md#1036-2026-12-15))
+- **@entur/tooltip:** `^6.1.5` → `^6.1.6` ([changelog](https://github.com/entur/design-system/blob/main/packages/tooltip/CHANGELOG.md#616-2026-12-15))
+
+## [9.4.3](https://github.com/entur/design-system/compare/@entur/dropdown@9.4.2...@entur/dropdown@9.4.3) (2026-12-15)
+
+### Entur Dependency Updates
+
+- **@entur/chip:** `^0.14.2` → `^0.14.3` ([changelog](https://github.com/entur/design-system/blob/main/packages/chip/CHANGELOG.md#0143-2026-12-15))
+- **@entur/form:** `^10.3.4` → `^10.3.5` ([changelog](https://github.com/entur/design-system/blob/main/packages/form/CHANGELOG.md#1035-2026-12-15))
+- **@entur/tooltip:** `^6.1.4` → `^6.1.5` ([changelog](https://github.com/entur/design-system/blob/main/packages/tooltip/CHANGELOG.md#615-2026-12-15))
+
 ## [9.4.2](https://github.com/entur/design-system/compare/@entur/dropdown@9.4.1...@entur/dropdown@9.4.2) (2026-12-11)
 
 ### Entur Dependency Updates
