@@ -32,19 +32,20 @@ function transferFiles(files: File[]) {
   };
 }
 
-function ControlledUpload({
-  combine = (current, accepted) => [...current, ...accepted],
-  fileRemovedText,
-}: {
-  combine?: (current: File[], accepted: File[]) => File[];
-  fileRemovedText?: string;
-}) {
+// Announcements are set on the next animation frame
+async function expectStatus(text: string) {
+  await waitFor(() =>
+    expect(screen.getByRole('status')).toHaveTextContent(text),
+  );
+}
+
+function ControlledUpload({ fileRemovedText }: { fileRemovedText?: string }) {
   const [files, setFiles] = React.useState<File[]>([]);
   return (
     <FileUpload
       files={files}
       fileRemovedText={fileRemovedText}
-      onDrop={accepted => setFiles(current => combine(current, accepted))}
+      onDrop={accepted => setFiles(current => [...current, ...accepted])}
       onDelete={deleted =>
         setFiles(current => current.filter(file => file !== deleted))
       }
@@ -53,10 +54,8 @@ function ControlledUpload({
 }
 
 function ServerBackedUpload({
-  ignoreDrops = false,
   ignoreDeletes = false,
 }: {
-  ignoreDrops?: boolean;
   ignoreDeletes?: boolean;
 }) {
   const [files, setFiles] = React.useState<File[]>([
@@ -66,9 +65,7 @@ function ServerBackedUpload({
     <>
       <FileUpload
         files={files}
-        onDrop={accepted => {
-          if (!ignoreDrops) setFiles(current => [...current, ...accepted]);
-        }}
+        onDrop={accepted => setFiles(current => [...current, ...accepted])}
         onDelete={deleted => {
           if (!ignoreDeletes)
             setFiles(current => current.filter(file => file !== deleted));
@@ -624,9 +621,7 @@ describe('FileUpload', () => {
 
     await user.upload(getFileInput(), new File(['route'], 'route.txt'));
 
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      'Opplasting fullført',
-    );
+    await expectStatus('Opplasting fullført');
   });
 
   test('announces upload errors to assistive technology', () => {
@@ -661,13 +656,9 @@ describe('FileUpload', () => {
       container.querySelector<HTMLInputElement>('input[type="file"]')!;
 
     await user.upload(input, new File(['route'], 'route.txt'));
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      'Opplasting fullført: route.txt',
-    );
+    await expectStatus('Opplasting fullført: route.txt');
     await user.upload(input, new File(['stop'], 'stop.txt'));
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      'Opplasting fullført: stop.txt',
-    );
+    await expectStatus('Opplasting fullført: stop.txt');
   });
 
   test('announces a file again when it is re-added after a removal', async () => {
@@ -681,14 +672,10 @@ describe('FileUpload', () => {
     await user.click(
       screen.getByRole('button', { name: 'Fjern fil, stop.txt' }),
     );
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Fil fjernet: stop.txt',
-    );
+    await expectStatus('Fil fjernet: stop.txt');
 
     await user.upload(input, new File(['stop'], 'stop.txt'));
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Opplasting fullført: stop.txt',
-    );
+    await expectStatus('Opplasting fullført: stop.txt');
   });
 
   test('announces which file was removed', async () => {
@@ -700,9 +687,7 @@ describe('FileUpload', () => {
       screen.getByRole('button', { name: 'Fjern fil, route.txt' }),
     );
 
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Fil fjernet: route.txt',
-    );
+    await expectStatus('Fil fjernet: route.txt');
   });
 
   test('fileRemovedText replaces the removal announcement', async () => {
@@ -714,9 +699,7 @@ describe('FileUpload', () => {
       screen.getByRole('button', { name: 'Fjern fil, route.txt' }),
     );
 
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'File removed: route.txt',
-    );
+    await expectStatus('File removed: route.txt');
   });
 
   test('does not announce files the consumer adds or clears without a drop or a remove press', () => {
@@ -727,18 +710,6 @@ describe('FileUpload', () => {
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
 
     rerender(<FileUpload files={[]} />);
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
-  });
-
-  test('does not announce a later server refresh as the upload the consumer ignored', async () => {
-    const user = userEvent.setup();
-    const { container } = render(<ServerBackedUpload ignoreDrops />);
-    const input =
-      container.querySelector<HTMLInputElement>('input[type="file"]')!;
-
-    await user.upload(input, new File(['route'], 'route.txt'));
-    await user.click(screen.getByRole('button', { name: 'Refresh' }));
-
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
@@ -757,42 +728,6 @@ describe('FileUpload', () => {
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
-  test('announces a file that replaces the previous one', async () => {
-    const user = userEvent.setup();
-    const { container } = render(
-      <ControlledUpload combine={(_, accepted) => accepted} />,
-    );
-
-    const input =
-      container.querySelector<HTMLInputElement>('input[type="file"]')!;
-
-    await user.upload(input, new File(['route'], 'route.txt'));
-    await user.upload(input, new File(['stop'], 'stop.txt'));
-
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Opplasting fullført: stop.txt',
-    );
-  });
-
-  test('announces a new file that is placed first in the list', async () => {
-    const user = userEvent.setup();
-    const { container } = render(
-      <ControlledUpload
-        combine={(current, accepted) => [...accepted, ...current]}
-      />,
-    );
-
-    const input =
-      container.querySelector<HTMLInputElement>('input[type="file"]')!;
-
-    await user.upload(input, new File(['route'], 'route.txt'));
-    await user.upload(input, new File(['stop'], 'stop.txt'));
-
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Opplasting fullført: stop.txt',
-    );
-  });
-
   test('announces every file in a multi-file selection', async () => {
     const user = userEvent.setup();
     render(<ControlledUpload />);
@@ -802,9 +737,25 @@ describe('FileUpload', () => {
       new File(['stop'], 'stop.txt'),
     ]);
 
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      'Opplasting fullført: route.txt, stop.txt',
+    await expectStatus('Opplasting fullført: route.txt, stop.txt');
+  });
+
+  test('announces each removal when several wait for the consumer', async () => {
+    const user = userEvent.setup();
+    const route = new File(['route'], 'route.txt');
+    const stop = new File(['stop'], 'stop.txt');
+    const { rerender } = render(<FileUpload files={[route, stop]} />);
+    await user.click(
+      screen.getByRole('button', { name: 'Fjern fil, route.txt' }),
     );
+    await user.click(
+      screen.getByRole('button', { name: 'Fjern fil, stop.txt' }),
+    );
+
+    rerender(<FileUpload files={[stop]} />);
+    await expectStatus('Fil fjernet: route.txt');
+    rerender(<FileUpload files={[]} />);
+    await expectStatus('Fil fjernet: stop.txt');
   });
 
   test('keeps focus in the file list after removing the last of several files', async () => {

@@ -12,6 +12,7 @@ import _attrAccept from 'attr-accept';
 import classNames from 'classnames';
 
 import { VisuallyHidden } from '@entur/a11y';
+import { getActiveElement } from '@entur/utils';
 import { DeleteIcon, FileIcon } from '@entur/icons';
 import { IconButton } from '@entur/button';
 import { Label } from '@entur/typography/legacy';
@@ -105,11 +106,22 @@ export const FileUpload = ({
     return errors.length > 0 ? errors : null;
   };
 
+  const [announcement, setAnnouncement] = React.useState('');
+  const announce = React.useCallback((text: string) => {
+    // Cleared first, so the same text is announced again
+    setAnnouncement('');
+    requestAnimationFrame(() => setAnnouncement(text));
+  }, []);
+
   const { getRootProps, getInputProps, isDragActive, isDragReject } =
     useDropzone({
       onDrop: (acceptedFiles, fileRejections, event) => {
         if (acceptedFiles.length > 0)
-          pendingAction.current = { type: 'upload', files: acceptedFiles };
+          announce(
+            `${successText}: ${acceptedFiles
+              .map(file => file.name)
+              .join(', ')}`,
+          );
         onDrop?.(acceptedFiles, fileRejections, event);
       },
       validator: validateFile,
@@ -119,66 +131,43 @@ export const FileUpload = ({
   const success = files.length > 0;
 
   const wrapperRef = React.useRef<HTMLDivElement>(null);
-  // Only the files the user dropped or removed are announced, not a form reset or a server refresh
-  const pendingAction = React.useRef<
-    | { type: 'upload'; files: File[] }
-    | { type: 'remove'; file: File; index: number }
-    | null
-  >(null);
-  const previousFiles = React.useRef(files);
-  const [uploadAnnouncement, setUploadAnnouncement] = React.useState('');
+  // Several removals can wait for the consumer at once
+  const pendingRemovals = React.useRef<{ file: File; index: number }[]>([]);
 
   React.useEffect(() => {
-    const previous = previousFiles.current;
-    previousFiles.current = files;
-    const added = files.filter(file => !previous.includes(file));
-    const removed = previous.filter(file => !files.includes(file));
-    // A consumer may update files later, for example after uploading to a server
-    if (added.length === 0 && removed.length === 0) return;
+    // onDelete may confirm or wait for a server, so this waits until the file is gone
+    const removed = pendingRemovals.current.filter(
+      removal => !files.includes(removal.file),
+    );
+    if (removed.length === 0) return;
+    pendingRemovals.current = pendingRemovals.current.filter(removal =>
+      files.includes(removal.file),
+    );
+    announce(
+      `${fileRemovedText}: ${removed
+        .map(removal => removal.file.name)
+        .join(', ')}`,
+    );
 
-    const pending = pendingAction.current;
-    pendingAction.current = null;
-    // Matched on name and size too, since a consumer may add new File objects
-    const uploaded =
-      pending?.type === 'upload'
-        ? added.filter(file =>
-            pending.files.some(
-              dropped =>
-                dropped === file ||
-                (dropped.name === file.name && dropped.size === file.size),
-            ),
-          )
-        : [];
-    const removedByUser =
-      pending?.type === 'remove' && removed.includes(pending.file)
-        ? pending
-        : null;
-    if (uploaded.length > 0) {
-      setUploadAnnouncement(
-        `${successText}: ${uploaded.map(file => file.name).join(', ')}`,
-      );
-    } else if (removedByUser) {
-      setUploadAnnouncement(`${fileRemovedText}: ${removedByUser.file.name}`);
-    } else {
-      // Cleared silently, so the same file name is announced again on the next upload
-      setUploadAnnouncement('');
-    }
-
-    if (!removedByUser) return;
-    const deletedIndex = removedByUser.index;
     // Leaves focus alone when the user has moved it somewhere else
-    if (document.activeElement !== document.body) return;
+    const active = getActiveElement();
+    if (active && active !== document.body) return;
     // The next file's remove button, or the upload trigger when no files are left
     const removeButtons = wrapperRef.current?.querySelectorAll<HTMLElement>(
       '.eds-file-upload__file-list button',
     );
     const nextButton =
-      removeButtons?.[Math.min(deletedIndex, removeButtons.length - 1)];
+      removeButtons?.[
+        Math.min(
+          Math.min(...removed.map(removal => removal.index)),
+          removeButtons.length - 1,
+        )
+      ];
     (
       nextButton ??
       wrapperRef.current?.querySelector<HTMLElement>('.eds-file-upload__input')
     )?.focus();
-  }, [files, successText, fileRemovedText]);
+  }, [files, fileRemovedText, announce]);
 
   return (
     <div className="eds-file-upload__wrapper" style={style} ref={wrapperRef}>
@@ -211,7 +200,7 @@ export const FileUpload = ({
         </span>
       </div>
       {/* Live regions sit outside role="button", whose children are presentational */}
-      <VisuallyHidden role="status">{uploadAnnouncement}</VisuallyHidden>
+      <VisuallyHidden role="status">{announcement}</VisuallyHidden>
       <VisuallyHidden role="alert">
         {errorUpload ? errorText : ''}
       </VisuallyHidden>
@@ -228,7 +217,12 @@ export const FileUpload = ({
             <IconButton
               // Safari does not focus a clicked button, also not with VoiceOver, so focus is recovered either way
               onClick={() => {
-                pendingAction.current = { type: 'remove', file, index };
+                pendingRemovals.current = [
+                  ...pendingRemovals.current.filter(
+                    removal => removal.file !== file,
+                  ),
+                  { file, index },
+                ];
                 onDelete(file);
               }}
               type="button"
