@@ -3,6 +3,7 @@ import {
   buildGroupIdentifies,
   sendScanReport,
   createDryRunClient,
+  SCANNER_DISTINCT_ID,
 } from './posthogClient';
 import type { ScanReport } from '../types';
 
@@ -293,7 +294,7 @@ describe('buildScanEvents', () => {
     const events = buildScanEvents(FIXTURE_REPORT, { scannerVersion: '0.2.0' });
     const scanRun = events.find(e => e.event === 'ds_scan_run')!;
 
-    expect(scanRun.distinctId).toBe('scan-run:test-scan-id');
+    expect(scanRun.distinctId).toBe('scanner:design-system');
     expect(scanRun.properties.total_repos_scanned).toBe(2);
     expect(scanRun.properties.repos_with_usage).toBe(1);
     expect(scanRun.properties.scanner_version).toBe('0.2.0');
@@ -308,7 +309,7 @@ describe('buildScanEvents', () => {
     expect(repoEvents).toHaveLength(2);
   });
 
-  it('ds_repo_scanned distinctId is stable repo:<name> for weekly timelines', () => {
+  it('ds_repo_scanned distinctId is repo:<name>', () => {
     const events = buildScanEvents(FIXTURE_REPORT);
     const repoEvent = events.find(
       e =>
@@ -363,7 +364,7 @@ describe('buildScanEvents', () => {
         e.properties.package_name === '@entur/button',
     )!;
 
-    expect(pkgEvent.distinctId).toBe('repo:entur/my-app:package:@entur/button');
+    expect(pkgEvent.distinctId).toBe('repo:entur/my-app');
     expect(pkgEvent.properties.version).toBe('^4.0.0');
     expect(pkgEvent.properties.resolved_version).toBe('4.0.5');
     expect(pkgEvent.properties.is_dev).toBe(false);
@@ -392,9 +393,7 @@ describe('buildScanEvents', () => {
     const events = buildScanEvents(FIXTURE_REPORT);
     const compEvent = events.find(e => e.event === 'ds_component_used')!;
 
-    expect(compEvent.distinctId).toBe(
-      'repo:entur/my-app:component:@entur/button::PrimaryButton',
-    );
+    expect(compEvent.distinctId).toBe('repo:entur/my-app');
     expect(compEvent.properties.package_name).toBe('@entur/button');
     expect(compEvent.properties.component_name).toBe('PrimaryButton');
     expect(compEvent.properties.instance_count).toBe(7);
@@ -414,9 +413,7 @@ describe('buildScanEvents', () => {
     const events = buildScanEvents(FIXTURE_REPORT);
     const symbolEvent = events.find(e => e.event === 'ds_symbol_used')!;
 
-    expect(symbolEvent.distinctId).toBe(
-      'repo:entur/my-app:symbol:@entur/tokens::colors',
-    );
+    expect(symbolEvent.distinctId).toBe('repo:entur/my-app');
     expect(symbolEvent.properties.package_name).toBe('@entur/tokens');
     expect(symbolEvent.properties.symbol_name).toBe('colors');
     expect(symbolEvent.properties.symbol_type).toBe('token');
@@ -465,9 +462,7 @@ describe('buildScanEvents', () => {
     const semantic = tokenEvents.find(
       e => e.properties.token_name === 'fill-background-tint-light',
     )!;
-    expect(semantic.distinctId).toBe(
-      'repo:entur/my-app:colortoken:fill-background-tint-light',
-    );
+    expect(semantic.distinctId).toBe('repo:entur/my-app');
     expect(semantic.properties.token_layer).toBe('semantic');
     expect(semantic.properties.token_generation).toBe('new');
     expect(semantic.properties.occurrence_count).toBe(9);
@@ -536,9 +531,7 @@ describe('buildScanEvents', () => {
     const events = buildScanEvents(FIXTURE_REPORT);
     const overrideEvent = events.find(e => e.event === 'ds_css_override')!;
 
-    expect(overrideEvent.distinctId).toBe(
-      'repo:entur/my-app:css:src/styles/overrides.scss:12',
-    );
+    expect(overrideEvent.distinctId).toBe('repo:entur/my-app');
     expect(overrideEvent.properties.selector).toBe('.eds-primary-button');
     expect(overrideEvent.properties.file_path).toBe(
       'src/styles/overrides.scss',
@@ -633,7 +626,7 @@ describe('buildGroupIdentifies', () => {
 
     const ids = buildScanEvents(report)
       .filter(e => e.event === 'ds_component_used')
-      .map(e => e.distinctId);
+      .map(e => e.groups?.ds_component);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
@@ -736,6 +729,7 @@ describe('createDryRunClient', () => {
     client.groupIdentify({
       groupType: 'repo',
       groupKey: 'entur/test',
+      distinctId: 'repo:entur/test',
       properties: { name: 'entur/test' },
     });
 
@@ -743,6 +737,35 @@ describe('createDryRunClient', () => {
     const parsed = JSON.parse(lines[0]);
     expect(parsed.type).toBe('groupIdentify');
     expect(parsed.groupType).toBe('repo');
+  });
+});
+
+describe('distinct ids', () => {
+  const allowed = (id: string) =>
+    id === SCANNER_DISTINCT_ID ||
+    FIXTURE_REPORT.repositories.some(r => id === `repo:${r.name}`);
+
+  it('uses only repo:<name> or the scanner id, so no per-item persons are created', () => {
+    const ids = [
+      ...buildScanEvents(FIXTURE_REPORT).map(e => e.distinctId),
+      ...buildGroupIdentifies(FIXTURE_REPORT).map(i => i.distinctId),
+    ];
+    expect(ids.filter(id => !allowed(id))).toEqual([]);
+  });
+
+  it('identifies repo groups as the repo and other groups as the scanner', () => {
+    for (const i of buildGroupIdentifies(FIXTURE_REPORT)) {
+      expect(i.distinctId).toBe(
+        i.groupType === 'repo' ? `repo:${i.groupKey}` : SCANNER_DISTINCT_ID,
+      );
+    }
+  });
+
+  it('keeps the repo group on every repo event', () => {
+    for (const e of buildScanEvents(FIXTURE_REPORT)) {
+      if (e.event === 'ds_scan_run') continue;
+      expect(e.groups?.repo).toBe(e.properties.repo_name);
+    }
   });
 });
 

@@ -444,6 +444,21 @@
         "name": "string | undefined"
       }
     },
+    "feedbackId": {
+      "defaultValue": null,
+      "description": "ID som settes på feedback-teksten, slik at skjemafeltet kan peke på\nden med aria-describedby",
+      "name": "feedbackId",
+      "declarations": [
+        {
+          "fileName": "node_modules/@entur/form/dist/BaseFormControl.d.ts",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "string | undefined"
+      }
+    },
     "labelProps": {
       "defaultValue": null,
       "description": "Ekstra props som sendes til label",

@@ -1,5 +1,5 @@
 import React, { CSSProperties } from 'react';
-import { Heading3, Label, Paragraph } from '@entur/typography';
+import { Heading3, Label, Paragraph } from '@entur/typography/legacy';
 import classNames from 'classnames';
 import { BaseCard } from './BaseCard';
 import { ForwardIcon } from '@entur/icons';
@@ -71,7 +71,7 @@ export const MediaCard = <E extends React.ElementType = typeof defaultElement>({
   const _wrapperProps = whole
     ? { ...wrapperProps, ...rest }
     : { ...wrapperProps };
-  const classList = classNames('eds-base-card, eds-media-card', className, {
+  const classList = classNames('eds-media-card', className, {
     'eds-media-card--horizontal': orientation === 'horizontal',
   });
 

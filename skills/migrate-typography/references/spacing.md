@@ -80,6 +80,8 @@ For each text component, decide which case it is:
 
 2. **Text alone in UI.** In a card, modal, button, table cell or form. Remove `spacing="none"`, since it's the default now. Nothing else to do.
 
+   Margins don't collapse inside a flex or grid container: the old margin was added to the container's `gap`. Text in such a container that had no `spacing="none"` or `margin="none"` now sits closer to its neighbours, so check it like a pair below.
+
 3. **Pairs and small stacks in UI.** A title and a description, a label and a value. If the space came from the old margins, put them in a `Flex` and set the gap there. Use `spacing` on one of them only if a layout component doesn't fit. Menus and link lists count too: a link whose text was a heading got the space between links from the heading's margins. Give the list a gap, and use `Text` for link text that isn't a heading.
 
    ```tsx

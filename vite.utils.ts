@@ -37,8 +37,12 @@ export const DECLARATION_EXCLUDE = [
   'node_modules/**',
 ];
 
-// Beta entries build their own declarations
-export const MAIN_DECLARATION_EXCLUDE = [...DECLARATION_EXCLUDE, 'src/beta/**'];
+// Beta and legacy entries build their own declarations
+export const MAIN_DECLARATION_EXCLUDE = [
+  ...DECLARATION_EXCLUDE,
+  'src/beta/**',
+  'src/legacy/**',
+];
 
 export const STYLES_WITHOUT_BASE_TOKENS = 'styles.no-base-tokens.css';
 

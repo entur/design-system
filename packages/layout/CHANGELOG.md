@@ -3,6 +3,35 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [5.2.0](https://github.com/entur/design-system/compare/@entur/layout@5.1.4...@entur/layout@5.2.0) (2026-12-15)
+
+### Features (beta)
+
+- **layout/beta/b2b app template:** add Template.B2BApp for apps with Uniformen's top bar ([5405a4f](https://github.com/entur/design-system/commit/5405a4f3106c716a6bfd57360777eca4accb1bee)) ([#598](https://github.com/entur/design-system/pull/598))
+
+  Template.B2BApp from @entur/layout/beta places a sidebar and the main
+  content under Uniformen's top bar. The sidebar collapses and expands with
+  Uniformen's sidebar button, and peeks out on hover while collapsed.
+  Put the dataset picker in Sidebar.Data and the footer in Sidebar.Footer.
+  Give the sidebar contrast with <Contrast as={Template.B2BApp.Sidebar}>.
+  Main scrolls, not the window, so scroll Main to the top on navigation.
+  Adjust the layout with --eds-viewport-height, --eds-sidebar-width and
+  --eds-b2bapp-main-padding.
+
+## [5.1.4](https://github.com/entur/design-system/compare/@entur/layout@5.1.3...@entur/layout@5.1.4) (2026-12-11)
+
+### Entur Dependency Updates
+
+- **@entur/typography:** `^3.2.2` → `^3.3.0` ([changelog](https://github.com/entur/design-system/blob/main/packages/typography/CHANGELOG.md#330-2026-12-11))
+
+## [5.1.3](https://github.com/entur/design-system/compare/@entur/layout@5.1.2...@entur/layout@5.1.3) (2026-11-27)
+
+### Bug Fixes
+
+- **layout/media card:** remove the invalid `eds-base-card,` class ([7e7ded3](https://github.com/entur/design-system/commit/7e7ded347ee11172af85a54ed860dbabe1703610)) ([#567](https://github.com/entur/design-system/pull/567))
+
+  MediaCard added the class `eds-base-card,` with a trailing comma. It had no visible effect, since BaseCard already sets `eds-base-card`.
+
 ## [5.1.2](https://github.com/entur/design-system/compare/@entur/layout@5.1.1...@entur/layout@5.1.2) (2026-11-11)
 
 ### Bug Fixes

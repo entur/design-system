@@ -3,6 +3,40 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.5.4](https://github.com/entur/design-system/compare/@entur/menu@7.5.3...@entur/menu@7.5.4) (2026-12-15)
+
+### Entur Dependency Updates
+
+- **@entur/tooltip:** `^6.1.4` → `^6.1.5` ([changelog](https://github.com/entur/design-system/blob/main/packages/tooltip/CHANGELOG.md#615-2026-12-15))
+
+## [7.5.3](https://github.com/entur/design-system/compare/@entur/menu@7.5.2...@entur/menu@7.5.3) (2026-12-11)
+
+### Entur Dependency Updates
+
+- **@entur/button:** `^5.2.3` → `^5.2.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/button/CHANGELOG.md#524-2026-12-11))
+- **@entur/expand:** `^4.1.3` → `^4.1.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/expand/CHANGELOG.md#414-2026-12-11))
+- **@entur/tooltip:** `^6.1.3` → `^6.1.4` ([changelog](https://github.com/entur/design-system/blob/main/packages/tooltip/CHANGELOG.md#614-2026-12-11))
+- **@entur/typography:** `^3.2.2` → `^3.3.0` ([changelog](https://github.com/entur/design-system/blob/main/packages/typography/CHANGELOG.md#330-2026-12-11))
+
+## [7.5.2](https://github.com/entur/design-system/compare/@entur/menu@7.5.1...@entur/menu@7.5.2) (2026-11-27)
+
+### Bug Fixes
+
+- **menu/overflow menu:** close only the menu on Escape inside a modal or drawer ([99a3d9f](https://github.com/entur/design-system/commit/99a3d9f1eb6432130c233263059575c8f40fcd66)) ([#580](https://github.com/entur/design-system/pull/580))
+
+  Escape in an open `OverflowMenu` inside a `Modal` closed both the menu and the modal. Inside a `Drawer`, it closed the drawer. It now closes only the menu, and the next Escape closes the modal or drawer.
+  While open, the menu reacts to Escape wherever focus is, which also covers Safari, where clicking the trigger leaves it unfocused.
+
+## [7.5.1](https://github.com/entur/design-system/compare/@entur/menu@7.5.0...@entur/menu@7.5.1) (2026-11-18)
+
+### Bug Fixes (beta)
+
+- **menu/beta/footer:** give link groups more room and use the medium logo on larger screens ([ea3c991](https://github.com/entur/design-system/commit/ea3c99154fe16500f1e29aa76f44dcfec6bc7546)) ([#572](https://github.com/entur/design-system/pull/572))
+
+  From 800 px, the product logo in Footer.Brand is shown in the medium size.
+  From 1200 px, each link group gets extra space on its left. On smaller widths,
+  the space between stacked rows grows from spacing-3xl to spacing-4xl.
+
 # [7.5.0](https://github.com/entur/design-system/compare/@entur/menu@7.4.1...@entur/menu@7.5.0) (2026-11-11)
 
 ### Bug Fixes

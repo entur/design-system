@@ -1,6 +1,6 @@
 {
   "name": "@entur/datepicker",
-  "version": "12.3.2",
+  "version": "12.3.5",
   "license": "EUPL-1.2",
   "main": "dist/datepicker.cjs",
   "module": "dist/datepicker.mjs",
@@ -34,7 +34,6 @@
     "@entur/modal": "workspace:^",
     "@entur/tokens": "workspace:^",
     "@entur/tooltip": "workspace:^",
-    "@entur/typography": "workspace:^",
     "@entur/utils": "workspace:^",
     "@floating-ui/react-dom": "^2.1.6",
     "@internationalized/date": "^3.11.0",

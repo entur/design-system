@@ -33,7 +33,23 @@
     "mobile in hand",
     "phone",
     "discount",
-    "benefit"
+    "benefit",
+    "reise",
+    "trip"
+  ],
+  "Mobile with content": [
+    "mobil",
+    "telefon",
+    "skjerm",
+    "rabatt",
+    "fordel",
+    "reise",
+    "mobile",
+    "phone",
+    "screen",
+    "discount",
+    "benefit",
+    "trip"
   ],
   "Mobile": [
     "mobil",
@@ -243,11 +259,19 @@
     "tid",
     "venter",
     "forsinkelse",
+    "Rutinerte Rolf",
+    "persona",
+    "pendler",
+    "jobbreise",
+    "far",
     "man",
     "watch",
     "time",
     "waiting",
-    "delay"
+    "delay",
+    "commuter",
+    "commute",
+    "father"
   ],
   "Senior walking with dog": [
     "eldre",
@@ -305,10 +329,21 @@
     "pakke",
     "levering",
     "gods",
+    "Helga Honnør",
+    "persona",
+    "honnør",
+    "eldre",
+    "pensjonist",
+    "bestemor",
+    "gave",
     "woman",
     "package",
     "parcel",
-    "delivery"
+    "delivery",
+    "senior",
+    "pensioner",
+    "grandmother",
+    "gift"
   ],
   "Woman standing by luggage": [
     "kvinne",
@@ -316,11 +351,20 @@
     "koffert",
     "venter",
     "reise",
+    "Fia Ferie",
+    "persona",
+    "ferie",
+    "mor",
+    "nakkepute",
     "woman",
     "luggage",
     "suitcase",
     "waiting",
-    "travel"
+    "travel",
+    "holiday",
+    "vacation",
+    "mother",
+    "neck pillow"
   ],
   "Man standing with backpack": [
     "mann",
@@ -331,6 +375,22 @@
     "backpack",
     "hiking",
     "standing"
+  ],
+  "Customer service": [
+    "kundeservice",
+    "kundesenter",
+    "kvinne",
+    "hodetelefoner",
+    "headset",
+    "datamaskin",
+    "skrivebord",
+    "henvendelse",
+    "customer service",
+    "support",
+    "woman",
+    "headphones",
+    "computer",
+    "desk"
   ],
   "Woman conductor": [
     "konduktør",
@@ -349,12 +409,21 @@
     "løper",
     "koffert",
     "rekker toget",
+    "Konferanse Kari",
+    "persona",
+    "konferanse",
+    "leder",
+    "kollegaer",
+    "team",
     "business trip",
     "work travel",
     "woman",
     "running",
     "luggage",
-    "hurry"
+    "hurry",
+    "conference",
+    "manager",
+    "colleagues"
   ],
   "Group trip with children": [
     "gruppereise",
@@ -363,11 +432,25 @@
     "barn",
     "voksen",
     "reiser sammen",
+    "Leo Lagleder",
+    "persona",
+    "lagleder",
+    "reiseleder",
+    "trener",
+    "fotball",
+    "fotballag",
+    "cup",
+    "far",
     "group trip",
     "group travel",
     "school trip",
     "children",
-    "travelling together"
+    "travelling together",
+    "team leader",
+    "coach",
+    "football",
+    "football team",
+    "father"
   ],
   "Business traveller with suitcase": [
     "forretningsreise",
@@ -535,6 +618,32 @@
     "mus",
     "mouse"
   ],
+  "Snowman": [
+    "snømann",
+    "juletre",
+    "jul",
+    "vinter",
+    "snø",
+    "snowman",
+    "christmas tree",
+    "christmas",
+    "winter",
+    "snow"
+  ],
+  "Polar bear": [
+    "isbjørn",
+    "bjørn",
+    "jul",
+    "vinter",
+    "snø",
+    "snøfnugg",
+    "polar bear",
+    "bear",
+    "christmas",
+    "winter",
+    "snow",
+    "snowflake"
+  ],
   "Clock": [
     "klokke",
     "tid",
@@ -615,13 +724,15 @@
     "alert"
   ],
   "Tap card": [
-    "reisekort",
     "kort",
+    "bankkort",
+    "kredittkort",
     "tæpp",
     "betaling",
     "kontaktløs",
     "tap card",
-    "travel card",
+    "debit card",
+    "credit card",
     "contactless",
     "payment"
   ],
@@ -659,6 +770,18 @@
     "envelope",
     "email",
     "message"
+  ],
+  "Travel card": [
+    "reisekort",
+    "kort",
+    "hånd",
+    "holde",
+    "billett",
+    "travel card",
+    "card",
+    "hand",
+    "holding",
+    "ticket"
   ],
   "Scooter": ["sparkesykkel", "elsparkesykkel", "scooter", "e-scooter"],
   "Train": ["tog", "jernbane", "train", "railway"],

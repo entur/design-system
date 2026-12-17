@@ -2,6 +2,11 @@
 
 Use this when upgrading `@entur/*` packages or fixing deprecation warnings. Each entry has the old API, the replacement, and a before/after code pair.
 
+Two migrations have their own skill, which the user starts because it changes a lot of code. If the user asks for one, tell them to run the command and don't do the migration without it:
+
+- Moving the old typography components to `@entur/typography/legacy` before 4.0, moving to the new typography (`@entur/typography/beta`), or the layout beta spacing scale → `/entur-linje:migrate-typography`
+- Upgrading from `@entur/*` versions that still accept React 16 or 17 → `/entur-linje:migrate-react-18`
+
 ---
 
 ## Deprecated props and components
@@ -266,7 +271,7 @@ Other changes:
 - **`size` is gone.** All rows are 48px.
 - **Dividers between items are gone.**
 - **`badge` and `alert` slots added.** Content that used to be crammed into the item's children now has a home: `badge` takes a node (typically a `StatusBadge`), `alert` renders a dot at the far right, and `alertLabel` sets its screen-reader text (default `"Varsel"`).
-- **Contrast is inherited**, from an `.eds-contrast` ancestor, exactly as before. There is no `contrast` prop.
+- **Contrast is inherited**: wrap the navigation in `<Contrast>` from `@entur/layout`, exactly as before. There is no `contrast` prop.
 
 **Before** — badge stuffed into the label:
 

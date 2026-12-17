@@ -126,6 +126,8 @@ Only `medium` (500) and `bold` (600) are valid. The other values are removed, so
 
 `Heading` without `as` is now an `h2` with `title-2` (before: `h1` with `title-1`). A non-heading `as` without `variant` also gets `title-2`. Where the page title relied on the default, add `as="h1"`.
 
+Without `variant`, the look follows the level: `h1` is `title-1`, `h2` `title-2`, `h3` `subtitle-1`, `h4` `subtitle-2`, `h5` `section-1` and `h6` `section-2`. Use this to look up the old margin of a `Heading` without `variant`.
+
 ## Lists
 
 No API change.
@@ -155,7 +157,7 @@ No API change.
 
 The styles live in `@layer components.primitives`, so unlayered project CSS wins without extra specificity. Overrides that only reset margins can go.
 
-This also goes for global element rules that never targeted typography: `* { margin: 0 }` removes every gap in `TextContainer`, and `a`, `p`, `h1`–`h6`, list and `code` rules restyle the components. Move resets into `@layer core.reset` and element styles into `@layer core.base`, with the layer order declared first in the app's first stylesheet. The recipe and the symptoms are in [the CSS layers guide](https://raw.githubusercontent.com/entur/design-system/main/skills/entur-web-development/references/css-layers.md), section "The beta typography and your global CSS".
+This also goes for global element rules that never targeted typography: `* { margin: 0 }` removes every gap in `TextContainer`, and `a`, `p`, `h1`–`h6`, list and `code` rules restyle the components. Move resets into `@layer core.reset` and element styles into `@layer core.base`, with the layer order declared first in the app's first stylesheet. The recipe and the symptoms are in [the CSS layers guide](../../entur-web-development/references/css-layers.md), section "The beta typography and your global CSS".
 
 Also watch for:
 

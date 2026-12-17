@@ -1,6 +1,6 @@
 import React from 'react';
 import cx from 'classnames';
-import { Paragraph } from '@entur/typography';
+import { Paragraph } from '@entur/typography/legacy';
 import { useRadioGroupContext } from './RadioGroupContext';
 import './Radio.scss';
 
