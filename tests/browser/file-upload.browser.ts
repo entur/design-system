@@ -6,7 +6,7 @@ const textFile = (name: string) => ({
   buffer: Buffer.from(name),
 });
 
-test('announces every upload and returns focus after the last file is removed', async ({
+test('announces every upload and keeps focus when files are removed by click', async ({
   page,
 }) => {
   await page.goto('/file-upload.html');
@@ -18,9 +18,9 @@ test('announces every upload and returns focus after the last file is removed', 
   await input.setInputFiles(textFile('second.txt'));
   await expect(status).toHaveText('Opplasting fullført: second.txt');
 
-  for (const name of ['first.txt', 'second.txt']) {
-    await page.getByRole('button', { name: new RegExp(name) }).focus();
-    await page.keyboard.press('Enter');
-  }
+  // Clicks, since Safari does not focus a clicked button
+  await page.getByRole('button', { name: /first\.txt/ }).click();
+  await expect(page.getByRole('button', { name: /second\.txt/ })).toBeFocused();
+  await page.getByRole('button', { name: /second\.txt/ }).click();
   await expect(page.getByRole('button', { name: /^Attachment/ })).toBeFocused();
 });
