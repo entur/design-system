@@ -1,0 +1,87 @@
+== 18. The typography CSS sits in its own `eds` cascade layer
+
+Date: 2026-12-14
+
+Applies to: the stylesheets of `@entur/typography`, and `@entur/utils/styles/layers`
+
+Amends: xref:0007-legacy-typography-entry.adoc[ADR 7]
+
+Revisit when: `/legacy` is removed, or another package puts its CSS in a cascade layer.
+
+== Status
+Accepted
+
+== Context
+The new typography put its rules in cascade layers with generic names:
+`core.reset`, `core.base` and `components.primitives`. Apps and Tailwind 4
+use the same names, and layers with the same name merge, so their order
+depends on which file loads first. In one app, `weight` on `Text` stopped
+working because the app's own order put `core` above `components`.
+
+The legacy typography has only its reset in a layer. Its classes and its
+`:root` styles are unlayered, so they compete with the app's CSS on
+specificity. A class like `.eds-h1` wins over an element rule like `h1`,
+whichever loads first.
+
+In the latest scan, 79 repos use the legacy typography. At least 4 of them
+use Tailwind 3, whose reset is unlayered, and 6 use Tailwind 4, whose reset
+sits in a layer. The scanner can't see other global element rules in plain
+CSS.
+
+== Decision
+* In 4.0.0 the new typography moves to one layer with our own name, `eds`,
+  with sublayers `eds.reset` (normalize), `eds.base` (fonts) and
+  `eds.components` (`eds-text`, `eds-heading` and the rest).
+* The legacy `*` reset (`box-sizing` and `font-weight: inherit`) moves into
+  `eds.reset` unchanged. It goes together with `/legacy`. Our components set
+  their own font weight, so they don't depend on it.
+* The legacy classes and the legacy `:root` styles stay unlayered until
+  `/legacy` is removed. Token blocks stay unlayered.
+* The typography declares only its own order,
+  `@layer eds.reset, eds.base, eds.components;`. It no longer uses
+  `@entur/utils/styles/layers`.
+* `@entur/utils/styles/layers` is removed in `@entur/utils` 1.0.0. It declared
+  an order for the whole app with our generic names, no app imported it, and
+  an app with layers has to write its own order anyway. The docs show where
+  `eds` goes in that order.
+* Apps without layers need to do nothing. Apps with their own layers, or
+  Tailwind 4, add `eds` to their order, above their resets and base styles and
+  below their components and utilities, for example
+  `@layer theme, base, eds, components, utilities;`.
+
+== Consequences
+=== Positive
+* The layer name can't collide with an app's or Tailwind's layers.
+* Moving imports to `/legacy` still leaves the old components looking the
+  same, also in apps with global element rules or Tailwind 3.
+* No app has to touch its CSS unless it uses layers itself.
+
+=== Negative
+* Apps that copied our generic layer names into their own order get `eds`
+  added after their last layer, so the typography reset beats all their
+  layered CSS, Tailwind utilities included, until they add `eds` to the
+  order. Code search found 4 such repos.
+* `@entur/typography` 3.x and 4.x on the same page, such as a host and its
+  micro frontends, put their layers in an order that depends on which CSS
+  loads first, and the reset of one version beats the components of the
+  other. They have to move to 4.x together, or the host declares
+  `@layer core, eds, components;` first.
+* Until `/legacy` is removed, the legacy classes beat every layer in the app,
+  so they can only be overridden unlayered.
+* The `*` reset keeps cancelling the browser's bold on raw `h1`–`h6`, `th` and
+  `optgroup`, also in apps that use only the new typography. They turn bold in
+  the major that removes `/legacy`.
+
+== Alternatives
+* *All typography CSS in `eds`, legacy included*: the old components would
+  lose to every unlayered rule in the app. In repos with Tailwind 3 or global
+  element rules, headings, paragraphs, links and lists would change on
+  upgrade, so `/legacy` would no longer be a find-and-replace with no visual
+  change (xref:0007-legacy-typography-entry.adoc[ADR 7]).
+* *Keep the generic layer names*: leaves the collision with apps and
+  Tailwind 4.
+* *Keep `@entur/utils/styles/layers` with `eds` added to its order*: keeps an
+  app order alive that no app uses, and the generic names with it.
+* *Rename the file in `@entur/utils` to the `eds` order*: the typography would
+  depend on it and move back and forth between releases. If more packages put
+  their CSS in `eds`, a shared order can go in `@entur/utils` then.

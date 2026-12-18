@@ -69,7 +69,7 @@ const LEADING_CLASS_PATTERN = /^\.(eds-[a-zA-Z0-9_-]+)/;
  * components would claim typography's class names.
  *
  * At-rule wrappers (@layer, @media, @supports) are transparent, which matters
- * because the beta styles wrap everything in `@layer components.primitives`.
+ * because the typography wraps its styles in `@layer eds.components`.
  */
 export function extractDeclaredClassNames(scssSource: string): string[] {
   const source = stripScssComments(scssSource);
