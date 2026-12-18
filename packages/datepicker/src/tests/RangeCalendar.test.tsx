@@ -297,6 +297,29 @@ describe('RangeCalendar', () => {
     expect(onChange).toHaveBeenCalled();
   });
 
+  test('keeps unavailable outside month dates disabled', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    render(
+      <RangeCalendar
+        {...defaultProps}
+        showOutsideMonth
+        isDateUnavailable={date => date.month === 8 && date.day === 31}
+        onChange={onChange}
+      />,
+    );
+    const august31 = screen.getByRole('button', {
+      name: /^Thursday, 31 August 2023/,
+    });
+    expect(august31).toHaveAttribute('aria-disabled', 'true');
+    expect(august31.closest('td')).toHaveAttribute('aria-disabled', 'true');
+    await user.click(august31);
+    await user.click(
+      screen.getByRole('button', { name: /^Friday, 8 September 2023/ }),
+    );
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   test('keeps outside month dates disabled when the calendar is disabled', () => {
     const { container } = render(
       <RangeCalendar {...defaultProps} showOutsideMonth disabled />,

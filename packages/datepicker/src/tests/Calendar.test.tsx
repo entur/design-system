@@ -372,6 +372,29 @@ describe('Calendar', () => {
     expect(onCellClick).not.toHaveBeenCalled();
   });
 
+  test('keeps unavailable outside month dates disabled', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    const onCellClick = jest.fn();
+    render(
+      <Calendar
+        {...defaultProps}
+        showOutsideMonth
+        isDateUnavailable={date => date.month === 8 && date.day === 31}
+        onChange={onChange}
+        onCellClick={onCellClick}
+      />,
+    );
+    const august31 = screen.getByRole('button', {
+      name: /^Thursday, 31 August 2023/,
+    });
+    expect(august31).toHaveAttribute('aria-disabled', 'true');
+    expect(august31.closest('td')).toHaveAttribute('aria-disabled', 'true');
+    await user.click(august31);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onCellClick).not.toHaveBeenCalled();
+  });
+
   test('selects outside month dates with Space', () => {
     const onChange = jest.fn();
     const { container } = render(
