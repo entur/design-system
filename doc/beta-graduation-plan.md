@@ -194,11 +194,16 @@ Steps marked **non-blocking** run in parallel or after the release. They never h
 
 - **Typography.** There are two published `componentDoc` documents named "Typography"
   (`3bb3e5cd…` legacy, `6aa8883a…` beta). Unpublish or redirect the legacy one, then remove
-  `tag: "beta"` from the new one.
+  `tag: "beta"` from the new one. Do both, and the migration guide, in one Sanity Content
+  Release: each publish rebuilds the site, and in between two pages claim the same path or
+  `/typography` gives a 404.
+- **Redirect.** `/typography/beta` needs an entry in `firebase.json`. Firebase Hosting does
+  not serve Gatsby's `createRedirect`.
 - **Live examples in Sanity (non-blocking):** about 26 `Heading1`–`6`, 49 `Paragraph`,
   88 `Link` and 11 `Label`, plus 39 `/beta` imports. The playground's legacy aliases keep
   the old examples rendering, so they can be migrated after the release. Only examples
-  that pass legacy-only props to `Link` or `Label` must be fixed before it.
+  that pass legacy-only props to `Link` or `Label` must be fixed before it: `Label as` on
+  RadioPanel, CheckboxPanel and Popover, as of 2026-12-18.
 - **Typography docs.** Rewrite them (see the "To document" list in PR 505).
 - **Migration guide:**
   - the replace command and its edge cases
@@ -207,7 +212,14 @@ Steps marked **non-blocking** run in parallel or after the release. They never h
   - Jest 28+ or Vitest
   - the removal criteria and date
   - apps with their own layers: add `eds` to the order, below their overrides and above
-    their resets. Apps without layers need to do nothing.
+    their resets. Apps without layers need to do nothing to upgrade.
+  - an order line with our old names and no `eds` puts `eds` above every layer, so the
+    reset beats the app's layered CSS, Tailwind utilities included
+  - a host and micro frontends on 3.x and 4.x break each other's components: upgrade
+    together, or the host declares `@layer core, eds, components;` first
+  - internal libraries that peer on `@entur/typography` must import from `/legacy` first
+  - global CSS and Tailwind 3 preflight beat the new components, also without layers, so
+    they matter when the app moves to the new components
 
 ### B3. Skills for 4.0
 
@@ -235,10 +247,17 @@ Needed before we track the `/legacy` removal criteria, not before the release.
 
 1. **Verify locally.** Use packed tarballs in a scratch app and in two consumer repos: one
    heavy legacy user and one beta user.
-2. **Release stable.** 3 to 4 is a normal major for Lerna.
-3. **The same day:**
-   - publish the docs and Sanity changes
-   - move the skills pin
+2. **Before the merge:** tell the owners of the repos that copied our old layer names, and
+   of the host that loads micro frontends, what 4.0 does to their layer order.
+3. **Release stable.** 3 to 4 is a normal major for Lerna. The merge deploys the docs site
+   at once, so until step 4 the `/typography/beta` redirect leads to the old page.
+4. **When the deploy of `main` is green and 4.0 is on npm,** publish the Sanity Content
+   Release from B2. Publishing it before the deploy breaks the new page's examples, since
+   the playground on the old `main` maps `@entur/typography` to the legacy components.
+5. **After the rebuild:** check the redirect and Sandkasse on the published site.
+6. **The same day:**
+   - move the skills pin. Until it moves, the plugin's CSS layers guide still teaches the
+     old order without `eds`.
    - post on Slack
 
 ## Phase C: no 0.x packages (one PR)
@@ -290,7 +309,11 @@ Drafts are written in Norwegian (Bokmål).
 - **With 4.0:**
   - the changelog and migration guide
   - the removal criteria and date for `/legacy` and `/beta`
-  - the `eds` layer, for teams with their own layers or Tailwind v4
+  - the `eds` layer, for teams with their own layers or Tailwind v4, and what happens when
+    an order line with our old names leaves `eds` out
+  - a host and its micro frontends move to 4.0 together
+  - internal libraries that peer on `@entur/typography` first
+  - Jest 28+ or Vitest, and `moduleResolution` `bundler`, `node16` or `nodenext`
 - **With 1.0.0:** no packages are left on 0.x, and `useRandomId` is gone.
 
 ## Figma (non-blocking, each change approved first)
@@ -324,14 +347,24 @@ Runs in parallel with phase B. Figma may lag behind the code for a while.
 - **Who the `eds` layer affects.** 12 repos render the beta typography. Code search on
   their default branches, 2026-12-04:
   - 9 declare no `@layer`, so nothing changes for them.
-  - 1 declares our full order and puts its reset in `core.reset`. `core` stays below
-    `eds`, so it keeps working.
+  - 1 declares our full order and puts its reset in `core.reset`. Its own reset still
+    sits below `eds`, but `eds` lands above all its declared layers, so the typography
+    reset would beat anything it puts in `components`, `utilities` or `app`. It keeps
+    working only while it has nothing there.
   - 1 uses Tailwind v4 and puts preflight in `core.reset`. It works only while the legacy
     CSS still creates `core` first. When the legacy reset moves to `eds`, the app must
     declare `core` before `eds`, or preflight beats the typography and Tailwind utilities.
   - 1 uses Tailwind v4 and its own `components` layer, but loads no beta CSS.
   - Not covered: `layer(…)` imports in 7 of the 9 repos (the search was rate-limited), and
     global styles from CSS-in-JS.
+- **Legacy repos with our old order (2026-12-18).** Repos that don't render the beta
+  typography can still declare our full order. One uses Tailwind 4 utilities in its
+  `utilities` layer and no preflight. On 4.0, `eds` lands above `utilities`, so
+  `* { font-weight: inherit }` and modern-normalize beat the utilities until it adds `eds`.
+  It is also a micro frontend in a host on 3.3.
+- **Shared names change without errors.** 60 of the 79 repos that import from the main
+  entry use `Label`, `Link` or the lists (1,891 uses, latest scan). Without `margin`,
+  `external` or `as` on `Label`, they still type-check on 4.0. That is almost every list.
 
 ## Verification
 
