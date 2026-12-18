@@ -1,5 +1,15 @@
-import { KeyboardEvent, useEffect, useRef, useState } from 'react';
+import {
+  FocusEvent,
+  KeyboardEvent,
+  MouseEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { TableBodyProps, TableRowProps } from './index';
+
+const focusableSelector =
+  'a[href], button, input, select, textarea, [tabindex], [contenteditable]';
 
 function onTableKeypress(
   event: KeyboardEvent,
@@ -32,7 +42,7 @@ export type useTableKeyboardNavigationProps = (
   /** Antall rader i tabellen */
   numberOfRows: number,
   /** Tillate at man kan navigere sirkulært
-   * @default false
+   * @default true
    */
   allowWrap?: boolean,
 ) => {
@@ -47,20 +57,21 @@ export const useTableKeyboardNavigation: useTableKeyboardNavigationProps = (
   numberOfRows = 0,
   allowWrap = true,
 ) => {
-  const [currentRow, setCurrentRow] = useState(numberOfRows);
+  const [storedRow, setCurrentRow] = useState(0);
   const [maxRow, setMaxRow] = useState(0);
+  // Keeps one row tabbable when filtering or paging removes the stored row
+  const currentRow = Math.min(storedRow, Math.max(numberOfRows - 1, 0));
 
   const tableBodyRef = useRef<HTMLTableSectionElement>(null);
-  const tableHasFocus = tableBodyRef?.current?.contains(document.activeElement);
+  // Only arrow keys move focus, so a click on a control in a row keeps it there
+  const focusOnRowChange = useRef(false);
 
   useEffect(() => {
-    tableBodyRef &&
-      tableBodyRef.current &&
-      tableHasFocus &&
-      tableBodyRef.current.childNodes[
-        currentRow
-      ].childNodes[0].parentElement?.focus();
-  }, [currentRow, tableHasFocus]);
+    if (!focusOnRowChange.current) return;
+    focusOnRowChange.current = false;
+    const row = tableBodyRef.current?.children[currentRow];
+    if (row instanceof HTMLElement) row.focus();
+  }, [currentRow]);
 
   function getTableBodyNavigationProps(...rest: any): Partial<TableBodyProps> {
     return {
@@ -77,13 +88,22 @@ export const useTableKeyboardNavigation: useTableKeyboardNavigationProps = (
     if (row >= maxRow) {
       setMaxRow(row + 1);
     }
-    const tabIndex = currentRow ? 0 : -1;
     return {
-      tabIndex,
+      tabIndex: row === currentRow ? 0 : -1,
       ref: tableRowRef,
-      onClick: () => setCurrentRow(row),
+      // Controls inside the row keep their own focus and arrow keys
+      onClick: (e: MouseEvent<HTMLTableRowElement>) => {
+        const target = e.target as Element;
+        if (target.closest(focusableSelector) === e.currentTarget)
+          setCurrentRow(row);
+      },
+      onFocus: (e: FocusEvent<HTMLTableRowElement>) => {
+        if (e.target === e.currentTarget) setCurrentRow(row);
+      },
       onKeyDown: (e: KeyboardEvent) => {
+        if (e.target !== e.currentTarget) return;
         const newCell = onTableKeypress(e, currentRow, numberOfRows, allowWrap);
+        focusOnRowChange.current = newCell !== currentRow;
         setCurrentRow(newCell);
       },
       ...rest,
