@@ -69,7 +69,9 @@ export const RangeCalendarCell = ({
     showOutsideMonth &&
     isOutsideVisibleRange &&
     !state.isInvalid(date) &&
-    !isUnavailable;
+    !isUnavailable &&
+    !state.isDisabled &&
+    !state.isReadOnly;
 
   const extendedButtonProps = {
     ...buttonProps,
@@ -92,7 +94,13 @@ export const RangeCalendarCell = ({
   };
 
   return (
-    <td {...cellProps} className="eds-datepicker__calendar__grid__cell__td">
+    <td
+      {...cellProps}
+      aria-disabled={
+        isSelectableOutsideDate ? undefined : cellProps['aria-disabled']
+      }
+      className="eds-datepicker__calendar__grid__cell__td"
+    >
       <div
         {...extendedButtonProps}
         aria-label={isBetweenVisibleMonths ? undefined : ariaLabel}

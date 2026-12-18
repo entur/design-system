@@ -343,6 +343,33 @@ describe('Calendar', () => {
       '.eds-datepicker__calendar__grid__cell--outside-month--visible',
     );
     expect(outsideMonthCell).not.toHaveAttribute('aria-disabled', 'true');
+    expect(outsideMonthCell!.closest('td')).not.toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+  });
+
+  test('keeps outside month dates disabled when the calendar is disabled', async () => {
+    const user = userEvent.setup();
+    const onCellClick = jest.fn();
+    const { container } = render(
+      <Calendar
+        {...defaultProps}
+        showOutsideMonth
+        disabled
+        onCellClick={onCellClick}
+      />,
+    );
+    const outsideMonthCell = container.querySelector(
+      '.eds-datepicker__calendar__grid__cell--outside-month--visible',
+    ) as HTMLElement;
+    expect(outsideMonthCell).toHaveAttribute('aria-disabled', 'true');
+    expect(outsideMonthCell.closest('td')).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+    await user.click(outsideMonthCell);
+    expect(onCellClick).not.toHaveBeenCalled();
   });
 
   test('selects outside month dates with Space', () => {

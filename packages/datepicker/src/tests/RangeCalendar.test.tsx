@@ -285,12 +285,30 @@ describe('RangeCalendar', () => {
       '.eds-datepicker__calendar__grid__cell--outside-month--visible',
     );
     expect(outsideMonthCell).not.toHaveAttribute('aria-disabled', 'true');
+    expect(outsideMonthCell!.closest('td')).not.toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
 
     fireEvent.keyUp(outsideMonthCell!, { key: ' ' });
     await user.click(
       screen.getByRole('button', { name: /^Friday, 8 September 2023/ }),
     );
     expect(onChange).toHaveBeenCalled();
+  });
+
+  test('keeps outside month dates disabled when the calendar is disabled', () => {
+    const { container } = render(
+      <RangeCalendar {...defaultProps} showOutsideMonth disabled />,
+    );
+    const outsideMonthCell = container.querySelector(
+      '.eds-datepicker__calendar__grid__cell--outside-month--visible',
+    ) as HTMLElement;
+    expect(outsideMonthCell).toHaveAttribute('aria-disabled', 'true');
+    expect(outsideMonthCell.closest('td')).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   test('has no accessibility violations', async () => {
