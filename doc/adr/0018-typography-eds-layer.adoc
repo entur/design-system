@@ -58,9 +58,19 @@ The scanner can't see other global element rules in plain CSS.
 * No app has to touch its CSS unless it uses layers itself.
 
 === Negative
-* Apps that copied our generic layer names into their own order lose their
-  typography overrides until they add `eds` to the order. Code search found
-  4 such repos.
+* Apps that copied our generic layer names into their own order get `eds`
+  added after their last layer, so the typography reset beats all their
+  layered CSS, Tailwind utilities included, until they add `eds` to the
+  order. Code search in December 2026 found a handful of such repos.
+* `@entur/typography` 3.x and 4.x on the same page, such as a host and its
+  micro frontends, put their layers in an order that depends on which CSS
+  loads first, and the reset of one version beats the components of the
+  other. They have to move to 4.x together, or the host declares
+  `@layer core, eds, components;` first.
+* An app can only put resets below `eds`. Its own element styles in a layer
+  below `eds`, such as `h2 { font-weight: 700 }`, lose to the `*` reset and
+  to normalize. They have to stay above `eds` or unlayered, scoped to the
+  app's own elements with a class, so they don't hit our components.
 * Until `/legacy` is removed, the legacy classes beat every layer in the app,
   so they can only be overridden unlayered.
 * The `*` reset keeps cancelling the browser's bold on raw `h1`–`h6`, `th` and
