@@ -1,4 +1,4 @@
-import React, { useId, useRef } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import classNames from 'classnames';
 import { useTimeField } from '@react-aria/datepicker';
 import { I18nProvider, useLocale } from '@react-aria/i18n';
@@ -21,7 +21,7 @@ import { VariantType } from '@entur/utils';
 
 import { FieldSegment } from '../shared/FieldSegment';
 import { TimePickerArrowButton } from './TimePickerArrowButton';
-import { convertValueToType, focusSegment, modulo } from '../shared/utils';
+import { convertValueToType, modulo } from '../shared/utils';
 
 import './TimePicker.scss';
 
@@ -84,6 +84,10 @@ type BaseTimePickerProps<TimeType extends TimeValue> = {
    * @default `Legg til ${minuteIncrementForArrowButtons} minutter`
    */
   rightArrowButtonAriaLabel?: string;
+  /** Tekst foran valgt tid, som skjermlesere leser opp
+   * @default 'valgt tid'
+   */
+  selectedTimeAriaLabel?: string;
   /** Varselmelding, som vil komme under TimePicker */
   feedback?: string;
   /** Valideringsvariant*/
@@ -108,6 +112,29 @@ type BaseTimePickerProps<TimeType extends TimeValue> = {
   style?: React.CSSProperties;
 };
 
+const timeKey = (time: TimeValue) =>
+  `${time.hour}:${time.minute}:${time.second}`;
+
+const formatSelectedTime = (
+  time: TimeValue,
+  showSeconds: boolean,
+  ariaLabel: string,
+  locale: string,
+  hourCycle?: 12 | 24,
+) =>
+  ariaLabel +
+  ': ' +
+  new Intl.DateTimeFormat(locale, {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: showSeconds ? '2-digit' : undefined,
+    hourCycle:
+      hourCycle === undefined ? undefined : hourCycle === 12 ? 'h12' : 'h23',
+    timeZone: 'UTC',
+  }).format(
+    new Date(Date.UTC(2000, 0, 1, time.hour, time.minute, time.second)),
+  );
+
 export type TimePickerProps<TimeType extends TimeValue> =
   BaseTimePickerProps<TimeType> & ExtendedTimePickerProps<TimeType>;
 
@@ -130,6 +157,7 @@ export const TimePicker = <TimeType extends TimeValue>({
   minuteIncrementForArrowButtons = 30,
   leftArrowButtonAriaLabel = `Trekk fra ${minuteIncrementForArrowButtons} minutter`,
   rightArrowButtonAriaLabel = `Legg til ${minuteIncrementForArrowButtons} minutter`,
+  selectedTimeAriaLabel = 'valgt tid',
   inputRef,
   forcedReturnType,
   forcedTimeZone,
@@ -173,8 +201,14 @@ export const TimePicker = <TimeType extends TimeValue>({
     onChange(value);
   };
 
+  // The time an arrow press asked for. Only that value is announced, since
+  // the consumer may update selectedTime later, or not at all
+  const pendingArrowValue = useRef<string | null>(null);
   const state = useTimeFieldState({
-    onChange: handleOnChange,
+    onChange: value => {
+      pendingArrowValue.current = null;
+      handleOnChange(value);
+    },
     label: label,
     locale,
     value: selectedTime,
@@ -200,26 +234,57 @@ export const TimePicker = <TimeType extends TimeValue>({
     return getCurrentTimeWithCorrectType;
   };
 
+  const fieldShowsSeconds = state.granularity === 'second';
+  const selectedTimeKey = selectedTime === null ? null : timeKey(selectedTime);
+  const formatAnnouncement = useRef<() => string>(() => '');
+  formatAnnouncement.current = () =>
+    selectedTime === null
+      ? ''
+      : formatSelectedTime(
+          selectedTime,
+          fieldShowsSeconds,
+          selectedTimeAriaLabel,
+          locale,
+          rest.hourCycle,
+        );
+  // The text is kept as it was announced, so a later prop change does not
+  // announce it again
+  const [announcement, setAnnouncement] = useState<{
+    timeKey: string;
+    text: string;
+  } | null>(null);
+  useEffect(() => {
+    const expected = pendingArrowValue.current;
+    pendingArrowValue.current = null;
+    // A live region only announces changed text, so other changes empty it.
+    // A segment with focus also announces its own new value, so an arrow
+    // press while the field has focus can be read twice
+    setAnnouncement(
+      selectedTimeKey !== null && selectedTimeKey === expected
+        ? { timeKey: selectedTimeKey, text: formatAnnouncement.current() }
+        : null,
+    );
+  }, [selectedTimeKey]);
+  const arrowButtonAnnouncement =
+    announcement?.timeKey === selectedTimeKey ? announcement.text : '';
+
   const handleOnClickArrowButton = (operation: 'add' | 'subtract') => {
-    if (selectedTime === null) return handleOnChange(getCurrentTime());
-    switch (operation) {
-      case 'add':
-        return handleOnChange(
-          selectedTime.add({
+    const newTime =
+      selectedTime === null
+        ? getCurrentTime()
+        : operation === 'add'
+        ? (selectedTime.add({
             minutes:
               minuteIncrementForArrowButtons -
               modulo(selectedTime.minute, minuteIncrementForArrowButtons),
-          }) as MappedTimeValue<TimeType>,
-        );
-      case 'subtract':
-        return handleOnChange(
-          selectedTime.subtract({
+          }) as MappedTimeValue<TimeType>)
+        : (selectedTime.subtract({
             minutes:
               modulo(selectedTime.minute - 1, minuteIncrementForArrowButtons) +
               1,
-          }) as MappedTimeValue<TimeType>,
-        );
-    }
+          }) as MappedTimeValue<TimeType>);
+    pendingArrowValue.current = timeKey(newTime);
+    handleOnChange(newTime);
   };
 
   return (
@@ -233,7 +298,6 @@ export const TimePicker = <TimeType extends TimeValue>({
               disabled={disabled || readOnly}
               aria-label={rightArrowButtonAriaLabel}
               onClick={() => handleOnClickArrowButton('add')}
-              onFocus={() => focusSegment(timeFieldRef, 'last')}
             />
           </div>
         }
@@ -264,7 +328,6 @@ export const TimePicker = <TimeType extends TimeValue>({
               disabled={disabled || readOnly}
               aria-label={leftArrowButtonAriaLabel}
               onClick={() => handleOnClickArrowButton('subtract')}
-              onFocus={() => focusSegment(timeFieldRef, 'first')}
             />
             {prepend}
           </div>
@@ -289,15 +352,16 @@ export const TimePicker = <TimeType extends TimeValue>({
         </span>
         <VisuallyHidden id={timePickerId + 'description'}>
           {selectedTime !== null
-            ? 'valgt tid: ' +
-              selectedTime.hour.toString().padStart(2, '0') +
-              ':' +
-              selectedTime.minute.toString().padStart(2, '0') +
-              (showSeconds
-                ? ':' + selectedTime.second.toString().padStart(2, '0')
-                : '')
+            ? formatSelectedTime(
+                selectedTime,
+                fieldShowsSeconds,
+                selectedTimeAriaLabel,
+                locale,
+                rest.hourCycle,
+              )
             : ''}
         </VisuallyHidden>
+        <VisuallyHidden role="status">{arrowButtonAnnouncement}</VisuallyHidden>
       </BaseFormControl>
     </I18nProvider>
   );

@@ -202,6 +202,7 @@ export const convertValueToType = ({
 
 export const modulo = (a: number, b: number) => ((a % b) + b) % b;
 
+/** @deprecated Fjernes i neste major-versjon */
 export const focusSegment = (
   ref: React.RefObject<HTMLDivElement>,
   segment: 'first' | 'last',

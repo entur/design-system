@@ -1,0 +1,60 @@
+== 22. Text only screen readers hear has a Norwegian default and a prop to override it
+
+Date: 2026-12-17
+
+Applies to: text in `packages/` that only screen readers hear, such as `aria-label` and visually hidden text, for example TimePicker's `leftArrowButtonAriaLabel`, `rightArrowButtonAriaLabel` and `selectedTimeAriaLabel`
+
+Revisit when: consumers need Nynorsk, English or Sami on many components, not only on single texts, or overriding text prop by prop becomes the main source of work for consumers.
+
+== Status
+Accepted
+
+== Context
+Components have text that only screen readers hear, such as the names of icon
+buttons and announced values. Most consumers build Norwegian services. Some
+also have pages in other languages.
+
+The automated review keeps flagging Norwegian text in these places as
+hardcoded, because the component's `locale` can be another language. We have
+not said how this text should be translated, so the question comes up again
+in every pull request.
+
+Design systems solve it in two ways. Designsystemet and GOV.UK Frontend have
+default text in one language that consumers override per text. Aksel and
+Eufemia ship translations and pick one from a `locale` set on a provider.
+
+== Decision
+* Text only screen readers hear has a Norwegian (Bokmål) default.
+* Each such text can be overridden with its own prop, named after the text
+  with an `AriaLabel` suffix, such as `selectedTimeAriaLabel`.
+* `locale` does not change this text. It changes formats, such as how a time
+  or date is written.
+
+Where a react-aria component already ships translated text, we may use it for
+other locales, as the calendar's month buttons do (`ariaLabelIfNorwegian`).
+This is an exception, not the rule for new text.
+
+== Consequences
+=== Positive
+* Norwegian services get correct text without setting anything.
+* Any language works, without us writing or maintaining translations.
+* The rule is the one most components already follow, so the review has an
+  answer to point to.
+
+=== Negative
+* A consumer with another language has to find and set every text prop, also
+  in components where the text is easy to miss.
+* A component with many such texts gets many props.
+* Calendar and TimePicker behave differently with `locale="en-GB"` until the
+  exception is removed or made the rule.
+
+== Alternatives
+* *Built-in translations picked by `locale` through a provider*, as Aksel and
+  Eufemia do: one setting changes every text, but we would write and maintain
+  translations for every text and language, and add a provider. Worth it if
+  the revisit trigger above is met.
+* *Built-in translations picked by each component's `locale`*: no provider,
+  but the same maintenance, and the text would change for consumers who set
+  `locale` only to get a date or time format.
+* *Required text props without a default*: no language is assumed, but every
+  consumer has to write the same Norwegian text.

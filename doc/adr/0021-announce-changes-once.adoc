@@ -1,0 +1,61 @@
+== 21. A change is announced once, by the part that has focus
+
+Date: 2026-12-17
+
+Applies to: components in `packages/` where a button changes the value of a field without moving focus to it. First used by TimePicker's arrow buttons (`packages/datepicker/src/TimePicker/`).
+
+Revisit when: screen reader users report that they miss changes or hear them twice, or a component needs to announce changes that come from outside the component.
+
+== Status
+Accepted
+
+== Context
+Some components have buttons that change a value in a field next to them,
+such as TimePicker's arrow buttons. When the button keeps focus, a screen
+reader says nothing about the new value, because the field that changed does
+not have focus. When a part of the field has focus and changes, such as a
+react-aria segment, that part already announces its new value.
+
+The value is controlled by the consumer. A button press only asks for a new
+value through `onChange`. The consumer can apply it at once, after another
+render, change it to something else, or ignore it.
+
+== Decision
+* A change is announced once, by the part that has focus.
+* Changes from a button that does not move focus are announced in a separate,
+  visually hidden region with `role="status"`. Changes the focused part
+  announces itself are not announced again there.
+* The announcement waits for the controlled value. The component remembers
+  the value the button asked for, and announces it only when the value it
+  gets back is that value, compared by content, not by object. Any other
+  change, also from the keyboard, empties the region and drops the request.
+* The announced text is fixed when it is announced. A later prop change does
+  not change it, so it is not announced again.
+* The text follows what the field shows, such as the locale's time format.
+
+== Consequences
+=== Positive
+* Screen reader users hear what a button did, without hearing every change
+  twice.
+* Nothing is announced that the consumer did not apply.
+* The same rule applies to the next component with buttons next to a field.
+
+=== Negative
+* A mouse click on a button while a part of the field has focus can be read
+  twice: by the focused part, and by the status region.
+* If the consumer ignores a request and later sets exactly that value
+  itself, it is announced as if the button did it. The component cannot tell
+  the two apart.
+* The logic is more than a live region that shows the current value, and
+  needs tests for delayed, ignored and repeated changes.
+
+== Alternatives
+* *Announce every change in the status region*: simple, but every keyboard
+  change in the field is read twice.
+* *Announce nothing, rely on the field*: the field does not have focus after a
+  button press, so the change is silent.
+* *Announce when the button is pressed, before the consumer applies it*:
+  announces values the consumer may change or ignore.
+* *Move focus into the field after a press*: the field then announces the
+  change, but screen readers could not press the buttons when focus moved
+  away (see xref:0020-timepicker-arrow-buttons-out-of-tab-order.adoc[ADR 20]).

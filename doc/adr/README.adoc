@@ -145,4 +145,16 @@ What other options were considered and why were they rejected?
 |19
 |xref:0019-components-work-in-a-shadow-root.adoc[Components should keep working inside a shadow root]
 |Accepted
+
+|20
+|xref:0020-timepicker-arrow-buttons-out-of-tab-order.adoc[TimePicker's arrow buttons stay out of the tab order]
+|Accepted
+
+|21
+|xref:0021-announce-changes-once.adoc[A change is announced once, by the part that has focus]
+|Accepted
+
+|22
+|xref:0022-norwegian-default-screen-reader-text.adoc[Text only screen readers hear has a Norwegian default and a prop to override it]
+|Accepted
 |===

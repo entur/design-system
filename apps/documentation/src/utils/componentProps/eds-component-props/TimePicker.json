@@ -153,6 +153,23 @@
         "name": "string | undefined"
       }
     },
+    "selectedTimeAriaLabel": {
+      "defaultValue": {
+        "value": "valgt tid"
+      },
+      "description": "Tekst foran valgt tid, som skjermlesere leser opp",
+      "name": "selectedTimeAriaLabel",
+      "declarations": [
+        {
+          "fileName": "packages/datepicker/src/TimePicker/TimePicker.tsx",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "string | undefined"
+      }
+    },
     "feedback": {
       "defaultValue": null,
       "description": "Varselmelding, som vil komme under TimePicker",
@@ -416,6 +433,21 @@
       "defaultValue": null,
       "description": "ID som settes på labelen til inputfeltet",
       "name": "labelId",
+      "declarations": [
+        {
+          "fileName": "node_modules/@entur/form/dist/BaseFormControl.d.ts",
+          "name": "TypeLiteral"
+        }
+      ],
+      "required": false,
+      "type": {
+        "name": "string | undefined"
+      }
+    },
+    "feedbackId": {
+      "defaultValue": null,
+      "description": "ID som settes på feedback-teksten, slik at skjemafeltet kan peke på\nden med aria-describedby",
+      "name": "feedbackId",
       "declarations": [
         {
           "fileName": "node_modules/@entur/form/dist/BaseFormControl.d.ts",

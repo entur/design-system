@@ -74,7 +74,7 @@ test('TimePicker segments keep the selected time and add the feedback text', () 
   );
   for (const segment of screen.getAllByRole('spinbutton')) {
     expect(segment).toHaveAccessibleDescription(
-      'valgt tid: 12:30 Choose a time',
+      'valgt tid: 12:30 PM Choose a time',
     );
   }
 });
@@ -93,7 +93,7 @@ test('TimePicker segments keep a consumer aria-describedby', () => {
     </>,
   );
   expect(screen.getAllByRole('spinbutton')[0]).toHaveAccessibleDescription(
-    'Departure from Oslo S valgt tid: 12:30 Choose a time',
+    'Departure from Oslo S valgt tid: 12:30 PM Choose a time',
   );
 });
 
