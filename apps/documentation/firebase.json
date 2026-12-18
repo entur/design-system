@@ -27,6 +27,21 @@
         "source": "/monster/monster/footer{,/}",
         "destination": "/komponenter/navigasjon/footer/beta",
         "type": 301
+      },
+      {
+        "source": "/monster/monster/portal-sidebar-b2b{,/}",
+        "destination": "/monster/monster/b2b-app/sidebar-b2b",
+        "type": 301
+      },
+      {
+        "source": "/monster/monster/topbar-b2b/beta{,/}",
+        "destination": "/monster/monster/b2b-app/topbar-b2b",
+        "type": 301
+      },
+      {
+        "source": "/monster/monster/navbar-b2b/beta{,/}",
+        "destination": "/monster/monster/b2b-app/topbar-b2b",
+        "type": 301
       }
     ],
     "rewrites": [
