@@ -1,0 +1,50 @@
+== 20. TimePicker's arrow buttons stay out of the tab order
+
+Date: 2026-12-17
+
+Applies to: `packages/datepicker/src/TimePicker/`, the arrow buttons (`TimePickerArrowButton`) next to the time field
+
+Revisit when: users or consumers ask for a keyboard way to jump by `minuteIncrementForArrowButtons`, or an accessibility audit finds the jump is needed to use the field.
+
+== Status
+Accepted
+
+== Context
+TimePicker has two arrow buttons that move the time to the previous or next
+half hour (`minuteIncrementForArrowButtons`, 30 by default). They have
+`tabIndex={-1}`. They also moved focus into the time field as soon as they got
+focus, so a screen reader could reach them but not press them.
+
+The bug report said the buttons could not be used with the keyboard. The time
+itself can be changed with the keyboard in the field: the arrow keys, Page
+Up/Down, Home and End change one segment at a time. WCAG 2.1.1 asks that the
+function can be used with a keyboard, not that every control is a tab stop.
+
+== Decision
+The arrow buttons stay out of the tab order. Keyboard users change the time
+in the field.
+
+The buttons keep focus when they get it, so screen reader users can press
+them. A mouse click does not move focus. After a press, the new time is
+announced.
+
+== Consequences
+=== Positive
+* A form with a TimePicker has one tab stop for the time, not three.
+* Screen reader users can press the buttons, which they could not before.
+
+=== Negative
+* There is no keyboard shortcut for the jump to the next half hour. Keyboard
+  users step one segment at a time, which takes more key presses for the same
+  change.
+* Someone reading the original report may expect the buttons in the tab
+  order, so this ADR has to explain why they are not.
+
+== Alternatives
+* *Buttons in the tab order*: the jump works with Tab and Enter, but every
+  TimePicker adds two tab stops before and after the field, also for users who
+  never use the buttons.
+* *A keyboard shortcut in the field for the jump*, such as a modifier with the
+  arrow keys: no extra tab stops, but it is hard to discover, and it could
+  clash with screen reader and browser shortcuts. Worth it if the revisit
+  trigger above is met.

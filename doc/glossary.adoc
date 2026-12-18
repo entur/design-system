@@ -82,3 +82,9 @@ Legacy entry::
 `@entur/typography/legacy`, which holds the legacy typography (`Heading1`–`6`,
 `Paragraph` and others) while consumers migrate. Removed by usage or date (see
 xref:adr/0007-legacy-typography-entry.adoc[ADR 7]).
+
+Status region::
+A visually hidden element with `role="status"` that screen readers read when
+its text changes. Components use it for changes the focused element does not
+announce itself, such as a button that changes a field next to it (see
+xref:adr/0021-announce-changes-once.adoc[ADR 21]).
