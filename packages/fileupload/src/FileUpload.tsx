@@ -7,9 +7,12 @@ import {
   FileRejection,
   useDropzone,
 } from 'react-dropzone';
+import React from 'react';
 import _attrAccept from 'attr-accept';
 import classNames from 'classnames';
 
+import { VisuallyHidden } from '@entur/a11y';
+import { getActiveElement } from '@entur/utils';
 import { DeleteIcon, FileIcon } from '@entur/icons';
 import { IconButton } from '@entur/button';
 import { Label } from '@entur/typography/legacy';
@@ -65,6 +68,10 @@ type FileUploadProps = Omit<DropzoneOptions, 'accept'> & {
    * @default "Fjern fil"
    */
   removeFileButtonDescription?: string;
+  /** Tekst som leses opp av skjermleser når en fil fjernes, etterfulgt av filnavnet
+   * @default "Fil fjernet"
+   */
+  fileRemovedText?: string;
   [key: string]: any;
 };
 
@@ -79,6 +86,7 @@ export const FileUpload = ({
   files = [],
   label,
   removeFileButtonDescription = 'Fjern fil',
+  fileRemovedText = 'Fil fjernet',
   style,
   validator,
   ...rest
@@ -98,28 +106,87 @@ export const FileUpload = ({
     return errors.length > 0 ? errors : null;
   };
 
+  const [announcement, setAnnouncement] = React.useState('');
+  const announce = React.useCallback((text: string) => {
+    // Cleared first, so the same text is announced again
+    setAnnouncement('');
+    requestAnimationFrame(() => setAnnouncement(text));
+  }, []);
+
   const { getRootProps, getInputProps, isDragActive, isDragReject } =
     useDropzone({
-      onDrop,
+      onDrop: (acceptedFiles, fileRejections, event) => {
+        if (acceptedFiles.length > 0)
+          announce(
+            `${successText}: ${acceptedFiles
+              .map(file => file.name)
+              .join(', ')}`,
+          );
+        onDrop?.(acceptedFiles, fileRejections, event);
+      },
       validator: validateFile,
       ...rest,
     });
 
   const success = files.length > 0;
 
+  const wrapperRef = React.useRef<HTMLDivElement>(null);
+  // Several removals can wait for the consumer at once
+  const pendingRemovals = React.useRef<{ file: File; index: number }[]>([]);
+
+  React.useEffect(() => {
+    // onDelete may confirm or wait for a server, so this waits until the file is gone
+    const removed = pendingRemovals.current.filter(
+      removal => !files.includes(removal.file),
+    );
+    if (removed.length === 0) return;
+    pendingRemovals.current = pendingRemovals.current.filter(removal =>
+      files.includes(removal.file),
+    );
+    announce(
+      `${fileRemovedText}: ${removed
+        .map(removal => removal.file.name)
+        .join(', ')}`,
+    );
+
+    // Leaves focus alone when the user has moved it somewhere else
+    const active = getActiveElement();
+    if (active && active !== document.body) return;
+    // The next file's remove button, or the upload trigger when no files are left
+    const removeButtons = wrapperRef.current?.querySelectorAll<HTMLElement>(
+      '.eds-file-upload__file-list button',
+    );
+    const nextButton =
+      removeButtons?.[
+        Math.min(
+          Math.min(...removed.map(removal => removal.index)),
+          removeButtons.length - 1,
+        )
+      ];
+    (
+      nextButton ??
+      wrapperRef.current?.querySelector<HTMLElement>('.eds-file-upload__input')
+    )?.focus();
+  }, [files, fileRemovedText, announce]);
+
   return (
-    <div className="eds-file-upload__wrapper" {...style}>
+    <div className="eds-file-upload__wrapper" style={style} ref={wrapperRef}>
       <div
         className="eds-file-upload__input"
         {...getRootProps({ role: 'button' })}
       >
         {label && <Label style={{ display: 'flex' }}>{label}</Label>}
-        <input {...getInputProps({ accept: acceptList.join(',') })} />
+        {/* Users reach the upload through role="button"; the input is only clicked from code */}
+        <input
+          {...getInputProps({ accept: acceptList.join(',') })}
+          tabIndex={-1}
+          aria-hidden="true"
+        />
         <span
           className={classNames(
             'eds-file-upload__dropzone',
             {
-              'eds-file-upload__dropzone--success': success,
+              'eds-file-upload__dropzone--success': success && !errorUpload,
             },
             { 'eds-file-upload__dropzone--active': isDragActive },
             // react-dropzone 14 keeps isDragReject after drop; only show it while dragging
@@ -129,25 +196,39 @@ export const FileUpload = ({
             { 'eds-file-upload__dropzone--error': errorUpload },
           )}
         >
-          {success ? successText : errorUpload ? errorText : standbyText}
+          {errorUpload ? errorText : success ? successText : standbyText}
         </span>
       </div>
+      {/* Live regions sit outside role="button", whose children are presentational */}
+      <VisuallyHidden role="status">{announcement}</VisuallyHidden>
+      <VisuallyHidden role="alert">
+        {errorUpload ? errorText : ''}
+      </VisuallyHidden>
       <div className="eds-file-upload__file-list">
         {files.map((file, index) => (
           <div className="eds-file-upload__file-name" key={index}>
             <FileIcon
-              aria-label="File icon"
+              aria-hidden="true"
               className="eds-file-upload__file-name-icon"
             />
             <span className="eds-field-upload__file-name-path">
               {file.name} - {convertSizeToHuman(file.size)}{' '}
             </span>
             <IconButton
-              onClick={() => onDelete(file)}
+              // Safari does not focus a clicked button, also not with VoiceOver, so focus is recovered either way
+              onClick={() => {
+                pendingRemovals.current = [
+                  ...pendingRemovals.current.filter(
+                    removal => removal.file !== file,
+                  ),
+                  { file, index },
+                ];
+                onDelete(file);
+              }}
               type="button"
               aria-label={`${removeFileButtonDescription}, ${file.name}`}
             >
-              <DeleteIcon />
+              <DeleteIcon aria-hidden="true" />
             </IconButton>
           </div>
         ))}
