@@ -109,15 +109,33 @@ test('leaves focus on a control inside a row reached by Tab', async () => {
   expect(screen.getByRole('button', { name: 'Edit Bergen' })).toHaveFocus();
 });
 
-test('moves from the row of a control reached by Tab', async () => {
+test('leaves arrow keys to a control inside a row', async () => {
   const user = userEvent.setup();
   render(<NavigableTable allowWrap={false} withButtons />);
   await user.tab();
   await user.tab();
   await user.tab();
-  expect(screen.getByRole('button', { name: 'Edit Bergen' })).toHaveFocus();
+  const edit = screen.getByRole('button', { name: 'Edit Bergen' });
+  expect(edit).toHaveFocus();
   await user.keyboard('{ArrowDown}');
-  expect(screen.getAllByRole('row')[2]).toHaveFocus();
+  expect(edit).toHaveFocus();
+});
+
+test('keeps the same tab stops in both directions', async () => {
+  const user = userEvent.setup();
+  render(<NavigableTable allowWrap={false} withButtons />);
+  const [first] = screen.getAllByRole('row');
+  await user.tab();
+  await user.tab();
+  await user.tab();
+  await user.tab();
+  expect(screen.getByRole('button', { name: 'Edit Alta' })).toHaveFocus();
+  await user.tab({ shift: true });
+  expect(screen.getByRole('button', { name: 'Edit Bergen' })).toHaveFocus();
+  await user.tab({ shift: true });
+  expect(screen.getByRole('button', { name: 'Edit Oslo' })).toHaveFocus();
+  await user.tab({ shift: true });
+  expect(first).toHaveFocus();
 });
 
 test('leaves focus on a control inside a row that is clicked', async () => {
@@ -126,7 +144,7 @@ test('leaves focus on a control inside a row that is clicked', async () => {
   const edit = screen.getByRole('button', { name: 'Edit Bergen' });
   await user.click(edit);
   expect(edit).toHaveFocus();
-  expect(screen.getAllByRole('row')[1]).toHaveAttribute('tabindex', '0');
+  expect(screen.getAllByRole('row')[1]).toHaveAttribute('tabindex', '-1');
 });
 
 test('keeps a row tabbable after the current row is removed', async () => {

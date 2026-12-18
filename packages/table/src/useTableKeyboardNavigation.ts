@@ -1,5 +1,15 @@
-import { KeyboardEvent, useEffect, useRef, useState } from 'react';
+import {
+  FocusEvent,
+  KeyboardEvent,
+  MouseEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { TableBodyProps, TableRowProps } from './index';
+
+const focusableSelector =
+  'a[href], button, input, select, textarea, [tabindex], [contenteditable]';
 
 function onTableKeypress(
   event: KeyboardEvent,
@@ -81,10 +91,17 @@ export const useTableKeyboardNavigation: useTableKeyboardNavigationProps = (
     return {
       tabIndex: row === currentRow ? 0 : -1,
       ref: tableRowRef,
-      onClick: () => setCurrentRow(row),
-      // Also for a control inside the row; only arrow keys move focus to the row
-      onFocus: () => setCurrentRow(row),
+      // Controls inside the row keep their own focus and arrow keys
+      onClick: (e: MouseEvent<HTMLTableRowElement>) => {
+        const target = e.target as Element;
+        if (target.closest(focusableSelector) === e.currentTarget)
+          setCurrentRow(row);
+      },
+      onFocus: (e: FocusEvent<HTMLTableRowElement>) => {
+        if (e.target === e.currentTarget) setCurrentRow(row);
+      },
       onKeyDown: (e: KeyboardEvent) => {
+        if (e.target !== e.currentTarget) return;
         const newCell = onTableKeypress(e, currentRow, numberOfRows, allowWrap);
         focusOnRowChange.current = newCell !== currentRow;
         setCurrentRow(newCell);
