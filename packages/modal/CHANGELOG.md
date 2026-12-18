@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.6](https://github.com/entur/design-system/compare/@entur/modal@2.1.5...@entur/modal@2.1.6) (2026-12-15)
+
+### Entur Dependency Updates
+
+- **@entur/layout:** `^5.2.0` → `^5.3.0` ([changelog](https://github.com/entur/design-system/blob/main/packages/layout/CHANGELOG.md#530-2026-12-15))
+
 ## [2.1.5](https://github.com/entur/design-system/compare/@entur/modal@2.1.4...@entur/modal@2.1.5) (2026-12-15)
 
 ### Entur Dependency Updates

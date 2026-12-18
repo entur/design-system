@@ -38,7 +38,7 @@ yarn lint:fix                 # Auto-fix lint issues
 - Keep regression tests for fixed bugs, even when they assert classes.
 - Mark a reproduced component bug with `test.failing` and a comment linking its Jira issue, so CI reports when the bug is fixed. Never classify a jsdom limitation as a component bug.
 
-Browser tests (Playwright, in Chromium, Firefox and WebKit) live in `tests/browser/` with a `.browser.ts` suffix so Jest does not collect them. They cover only what jsdom cannot: native dialog focus trapping and restoration, skip-link focus transfer and `inert`. Do not mock native dialog or `inert` behavior. The fixture consumes built packages, so run `yarn build:packages` first. Install the browsers once with `yarn playwright install chromium firefox webkit`.
+Browser tests (Playwright, in Chromium, Firefox and WebKit) live in `tests/browser/` with a `.browser.ts` suffix so Jest does not collect them. They cover only what jsdom cannot: native dialog focus trapping and restoration, skip-link focus transfer, `inert`, and the B2B app template inside a shadow root. Do not mock native dialog or `inert` behavior. The fixture consumes built packages, so run `yarn build:packages` first. Install the browsers once with `yarn playwright install chromium firefox webkit`.
 
 ## Architecture
 
@@ -93,6 +93,7 @@ package.json
 - **Skill links:** Skill files link to each other with relative paths only, never to a branch on GitHub or to `llms-full.txt`. After a merge that changes `skills/`, move the `entur-linje` pin in entur/ai ([ADR 4](doc/adr/0004-skills-pinned-plugin.adoc))
 - **Beta graduation:** A graduating component moves out of `src/beta/` into the main entry, and `/beta` keeps it as a `@deprecated` re-export until the next major ([ADR 6](doc/adr/0006-beta-graduation.adoc))
 - **Legacy typography:** Our packages and apps import the old typography components from `@entur/typography/legacy`, never from the main entry ([ADR 7](doc/adr/0007-legacy-typography-entry.adoc))
+- **Shadow DOM:** Components should keep working when an app renders them and their styles inside a shadow root. Read state from the component's own element or an ancestor, not from `<html>` alone, find elements through `getRootNode()`, and keep portals inside the root ([ADR 19](doc/adr/0019-components-work-in-a-shadow-root.adoc))
 - **No 0.x versions:** Packages are published from 1.0.0. Put unstable components in the `/beta` entry instead of a 0.x version ([ADR 17](doc/adr/0017-no-zero-major.adoc))
 - **Screen reader announcements:** A change is announced once, by the part that has focus. A button that changes a field without moving focus announces the new value in a `role="status"` region, only once the controlled value has that value ([ADR 21](doc/adr/0021-announce-changes-once.adoc))
 - **Screen reader text:** Text only screen readers hear has a Norwegian default and its own `*AriaLabel` prop to override it. `locale` changes formats, not this text ([ADR 22](doc/adr/0022-norwegian-default-screen-reader-text.adoc))

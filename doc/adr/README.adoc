@@ -142,6 +142,10 @@ What other options were considered and why were they rejected?
 |xref:0017-no-zero-major.adoc[Packages are published from 1.0.0, never on 0.x]
 |Accepted
 
+|19
+|xref:0019-components-work-in-a-shadow-root.adoc[Components should keep working inside a shadow root]
+|Accepted
+
 |20
 |xref:0020-timepicker-arrow-buttons-out-of-tab-order.adoc[TimePicker's arrow buttons stay out of the tab order]
 |Accepted
