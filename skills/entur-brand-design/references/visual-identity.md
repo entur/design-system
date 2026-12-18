@@ -42,13 +42,13 @@ import { Contrast } from '@entur/layout';
 
 // Lavender 90 header section
 <Contrast>
-  <Heading1>Planlegg reisen din</Heading1>
+  <Heading as="h1" variant="title-1">Planlegg reisen din</Heading>
   <PrimaryButton>Søk etter avganger</PrimaryButton>
 </Contrast>
 
 // White content section below
 <section>
-  <Heading2>Populære ruter</Heading2>
+  <Heading as="h2" variant="title-2">Populære ruter</Heading>
   ...
 </section>
 ```

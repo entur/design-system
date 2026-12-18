@@ -1,4 +1,6 @@
-# API changes in `@entur/typography/beta`
+# API changes in the new typography
+
+These changed while the new typography was in `@entur/typography/beta`. Code written against an older beta needs them.
 
 For spacing values and default margins, see [spacing.md](spacing.md).
 
@@ -26,7 +28,7 @@ Use `Link`:
 </Text>;
 
 // After
-import { Link } from '@entur/typography/beta';
+import { Link } from '@entur/typography';
 <Link href="/vilkar">Vilkår</Link>;
 ```
 
@@ -89,7 +91,7 @@ Without a source, `<Text variant="quote">` alone is enough.
   <Text variant="label" as="label" htmlFor="navn">Navn</Text>
 
   // After
-  import { Label } from '@entur/typography/beta';
+  import { Label } from '@entur/typography';
   <Label htmlFor="navn">Navn</Label>
   ```
 
