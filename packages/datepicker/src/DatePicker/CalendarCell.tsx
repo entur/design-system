@@ -64,21 +64,30 @@ export const CalendarCell = ({
 
   const shouldHideDate = !showOutsideMonth && isOutsideVisibleRange;
 
+  // With showOutsideMonth these dates can be clicked, so they must not be announced as disabled
+  const isSelectableOutsideDate =
+    showOutsideMonth &&
+    isOutsideVisibleRange &&
+    !state.isInvalid(date) &&
+    !isUnavailable &&
+    !state.isDisabled &&
+    !state.isReadOnly;
+
   const extendedButtonProps = {
     ...buttonProps,
-    ...(showOutsideMonth &&
-      isOutsideVisibleRange && {
-        onClick: () => {
+    ...(isSelectableOutsideDate && {
+      'aria-disabled': undefined,
+      onClick: () => {
+        state.selectDate(date);
+        onCellClick();
+      },
+      onKeyUp: (e: React.KeyboardEvent) => {
+        if (e.key === 'Enter' || e.key === ' ') {
           state.selectDate(date);
           onCellClick();
-        },
-        onKeyUp: (e: React.KeyboardEvent) => {
-          if (e.key === 'Enter') {
-            state.selectDate(date);
-            onCellClick();
-          }
-        },
-      }),
+        }
+      },
+    }),
     ...(isBetweenVisibleMonths && {
       tabIndex: -1,
       role: 'presentation' as const,
@@ -91,7 +100,13 @@ export const CalendarCell = ({
   };
 
   return (
-    <td {...cellProps} className="eds-datepicker__calendar__grid__cell__td">
+    <td
+      {...cellProps}
+      aria-disabled={
+        isSelectableOutsideDate ? undefined : cellProps['aria-disabled']
+      }
+      className="eds-datepicker__calendar__grid__cell__td"
+    >
       <div
         {...extendedButtonProps}
         aria-label={isBetweenVisibleMonths ? undefined : ariaLabel}

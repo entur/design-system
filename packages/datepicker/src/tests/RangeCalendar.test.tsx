@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CalendarDate } from '@internationalized/date';
 import { axe, toHaveNoViolations } from 'jest-axe';
@@ -273,6 +273,65 @@ describe('RangeCalendar', () => {
     await user.click(endCell);
 
     expect(onChange).toHaveBeenCalled();
+  });
+
+  test('does not announce selectable outside month dates as disabled, and Space selects them', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    const { container } = render(
+      <RangeCalendar {...defaultProps} showOutsideMonth onChange={onChange} />,
+    );
+    const outsideMonthCell = container.querySelector(
+      '.eds-datepicker__calendar__grid__cell--outside-month--visible',
+    );
+    expect(outsideMonthCell).not.toHaveAttribute('aria-disabled', 'true');
+    expect(outsideMonthCell!.closest('td')).not.toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+
+    fireEvent.keyUp(outsideMonthCell!, { key: ' ' });
+    await user.click(
+      screen.getByRole('button', { name: /^Friday, 8 September 2023/ }),
+    );
+    expect(onChange).toHaveBeenCalled();
+  });
+
+  test('keeps unavailable outside month dates disabled', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    render(
+      <RangeCalendar
+        {...defaultProps}
+        showOutsideMonth
+        isDateUnavailable={date => date.month === 8 && date.day === 31}
+        onChange={onChange}
+      />,
+    );
+    const august31 = screen.getByRole('button', {
+      name: /^Thursday, 31 August 2023/,
+    });
+    expect(august31).toHaveAttribute('aria-disabled', 'true');
+    expect(august31.closest('td')).toHaveAttribute('aria-disabled', 'true');
+    await user.click(august31);
+    await user.click(
+      screen.getByRole('button', { name: /^Friday, 8 September 2023/ }),
+    );
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  test('keeps outside month dates disabled when the calendar is disabled', () => {
+    const { container } = render(
+      <RangeCalendar {...defaultProps} showOutsideMonth disabled />,
+    );
+    const outsideMonthCell = container.querySelector(
+      '.eds-datepicker__calendar__grid__cell--outside-month--visible',
+    ) as HTMLElement;
+    expect(outsideMonthCell).toHaveAttribute('aria-disabled', 'true');
+    expect(outsideMonthCell.closest('td')).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   test('has no accessibility violations', async () => {
