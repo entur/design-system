@@ -27,6 +27,11 @@
         "source": "/monster/monster/footer{,/}",
         "destination": "/komponenter/navigasjon/footer/beta",
         "type": 301
+      },
+      {
+        "source": "/komponenter/ressurser/typography/beta{,/}",
+        "destination": "/komponenter/ressurser/typography",
+        "type": 301
       }
     ],
     "rewrites": [
