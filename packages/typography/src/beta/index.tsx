@@ -1,22 +1,31 @@
-// Beta typography components - experimental features
-// These components may have breaking changes in future releases
+// The old path to the new typography, removed together with @entur/typography/legacy
+import {
+  Heading as StableHeading,
+  Text as StableText,
+  Link as StableLink,
+  Label as StableLabel,
+  UnorderedList as StableUnorderedList,
+  NumberedList as StableNumberedList,
+  ListItem as StableListItem,
+  TextContainer as StableTextContainer,
+} from '@entur/typography';
 
-import { warnAboutMissingStyles } from '@entur/utils';
-import { warnAboutGlobalStyles } from './utils/warnAboutGlobalStyles';
-import './index.scss';
-
-// Beta still relies on the base typography styles
-warnAboutMissingStyles('typography');
-warnAboutGlobalStyles();
-
-export { Heading } from './components/Heading';
-export { Text } from './components/Text';
-export { Link } from './components/Link';
-export { Label } from './components/Label';
-export { UnorderedList } from './components/UnorderedList';
-export { NumberedList } from './components/NumberedList';
-export { ListItem } from './components/ListItem';
-export { TextContainer } from './components/TextContainer';
+/** @deprecated Import `Heading` from `@entur/typography`. */
+export const Heading = StableHeading;
+/** @deprecated Import `Text` from `@entur/typography`. */
+export const Text = StableText;
+/** @deprecated Import `Link` from `@entur/typography`. */
+export const Link = StableLink;
+/** @deprecated Import `Label` from `@entur/typography`. */
+export const Label = StableLabel;
+/** @deprecated Import `UnorderedList` from `@entur/typography`. */
+export const UnorderedList = StableUnorderedList;
+/** @deprecated Import `NumberedList` from `@entur/typography`. */
+export const NumberedList = StableNumberedList;
+/** @deprecated Import `ListItem` from `@entur/typography`. */
+export const ListItem = StableListItem;
+/** @deprecated Import `TextContainer` from `@entur/typography`. */
+export const TextContainer = StableTextContainer;
 
 export type {
   HeadingComponent,
@@ -24,7 +33,7 @@ export type {
   HeadingProps,
   TypographyHeadingSize,
   TypographyHeadingVariant,
-} from './components/Heading';
+} from '@entur/typography';
 export type {
   TextComponent,
   TextOwnProps,
@@ -33,32 +42,32 @@ export type {
   TypographyTextVariant,
   TypographyTone,
   TypographyWeight,
-} from './components/Text';
-export type { LinkComponent, LinkOwnProps, LinkProps } from './components/Link';
-export type { LabelOwnProps, LabelProps } from './components/Label';
+} from '@entur/typography';
+export type { LinkComponent, LinkOwnProps, LinkProps } from '@entur/typography';
+export type { LabelOwnProps, LabelProps } from '@entur/typography';
 export type {
   UnorderedListComponent,
   UnorderedListOwnProps,
   UnorderedListProps,
-} from './components/UnorderedList';
+} from '@entur/typography';
 export type {
   NumberedListComponent,
   NumberedListOwnProps,
   NumberedListProps,
-} from './components/NumberedList';
+} from '@entur/typography';
 export type {
   ListItemComponent,
   ListItemOwnProps,
   ListItemProps,
-} from './components/ListItem';
+} from '@entur/typography';
 export type {
   TextContainerComponent,
   TextContainerOwnProps,
   TextContainerProps,
-} from './components/TextContainer';
+} from '@entur/typography';
 
 export type {
   TypographySize,
   TypographySpacing,
   TypographySpacingProps,
-} from './types';
+} from '@entur/typography';

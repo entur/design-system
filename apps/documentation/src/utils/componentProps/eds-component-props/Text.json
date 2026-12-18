@@ -10,13 +10,13 @@
       "name": "spacing",
       "declarations": [
         {
-          "fileName": "packages/typography/src/beta/types.ts",
+          "fileName": "packages/typography/src/types.ts",
           "name": "TypeLiteral"
         }
       ],
       "required": false,
       "type": {
-        "name": "\"s\" | \"none\" | \"2xs\" | \"xs\" | \"m\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\" | \"12xl\" | \"13xl\" | { top?: \"s\" | \"none\" | \"2xs\" | \"xs\" | ... 15 more ... | undefined; bottom?: \"s\" | ... 18 more ... | undefined; } | undefined"
+        "name": "\"s\" | \"xs\" | \"m\" | \"lg\" | \"xl\" | \"none\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\" | \"12xl\" | \"13xl\" | { top?: \"s\" | \"xs\" | \"m\" | \"lg\" | \"xl\" | ... 14 more ... | undefined; bottom?: \"s\" | ... 18 more ... | undefined; } | undefined"
       }
     },
     "size": {
@@ -25,7 +25,7 @@
       "name": "size",
       "declarations": [
         {
-          "fileName": "packages/typography/src/beta/components/Text.tsx",
+          "fileName": "packages/typography/src/components/Text.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -40,7 +40,7 @@
       "name": "weight",
       "declarations": [
         {
-          "fileName": "packages/typography/src/beta/components/Text.tsx",
+          "fileName": "packages/typography/src/components/Text.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -55,7 +55,7 @@
       "name": "tone",
       "declarations": [
         {
-          "fileName": "packages/typography/src/beta/components/Text.tsx",
+          "fileName": "packages/typography/src/components/Text.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -70,7 +70,7 @@
       "name": "variant",
       "declarations": [
         {
-          "fileName": "packages/typography/src/beta/components/Text.tsx",
+          "fileName": "packages/typography/src/components/Text.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -85,7 +85,7 @@
       "name": "children",
       "declarations": [
         {
-          "fileName": "packages/typography/src/beta/components/Text.tsx",
+          "fileName": "packages/typography/src/components/Text.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -100,7 +100,7 @@
       "name": "trim",
       "declarations": [
         {
-          "fileName": "packages/typography/src/beta/components/Text.tsx",
+          "fileName": "packages/typography/src/components/Text.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -115,7 +115,7 @@
       "name": "maxLines",
       "declarations": [
         {
-          "fileName": "packages/typography/src/beta/components/Text.tsx",
+          "fileName": "packages/typography/src/components/Text.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -130,7 +130,7 @@
       "name": "className",
       "declarations": [
         {
-          "fileName": "packages/typography/src/beta/components/Text.tsx",
+          "fileName": "packages/typography/src/components/Text.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -160,7 +160,7 @@
       "name": "ref",
       "declarations": [
         {
-          "fileName": "packages/typography/src/beta/components/Text.tsx",
+          "fileName": "packages/typography/src/components/Text.tsx",
           "name": "TypeLiteral"
         }
       ],

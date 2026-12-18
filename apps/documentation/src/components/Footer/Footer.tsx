@@ -2,7 +2,7 @@ import React, { RefObject } from 'react';
 import classNames from 'classnames';
 import { EmailIcon, FigmaIcon, GithubIcon } from '@entur/icons';
 import { Link as GatsbyLink } from 'gatsby';
-import { Link } from '@entur/typography/beta';
+import { Link } from '@entur/typography';
 import { Footer as EnturFooter } from '@entur/menu/beta';
 
 import { useConsent } from '@providers/ConsentProvider';

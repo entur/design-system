@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { PrimaryButton } from '@entur/button';
-import { Heading } from '@entur/typography/beta';
+import { Heading } from '@entur/typography';
 
 import { useConsent } from '@providers/ConsentProvider';
 import { saveAllConsents } from 'src/utils/cmpUtils';

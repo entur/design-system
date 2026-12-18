@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 
 import './TypographyDisplay.scss';
 

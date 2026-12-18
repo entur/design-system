@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 import { PackageChangelog } from './PackageChangelog';
 import { SkillsChangelog } from './SkillsChangelog';
 import { ComponentIcon, GithubIcon, SourceCodeIcon } from '@entur/icons';
