@@ -17,6 +17,37 @@ Where each generation is imported from depends on the version of `@entur/typogra
 
 The full and partial migrations upgrade to 4.x, so the rest of this skill imports the new typography from `@entur/typography` and the old components from `@entur/typography/legacy`.
 
+## Check that this skill is current
+
+Before you start, compare the installed plugin with the newest version in Entur's marketplace:
+
+```bash
+node -e '
+const { execSync } = require("child_process");
+let installed = "";
+try {
+  installed = JSON.parse(execSync("claude plugin list --json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))
+    .find(p => p.id === "entur-linje@entur")?.version.slice(0, 12) ?? "";
+} catch {}
+fetch("https://raw.githubusercontent.com/entur/ai/main/.claude-plugin/marketplace.json", { signal: AbortSignal.timeout(5000) })
+  .then(r => r.json())
+  .then(m => {
+    const latest = m.plugins.find(p => p.name === "entur-linje")?.source?.sha?.slice(0, 12) ?? "";
+    console.log(!installed || !latest ? "unknown" : installed === latest ? "current" : "outdated");
+  })
+  .catch(() => console.log("unknown"));
+'
+```
+
+- **outdated:** tell the user that a newer version of this skill exists, and that this one may give outdated advice. Give them these commands to run in a terminal, then `/reload-plugins` in Claude Code. Ask whether to go on with this version or stop while they update.
+
+  ```bash
+  claude plugin marketplace update entur
+  claude plugin update entur-linje@entur
+  ```
+
+- **current** or **unknown:** go on without saying anything. `unknown` means the plugin isn't installed through Claude Code, or the marketplace can't be reached.
+
 ## Modes
 
 Whatever the mode, if the project ends up on 4.x, run the pre-upgrade checks first: step 2 of [references/upgrade-only.md](references/upgrade-only.md) (tools and CSS layers), and "On 4.x, check libraries outside `@entur/*`" in its step 3. They matter also when the project already imports from `/legacy` or uses only `/beta`. The upgrade-only mode runs them itself.
