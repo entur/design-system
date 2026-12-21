@@ -236,6 +236,8 @@ No trailer needed for minor AI assistance.
 
 ## Further Reading
 
+For a compromised package, a leaked secret, a defaced documentation site or a cost spike, point to the emergency stop runbook in the internal repo `entur/design-system-infrastructure` (`docs/nødstopp.md`). Do not publish to npm while it is in effect.
+
 Packages carry their own `AGENTS.md` where they need one:
 
 - [packages/icons/AGENTS.md](packages/icons/AGENTS.md) — icon build pipeline, adding/renaming icons, SVG format
