@@ -94,13 +94,7 @@ const writeDoc = (name, category, override) => {
   );
 };
 
-const layers = readFileSync(join(PKGS, 'utils/dist/layers.scss'), 'utf8')
-  .split('\n')
-  .filter(l => /^@layer [^{]+;$/.test(l.trim()))
-  .join('\n');
-css.push(
-  `/* cascade layer order from @entur/utils/styles/layers */\n${layers}\n`,
-);
+// The typography stylesheet declares its own eds layer order (ADR 18)
 // Package stylesheets only inline the tokens they use, so every token file is added; the
 // bare-specifier @import in semantic.css cannot resolve here and is dropped.
 for (const f of [
