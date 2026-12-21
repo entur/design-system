@@ -9,5 +9,6 @@
 @use './fonts';
 @use './componentVariables';
 @use './text-spacing';
+@use './base';
 @use './legacy/legacy';
 @forward './componentVariables';
