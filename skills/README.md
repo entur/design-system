@@ -24,7 +24,12 @@ The skills are supported in [Claude Code](https://docs.anthropic.com/en/docs/cla
 /plugin install entur-linje@entur
 ```
 
-This installs all six skills with their reference files on disk. The marketplace pins the plugin to a reviewed commit in this repo, so a new version reaches you when entur/ai moves that pin. Run `/plugin update` to get it.
+This installs all six skills with their reference files on disk. The marketplace pins the plugin to a reviewed commit in this repo, so a new version reaches you when entur/ai moves that pin. Run these in your terminal to get it, then `/reload-plugins` in an open session:
+
+```
+claude plugin marketplace update entur
+claude plugin update entur-linje@entur
+```
 
 The skills only read their own files from the installed plugin. Pointing an agent at a skill on GitHub or linje.entur.no is not supported.
 
