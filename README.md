@@ -262,6 +262,10 @@ Build jobs read the Node version from `.nvmrc`. Firebase deployment jobs use [en
 
 Entur Designsystem documentation is connected to PostHog to provide analytics about our users. The data collected is anonymous and does not uses cookies etc. [Link to project](https://eu.posthog.com/home).
 
+### Security and cost incidents
+
+If an `@entur/*` package is compromised, a secret leaks, the documentation site shows harmful content or costs rise out of control, follow the emergency stop runbook in the internal repo [entur/design-system-infrastructure](https://github.com/entur/design-system-infrastructure/blob/main/docs/n%C3%B8dstopp.md). Stop publishing to npm until the incident is resolved.
+
 ## Contributing
 
 Want to contribute? Great! Follow the [usage](#usage) guide and make a PR with you changes. To not waste your own time, it's recommended you contact the designs system team (@entur/team-designsystem) beforehand directly or via Slack ([#talk-designsystem](https://entur.slack.com/archives/CMTU7MY3V)) to make sure the feature/fix is wanted.
