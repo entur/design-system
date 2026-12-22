@@ -346,9 +346,9 @@ describe('majorsOfRange', () => {
   it.each([
     ['^3.0.4', [3]],
     ['~4.0.0', [4]],
-    ['>=3.2.0', [3]],
     ['4.0.0', [4]],
     ['v4.1.0', [4]],
+    ['4.0.0-next.2', [4]],
     ['^3.0.0 || ^4.0.0', [3, 4]],
   ])('reads %s', (range, majors) => {
     expect(majorsOfRange(range)).toEqual(majors);
@@ -362,6 +362,9 @@ describe('majorsOfRange', () => {
     'next',
     '<4.0.0',
     'github:entur/x',
+    '>=3.2.0',
+    '>=3.2.0 <5.0.0',
+    '3.2.0 - 4.0.0',
   ])('gives up on %s', range => {
     expect(majorsOfRange(range)).toBeNull();
   });
@@ -489,6 +492,40 @@ describe('buildTypographySummary: generation by import path and version', () => 
 
     expect(summary.oldInstanceCount).toBe(0);
     expect(summary.usesOld).toBe(true);
+  });
+
+  it('counts a namespace import from the 3.x main entry as old', () => {
+    const summary = buildTypographySummary({
+      designSystemPackages: [pkg({ version: '^3.3.0' })],
+      componentUsage: [],
+      cssOverrides: [],
+      importUsage: [
+        importOf({
+          symbolName: '*',
+          importStyle: 'namespace',
+          symbolType: 'unknown',
+        }),
+      ],
+    });
+
+    expect(summary.usesOld).toBe(true);
+  });
+
+  it('does not count a namespace import from the 4.x main entry as old', () => {
+    const summary = buildTypographySummary({
+      designSystemPackages: [pkg({ version: '^4.0.0' })],
+      componentUsage: [],
+      cssOverrides: [],
+      importUsage: [
+        importOf({
+          symbolName: '*',
+          importStyle: 'namespace',
+          symbolType: 'unknown',
+        }),
+      ],
+    });
+
+    expect(summary.usesOld).toBe(false);
   });
 
   it('ignores imports of types and helpers', () => {

@@ -105,10 +105,10 @@ export function majorsOfRange(range: string): number[] | null {
   const majors: number[] = [];
   for (const alternative of trimmed.split('||')) {
     const part = alternative.trim().replace(/^npm:@entur\/typography@/, '');
-    if (part.startsWith('<')) return null;
-    const match = /^[\^~>=v\s]*(\d+)(?:[.\s-]|$)/.exec(part);
+    // One comparator only: `>=3.2.0 <5.0.0` and `3.2.0 - 4.0.0` span two majors
+    const match = /^(\^|~|v)?(\d+)(\.[\w.+-]*)?$/.exec(part);
     if (!match) return null;
-    majors.push(Number(match[1]));
+    majors.push(Number(match[2]));
   }
   return majors.length ? majors : null;
 }
@@ -203,8 +203,14 @@ export function buildTypographySummary({
   const importsOld = importUsage.some(
     entry =>
       entry.packageName === TYPOGRAPHY_PACKAGE &&
-      entryGeneration(entry.symbolName, entry.deepImportPath, majorVersion) ===
-        'old',
+      // `import * as Typo` from the 3.x main entry reaches the old components
+      (entry.symbolName === '*' && !entry.deepImportPath
+        ? majorVersion !== null && majorVersion < 4
+        : entryGeneration(
+            entry.symbolName,
+            entry.deepImportPath,
+            majorVersion,
+          ) === 'old'),
   );
 
   let newInstanceCount = 0;
