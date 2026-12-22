@@ -123,6 +123,28 @@ WHERE scan_timestamp = (SELECT max(scan_timestamp) FROM bigquery.repo_symbol_usa
 GROUP BY package_name, symbol_name, entry ORDER BY symbol_name, entry
 ```
 
+### Who still uses the old typography
+
+ADR 7 removes `@entur/typography/legacy` once old typography is used in at most 5 active repos. `typography_uses_old` counts old components from `/legacy`, names only the old typography has, and shared names from the 3.x main entry, including imports that never render as JSX. Active means pushed within six months.
+
+```sql
+SELECT repo_name, typography_major_version AS major,
+       typography_old_instance_count AS old, typography_generation_unknown_count AS unknown,
+       typography_imports_unknown_generation AS unknown_imports
+FROM bigquery.repos
+WHERE scan_timestamp = (SELECT max(scan_timestamp) FROM bigquery.repos)
+  AND (typography_uses_old OR typography_generation_unknown_count > 0
+       OR typography_imports_unknown_generation)
+  AND NOT archived
+  AND parseDateTimeBestEffortOrNull(pushed_at) > now() - INTERVAL 6 MONTH
+ORDER BY old DESC
+```
+
+- The generation columns (`typography_uses_old` and the counts next to it) exist only from the scan after they were added. Older rows have NULL, so trend them from that scan on.
+- `typography_uses_new`, `typography_uses_legacy` and `typography_new_share` classify by name only and feed the adoption KR. Don't mix them with the generation columns in one trend.
+- Report `unknown` next to `old`, and count repos with only `unknown` or `typography_imports_unknown_generation` as possible old use until someone has checked them.
+- `ds_catalog` describes the latest release. A 3.x repo imports `Heading1` from the package root, which the 4.x catalog only has under `/legacy`, so joins on the entry point miss it. Its prop values are still recorded. It counts shared names from the main entry in repos whose major can't be read, such as `workspace:` ranges or a monorepo on both 3.x and 4.x.
+
 ### Components nobody renders
 
 ```sql

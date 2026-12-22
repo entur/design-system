@@ -41,7 +41,8 @@ so they have to keep working through the switch.
 * Our own packages import from `/legacy` until they are migrated. Console
   warnings for `/legacy` wait until they are.
 * `/legacy` is removed in the first major after whichever comes first: it is
-  used in at most 5 active repos (pushed within 6 months), or 12 months have
+  used in at most 5 active repos (pushed within 6 months), counting old
+  components from `/legacy` and from the 3.x main entry, or 12 months have
   passed since the major that switched the main entry. The date is announced
   with that major. `/beta` goes with it.
 * A stable package may import another package's subpath. Consumers' tools

@@ -149,7 +149,19 @@ rather than something recomputed from component rows each time:
 - **Typography** — `typography_has_package`, `typography_version`, `typography_is_dev_dependency`,
   `typography_uses_new`, `typography_uses_legacy`, `typography_new_instance_count`,
   `typography_legacy_instance_count`, `typography_new_share`, `typography_class_override_count`,
-  `typography_class_override_legacy_count`, `typography_class_override_beta_count`
+  `typography_class_override_legacy_count`, `typography_class_override_beta_count`.
+  These classify by component name only, so their meaning stays the same across the 4.0 release.
+  `Label` counts as legacy and `Link`, `Blockquote` and the lists as shared, from any entry point.
+- **Typography generation** — `typography_major_version`, `typography_uses_old`,
+  `typography_old_instance_count`, `typography_current_instance_count`,
+  `typography_generation_unknown_count`, `typography_legacy_entry_instance_count`,
+  `typography_beta_entry_instance_count`. These use the import path and the installed major:
+  `/legacy` is old, `/beta` is current, and names in both generations from the main entry are old
+  on 3.x and current on 4.x. Names only one generation has are classified by name. When the major
+  is unknown, or the repo declares more than one, shared names from the main entry count as unknown.
+  `typography_uses_old` also counts imports that never render as JSX, such as `styled(Heading1)`, and
+  `typography_imports_unknown_generation` flags such imports when the major is unknown.
+  Enum props of `/legacy` components are also recorded when a 3.x repo imports them from the root.
 - **Colour tokens** — `color_analysis_complete`, `color_style_files_scanned`,
   `color_token_usage_count`, `color_token_distinct_count`, `color_token_legacy_count`,
   `color_token_new_count`, `hardcoded_color_count`, `hardcoded_color_matching_token_count`
