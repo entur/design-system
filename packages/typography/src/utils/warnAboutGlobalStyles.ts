@@ -1,5 +1,5 @@
 const GUIDE_URL =
-  'https://github.com/entur/design-system/blob/main/skills/entur-web-development/references/css-layers.md#the-beta-typography-and-your-global-css';
+  'https://github.com/entur/design-system/blob/main/skills/entur-web-development/references/css-layers.md#the-typography-and-your-global-css';
 
 const COMPARED_PROPERTIES = [
   'font-size',
@@ -132,7 +132,7 @@ export function warnAboutGlobalStyles(): void {
 
 ${conflicts.map(conflict => `  - ${conflict}`).join('\n')}
 
-CSS outside a cascade layer always wins over the typography, which sits in layers. Move resets into \`@layer core.reset\` and element styles into \`@layer core.base\`, with the layer order declared first:
+CSS outside a cascade layer always wins over the typography, which sits in layers. Put your resets and element styles in layers below \`eds\`, with the layer order declared first, for example \`@layer reset, base, eds;\`:
 ${GUIDE_URL}`,
     );
   }, 1000);

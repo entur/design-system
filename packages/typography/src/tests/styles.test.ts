@@ -115,3 +115,35 @@ describe('spacing scale', () => {
     ).toEqual(Array.from(steps).sort());
   });
 });
+
+describe('cascade layers', () => {
+  // The same load paths as the build in vite.config.ts
+  const css = compile(path.resolve(__dirname, '../index.scss'), {
+    loadPaths: [
+      path.resolve(__dirname, '../../..'),
+      path.resolve(__dirname, '../../../../node_modules'),
+    ],
+  }).css;
+  const layerNames = (statement: string) =>
+    statement
+      .replace(/@layer|[{;]/g, '')
+      .split(',')
+      .map(name => name.trim());
+
+  // The eds name keeps our layers apart from an app's or Tailwind's (ADR 18)
+  test('declares the eds order first', () => {
+    const first = css.match(/@layer[^{;]*;/)?.[0] ?? '';
+    expect(layerNames(first)).toEqual([
+      'eds.reset',
+      'eds.base',
+      'eds.components',
+    ]);
+  });
+
+  test('puts every layer block under eds', () => {
+    const outside = Array.from(css.matchAll(/@layer[^{;]*[{;]/g))
+      .flatMap(match => layerNames(match[0]))
+      .filter(name => name.split('.')[0] !== 'eds');
+    expect(outside).toEqual([]);
+  });
+});

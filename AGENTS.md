@@ -86,7 +86,7 @@ package.json
 
 - **Polymorphic components:** Many components accept an `as` prop for element composition (e.g. Button can render as `<a>`)
 - **Forward refs:** Components that forward refs and have an `as` prop use `forwardRefPolymorphic` ([ADR 1](doc/adr/0001-polymorphic-forwardref.adoc))
-- **CSS:** BEM naming with `eds-` prefix, SCSS modules, cascade layers via `@entur/utils/styles/layers`
+- **CSS:** BEM naming with `eds-` prefix, SCSS modules. CSS in cascade layers uses the `eds` layer and its sublayers, never generic names like `core` or `components` ([ADR 18](doc/adr/0018-typography-eds-layer.adoc))
 - **Dual output:** Each package builds to ESM + CJS with separate CSS bundle and `.d.ts` files
 - **Design tokens:** `@entur/tokens` provides shared tokens as CSS custom properties, SCSS variables, and JS exports
 - **Internal exports:** A building block only other `@entur/*` packages use starts its JSDoc with `Internal: only for @entur/* packages, no semver guarantee.` Don't use `@internal` for it: `stripInternal` hides it from our other packages too ([ADR 3](doc/adr/0003-internal-exports.adoc))

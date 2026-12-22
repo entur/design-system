@@ -1,0 +1,2 @@
+// The typography's own cascade layer, so it can't merge with layers in the app (ADR 18)
+@layer eds.reset, eds.base, eds.components;

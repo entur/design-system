@@ -1,4 +1,5 @@
-@layer core, third-party, components, utilities, app;
+/* Deprecated: removed in @entur/utils 1.0.0. Declare your own order with eds in it (ADR 18) */
+@layer core, third-party, eds, components, utilities, app;
 @layer core.reset, core.tokens, core.base;
 @layer third-party.imports, third-party.overrides;
 @layer components.primitives, components.composites, components.overrides;

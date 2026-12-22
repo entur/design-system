@@ -1,4 +1,5 @@
-// Base text and the loaded-styles marker, shared by the new and the legacy components
+// Base text and the loaded-styles marker, shared by the new and the legacy components.
+// Unlayered like /legacy, so it looks the same in every app (ADR 18)
 @use '@entur/tokens/dist/styles.scss' as t;
 @use '@entur/tokens/dist/base.scss' as *;
 @use '@entur/utils/dist/breakpoints.scss' as *;

@@ -69,10 +69,18 @@ Scanner data from 2026-12-02 (130 repos scanned):
       changelog says so.
 12. **The majors ship as two separate PRs:** one for typography 4.0 (phase B) and one for
     the 0.x packages (phase C).
+
     - They do not depend on each other, so either can be released first.
     - Typography 4.0 is not held back by the Lerna work the 0.x bumps need.
     - Each package still gets exactly one major. The cost is that dependent packages get
       a patch with new dependency ranges twice.
+
+13. **The typography CSS moves to its own `eds` cascade layer in 4.0.0**
+    ([ADR 18](adr/0018-typography-eds-layer.adoc)).
+    - The new typography and the legacy `*` reset go into `eds.reset`, `eds.base` and
+      `eds.components`. The legacy classes and `:root` styles stay unlayered until `/legacy`
+      is removed, so moving to `/legacy` still changes nothing visually.
+    - `@entur/utils/styles/layers` is removed in `@entur/utils` 1.0.0 (phase C).
 
 ## Expected versions
 
@@ -245,7 +253,7 @@ One PR with one commit per package. It can be released before or after phase B.
 
 ### C2. 0.x to 1.0.0
 
-- **utils.** Remove `useRandomId`.
+- **utils.** Remove `useRandomId` and `@entur/utils/styles/layers` (ADR 18).
 - **a11y, alert, chip, fileupload, grid, loader, tab.** One commit per package, each with a `BREAKING
 CHANGE` footer and a file change in the package (for example its README: "Stable API from
   1.0.0").

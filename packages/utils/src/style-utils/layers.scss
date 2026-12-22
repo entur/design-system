@@ -1,5 +1,8 @@
-// Top-level layer order (lowest to highest precedence)
-@layer core, third-party, components, utilities, app;
+// Deprecated: removed in @entur/utils 1.0.0. Declare your own order with eds in it (ADR 18)
+@warn '@entur/utils/styles/layers is deprecated and will be removed in @entur/utils 1.0.0. Declare your own @layer order with eds in it.';
+
+// Top-level layer order (lowest to highest precedence). eds is the typography from 4.0
+@layer core, third-party, eds, components, utilities, app;
 
 // Foundation: resets, design tokens (CSS variables), and base element styles
 @layer core.reset, core.tokens, core.base;
