@@ -1,0 +1,5 @@
+@use 'sass:meta';
+
+@layer core.reset {
+  @include meta.load-css('modern-normalize/modern-normalize.css');
+}

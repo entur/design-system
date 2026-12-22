@@ -26,7 +26,7 @@
     },
     "./styles": "./dist/styles.css",
     "./styles/no-base-tokens": "./dist/styles.no-base-tokens.css",
-    "./beta/styles": "./dist/beta/styles/index.css",
+    "./beta/styles": "./dist/beta/styles.css",
     "./fonts/*": "./fonts/*",
     "./dist/styles.css": "./dist/styles.css",
     "./dist/styles.no-base-tokens.css": "./dist/styles.no-base-tokens.css",
@@ -57,7 +57,7 @@
     "build:beta": "vite build --config vite.config.beta.ts",
     "build:legacy": "vite build --config vite.config.legacy.ts",
     "test": "jest",
-    "lint:styles": "stylelint 'src/beta**/*.{css,scss}'  --ignore-path ../../.gitignore",
+    "lint:styles": "stylelint 'src/**/*.{css,scss}' --ignore-pattern 'src/legacy/**' --ignore-pattern 'src/componentVariables.scss' --ignore-path ../../.gitignore",
     "start": "vite build --watch",
     "start:beta": "vite build --config vite.config.beta.ts --watch",
     "typecheck": "tsc -p tsconfig.json --noEmit --rootDir ../.."

@@ -1,6 +1,6 @@
 import React from 'react';
 import './ColorCard.scss';
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 import { CopyableText } from '@entur/alert';
 import classNames from 'classnames';
 

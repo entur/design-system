@@ -24,7 +24,19 @@ export * from '@entur/table';
 export * from '@entur/tokens';
 export * from '@entur/tooltip';
 export * from '@entur/travel';
+// The new typography wins where a legacy component has the same name
 export * from '@entur/typography/legacy';
+export {
+  Heading,
+  Text,
+  Link,
+  Label,
+  UnorderedList,
+  NumberedList,
+  ListItem,
+  TextContainer,
+} from '@entur/typography';
+// Kept so older snippets with Beta.Heading still run
 export * as Beta from '@entur/typography/beta';
 
 export { TestBench } from './TestBench';

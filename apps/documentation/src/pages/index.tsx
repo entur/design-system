@@ -14,7 +14,7 @@ import {
 } from '@entur/icons';
 import { Contrast, NavigationCard } from '@entur/layout';
 import { colors } from '@entur/tokens';
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 import { useWindowDimensions } from '@entur/utils';
 
 import Footer from '@components/Footer/Footer';

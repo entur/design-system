@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heading } from '@entur/typography/beta';
+import { Heading } from '@entur/typography';
 import { GridItem } from '@entur/grid';
 import {
   formatDotToVariable,

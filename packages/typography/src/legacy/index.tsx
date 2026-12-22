@@ -1,66 +1,26 @@
-// Legacy typography, re-exported by name from the main entry
-export {
-  Blockquote,
-  BlockquoteFooter,
-  CodeText,
-  EmphasizedText,
-  Heading1,
-  Heading2,
-  Heading3,
-  Heading4,
-  Heading5,
-  Heading6,
-  Label,
-  LeadParagraph,
-  Link,
-  ListItem,
-  NumberedList,
-  Paragraph,
-  PreformattedText,
-  SmallText,
-  StrongText,
-  SubLabel,
-  SubParagraph,
-  UnorderedList,
-} from '@entur/typography';
-export type {
-  BlockquoteProps,
-  BlockquoteFooterProps,
-  CodeTextOwnProps,
-  CodeTextProps,
-  EmphasizedTextOwnProps,
-  EmphasizedTextProps,
-  Heading1OwnProps,
-  Heading1Props,
-  Heading2OwnProps,
-  Heading2Props,
-  Heading3OwnProps,
-  Heading3Props,
-  Heading4OwnProps,
-  Heading4Props,
-  Heading5OwnProps,
-  Heading5Props,
-  Heading6OwnProps,
-  Heading6Props,
-  LabelOwnProps,
-  LabelProps,
-  LeadParagraphOwnProps,
-  LeadParagraphProps,
-  LinkOwnProps,
-  LinkProps,
-  ListItemProps,
-  NumberedListProps,
-  ParagraphOwnProps,
-  ParagraphProps,
-  PreformattedTextOwnProps,
-  PreformattedTextProps,
-  SmallTextOwnProps,
-  SmallTextProps,
-  StrongTextOwnProps,
-  StrongTextProps,
-  SubLabelOwnProps,
-  SubLabelProps,
-  SubParagraphOwnProps,
-  SubParagraphProps,
-  UnorderedListProps,
-} from '@entur/typography';
+// The old typography, removed in a later major. The main entry has the new components.
+import { warnAboutMissingStyles } from '@entur/utils';
+
+warnAboutMissingStyles('typography');
+
+export * from './Blockquote';
+export * from './CodeText';
+export * from './EmphasizedText';
+export * from './Heading1';
+export * from './Heading2';
+export * from './Heading3';
+export * from './Heading4';
+export * from './Heading5';
+export * from './Heading6';
+export * from './Label';
+export * from './LeadParagraph';
+export * from './Link';
+export * from './ListItem';
+export * from './NumberedList';
+export * from './Paragraph';
+export * from './PreformattedText';
+export * from './SmallText';
+export * from './StrongText';
+export * from './SubLabel';
+export * from './SubParagraph';
+export * from './UnorderedList';

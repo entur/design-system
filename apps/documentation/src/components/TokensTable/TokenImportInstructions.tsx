@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text } from '@entur/typography/beta';
+import { Text } from '@entur/typography';
 import { CopyableText, SmallAlertBox } from '@entur/alert';
 import { space } from '@entur/tokens';
 

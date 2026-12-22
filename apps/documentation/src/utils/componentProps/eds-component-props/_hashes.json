@@ -24,7 +24,7 @@
     ]
   },
   "alert/src/CopyableText.tsx": {
-    "hash": "498dc63d5647beb42f3eb4eb0a9da28d",
+    "hash": "3fe10fb999c89cc23321267f0b03115a",
     "outputs": [
       "CopyableText.json"
     ]
@@ -49,13 +49,13 @@
     ]
   },
   "alert/src/ToastProvider.tsx": {
-    "hash": "55efe4cc6a76d996facce58c6d23fea9",
+    "hash": "059133b2bd27ffd4e793ee602a311a26",
     "outputs": [
       "ToastProvider.json"
     ]
   },
   "button/src/Button.tsx": {
-    "hash": "a3d0538b1918dd8155807b7dc35ca769",
+    "hash": "7891716ab72fd7bb91a6274aced10f48",
     "outputs": [
       "Button.json"
     ]
@@ -73,61 +73,61 @@
     ]
   },
   "button/src/IconButton.tsx": {
-    "hash": "1f68886fa5c2e460f7f5047ffcacf128",
+    "hash": "901dd1c9af6884e6e1a9e8ed15528641",
     "outputs": [
       "IconButton.json"
     ]
   },
   "button/src/NegativeButton.tsx": {
-    "hash": "038989decd768250e17193b17f78e652",
+    "hash": "4e75852879fd36cfb38f05da432745d3",
     "outputs": [
       "NegativeButton.json"
     ]
   },
   "button/src/PrimaryButton.tsx": {
-    "hash": "2f0766c4687b91dffffbee20365b5060",
+    "hash": "21a339a6936843e8ec7523c9219adc5b",
     "outputs": [
       "PrimaryButton.json"
     ]
   },
   "button/src/SecondaryButton.tsx": {
-    "hash": "3ab5b2ddea795af3c547b0af0897ba2b",
+    "hash": "2dbbe68c70771034aabdb647df92bdb0",
     "outputs": [
       "SecondaryButton.json"
     ]
   },
   "button/src/SecondarySquareButton.tsx": {
-    "hash": "e5ccbef87d80b21f93823808cbfb8bdd",
+    "hash": "87d1e8e399c0baa7bfc98586f1df6a7d",
     "outputs": [
       "SecondarySquareButton.json"
     ]
   },
   "button/src/SquareButton.tsx": {
-    "hash": "2ddc8792cb1d6ea4ee8a86d8aca66940",
+    "hash": "a134dcc18001491348a9b61cb5964a27",
     "outputs": [
       "SquareButton.json"
     ]
   },
   "button/src/SuccessButton.tsx": {
-    "hash": "9f1d8c8a06a4d1716300cec68a9453c3",
+    "hash": "69988b6a52cf8538520b0215e5c89a85",
     "outputs": [
       "SuccessButton.json"
     ]
   },
   "button/src/SuccessSquareButton.tsx": {
-    "hash": "9b22d12b4ff4ce0640cd7536b91a7332",
+    "hash": "9526191d464b0e5baf30602e676623e0",
     "outputs": [
       "SuccessSquareButton.json"
     ]
   },
   "button/src/TertiaryButton.tsx": {
-    "hash": "fae7ce69572a03ec8c0e3210089b3f91",
+    "hash": "e4fd315376074ce2bc26756830d0a1a3",
     "outputs": [
       "TertiaryButton.json"
     ]
   },
   "button/src/TertiarySquareButton.tsx": {
-    "hash": "fd48e0e8f256ba0b9946bbde05e401ab",
+    "hash": "eebc9dd23af03a5eff8f4dc1996dfbb0",
     "outputs": [
       "TertiarySquareButton.json"
     ]
@@ -174,6 +174,12 @@
       "Calendar.json"
     ]
   },
+  "datepicker/src/DatePicker/CalendarBase.tsx": {
+    "hash": "b1efaa23aaaec28b5f4512c20ca08896",
+    "outputs": [
+      "CalendarBase.json"
+    ]
+  },
   "datepicker/src/DatePicker/CalendarCell.tsx": {
     "hash": "5820e4003d70e4633742888533675f15",
     "outputs": [
@@ -193,7 +199,7 @@
     ]
   },
   "datepicker/src/DatePicker/DatePicker.tsx": {
-    "hash": "2deb1658f1b54907b2840eee0e95730c",
+    "hash": "e8f92b46a93423b9900e339cceeb8714",
     "outputs": [
       "DatePicker.json"
     ]
@@ -202,6 +208,18 @@
     "hash": "1f9c1311a92c345e5a1794c4ff123e86",
     "outputs": [
       "NativeDatePicker.json"
+    ]
+  },
+  "datepicker/src/DatePicker/RangeCalendar.tsx": {
+    "hash": "c9bd7c6274fa3a3491a5f80a2efeaced",
+    "outputs": [
+      "RangeCalendar.json"
+    ]
+  },
+  "datepicker/src/DatePicker/RangeCalendarCell.tsx": {
+    "hash": "78028597a1b5a58cbdb00672075cfdf3",
+    "outputs": [
+      "RangeCalendarCell.json"
     ]
   },
   "datepicker/src/TimePicker/NativeTimePicker.tsx": {
@@ -241,13 +259,13 @@
     ]
   },
   "dropdown/src/Dropdown.tsx": {
-    "hash": "ba699fc49fe2348acccc678d31a237cf",
+    "hash": "ca065ea3e3d60ab48ee5db25dbed7b44",
     "outputs": [
       "Dropdown.json"
     ]
   },
   "dropdown/src/MultiSelect.tsx": {
-    "hash": "ea066a30491aecb5242e7983e30872b3",
+    "hash": "e8074bd5ef6aba821b5fcdb86b91f8e0",
     "outputs": [
       "MultiSelect.json"
     ]
@@ -259,7 +277,7 @@
     ]
   },
   "dropdown/src/SearchableDropdown.tsx": {
-    "hash": "ff86b9bccef1c1278e403ffc9341521c",
+    "hash": "252e49e3730b6d5eeddffe65439fd445",
     "outputs": [
       "SearchableDropdown.json"
     ]
@@ -298,7 +316,7 @@
     ]
   },
   "expand/src/BaseExpandablePanel.tsx": {
-    "hash": "5e7fb08d5b976755f46f34ceb553c5a1",
+    "hash": "ff89a52b19242cebae177147f21bb0de",
     "outputs": [
       "BaseExpandablePanel.json"
     ]
@@ -316,13 +334,13 @@
     ]
   },
   "expand/src/ExpandableText.tsx": {
-    "hash": "7bacaa371cc85c97957dde7c26824b4c",
+    "hash": "24ee59594dbe560fe7ed677660e0024a",
     "outputs": [
       "ExpandableText.json"
     ]
   },
   "expand/src/ExpandableTextButton.tsx": {
-    "hash": "7c3e42fdbc5e087f97ecc213b01fbc02",
+    "hash": "a4320a0dccbce1c8a20f541f39b41595",
     "outputs": [
       "ExpandableTextButton.json"
     ]
@@ -340,19 +358,19 @@
     ]
   },
   "form/src/Checkbox.tsx": {
-    "hash": "8b7b8cb85510cb2741868af5568fea84",
+    "hash": "203a7f15959d3a2808a3080e2c85eee9",
     "outputs": [
       "Checkbox.json"
     ]
   },
   "form/src/FeedbackText.tsx": {
-    "hash": "a57b788b7912f9a4a753ec515eaebd6e",
+    "hash": "4f2dc690e71e045f0c1ebc6bd2403c90",
     "outputs": [
       "FeedbackText.json"
     ]
   },
   "form/src/Fieldset.tsx": {
-    "hash": "fbfbf7e0f5edafb04a107c4da0e540ad",
+    "hash": "b037846aa60f2537395b73cacd81a0da",
     "outputs": [
       "Fieldset.json"
     ]
@@ -370,7 +388,7 @@
     ]
   },
   "form/src/Radio.tsx": {
-    "hash": "c51389fe61d6207532cd244effab8a13",
+    "hash": "fe2ecc76053780bbcef81502409ef32c",
     "outputs": [
       "Radio.json"
     ]
@@ -406,7 +424,7 @@
     ]
   },
   "form/src/VariantProvider.tsx": {
-    "hash": "6dc1961a011929cbe0f9fa996192c8ea",
+    "hash": "fa61f62662d785135e0f5cac9101857b",
     "outputs": [
       "VariantProvider.json"
     ]
@@ -430,127 +448,129 @@
     ]
   },
   "form/src/segmentedControl/SegmentedChoice.tsx": {
-    "hash": "73020f5c733d65db4d72156884b67eef",
+    "hash": "72427bffa5503805a07ee4bac4b98289",
     "outputs": [
       "SegmentedChoice.json"
     ]
   },
   "form/src/segmentedControl/SegmentedControl.tsx": {
-    "hash": "6e93b6a58b5df72724e9fe8e4c015413",
+    "hash": "67c8769422ac9ec08da373cfb08d648f",
     "outputs": [
       "SegmentedControl.json"
     ]
   },
   "grid/src/BaseGrid.tsx": {
-    "hash": "f3956095517b644e2c75d8addee06964",
+    "hash": "f75677483acb904b565d2af794753f6b",
     "outputs": [
       "BaseGrid.json"
     ]
   },
   "grid/src/GridContainer.tsx": {
-    "hash": "857dcb020a6b8cb2d03b919a4a6d6f7a",
+    "hash": "27bf0e90ec28fb1490e425c2994542aa",
     "outputs": [
       "GridContainer.json"
     ]
   },
   "grid/src/GridItem.tsx": {
-    "hash": "5435d0d7ae02683c6900185576626cdd",
+    "hash": "0456ce956b83f6b038d274b984841f69",
     "outputs": [
       "GridItem.json"
     ]
   },
   "layout/src/Badge/Badge.tsx": {
-    "hash": "5cf0ab9623c17561b2b3ecd0e03d8366",
+    "hash": "91f1f6485f3c164a98eb3320f35749b6",
     "outputs": [
       "Badge.json"
     ]
   },
   "layout/src/Badge/BulletBadge.tsx": {
-    "hash": "3044f6252ce7f4f087e87c11b8f756bb",
+    "hash": "4faf962d4eb5c575aa1fca10878ef7e0",
     "outputs": [
       "BulletBadge.json"
     ]
   },
   "layout/src/Badge/NotificationBadge.tsx": {
-    "hash": "2de0230071bb9fe12740bcf78b6cc6cb",
+    "hash": "6974510324c866b57a8ce0d98cc1d405",
     "outputs": [
       "NotificationBadge.json"
     ]
   },
   "layout/src/Badge/StatusBadge.tsx": {
-    "hash": "99290363adec94d6df8d476ecdf6f677",
+    "hash": "9a13c591a064d3d4883b6b2668fb8154",
     "outputs": [
       "StatusBadge.json"
     ]
   },
   "layout/src/BaseCard.tsx": {
-    "hash": "546a518ff6285d390a9f681bdb68be4c",
+    "hash": "6b362c69064c0955a08d07a43646de41",
     "outputs": [
       "BaseCard.json"
     ]
   },
   "layout/src/Contrast.tsx": {
-    "hash": "8bed9c5452e0f2337275ba1c042becb2",
+    "hash": "811a3da07b3deb1d511ceb34b7276733",
     "outputs": [
       "Contrast.json"
     ]
   },
   "layout/src/MediaCard.tsx": {
-    "hash": "9d8ef8b8d9a5bba061eae3e873e82184",
+    "hash": "c3d4b398733d7ac53fd66d7c2d1c40f4",
     "outputs": [
       "MediaCard.json"
     ]
   },
   "layout/src/NavigationCard.tsx": {
-    "hash": "0e466e41037e7a2a93ed48d40ee97940",
+    "hash": "dbb6bab5f81e6280145845e4e0dee4fd",
     "outputs": [
       "NavigationCard.json"
     ]
   },
   "layout/src/Tag.tsx": {
-    "hash": "63d732f6f217381798126e234d6f2dda",
+    "hash": "3a7e07a85a5611a60c3b6f70d787522a",
     "outputs": [
       "Tag.json"
     ]
   },
   "layout/src/beta/Flex/Flex.tsx": {
-    "hash": "db996c0330db513f7ee923ecd7fcfc19",
+    "hash": "97a3e131ee44f684428d33ac49c62b2b",
     "outputs": [
       "Flex.json"
     ]
   },
   "layout/src/beta/Flex/FlexSpacer.tsx": {
-    "hash": "d91467b79b4833bfe886daf560c472b3",
+    "hash": "347b84e5e3816ed854762df6ac1993e0",
     "outputs": [
       "FlexSpacer.json"
     ]
   },
   "layout/src/beta/Grid/Grid.tsx": {
-    "hash": "6aee34dcc276fcdd9b803aa8a97d0c78",
+    "hash": "770145d50bb895284d63e65bd0257c8b",
     "outputs": [
       "Grid.json"
     ]
   },
   "layout/src/beta/Grid/GridItem.tsx": {
-    "hash": "f8b5944317bef6abe334c87aa91d6ec4",
+    "hash": "e58496eba15816a2ee02a0e5be128e73",
     "outputs": [
       "GridItem.json"
     ]
   },
-  "layout/src/beta/LayoutProvider/LayoutProvider.tsx": {
-    "hash": "693792318fe331399c1e6c0ee284e49d",
-    "outputs": [
-      "LayoutProvider.json"
-    ]
-  },
   "layout/src/beta/templates/Sidebar.tsx": {
-    "hash": "d0b810a2805ef35c3375b19d44bec48e",
+    "hash": "474a2039417d9a04b0a55e4b1db09cff",
     "outputs": [
       "Template.Portal.Sidebar.json"
     ]
   },
+  "layout/src/beta/templates/b2bapp/B2BApp.tsx": {
+    "hash": "ac678ffdd74133ed5b66a53bafda92d7",
+    "outputs": [
+      "Template.B2BApp.Main.json",
+      "Template.B2BApp.Sidebar.json",
+      "Template.B2BApp.json"
+    ]
+  },
   "layout/src/beta/templates/portal/Portal.tsx": {
-    "hash": "125ef2b72e9369e093b1bd26b855d986",
+    "hash": "2f3db64e0e4f03a161c96b82da9364f8",
     "outputs": [
       "Template.Portal.json"
     ]
@@ -562,7 +582,7 @@
     ]
   },
   "loader/src/Loader.tsx": {
-    "hash": "1ddc5eda50ccacead300f0564c2f4725",
+    "hash": "32d7b80470e693a72671153948ff0c33",
     "outputs": [
       "Loader.json"
     ]
@@ -598,7 +618,7 @@
     ]
   },
   "menu/src/BreadcrumbItem.tsx": {
-    "hash": "a0ab55ce274859eb95c42671bc25075a",
+    "hash": "6c10b2a1751bd6a678adbe3d30815b35",
     "outputs": [
       "BreadcrumbItem.json"
     ]
@@ -615,8 +635,14 @@
       "CollapsibleSideNavigation.json"
     ]
   },
+  "menu/src/Logo.tsx": {
+    "hash": "72291be88eca580b61e72dda34d4eba5",
+    "outputs": [
+      "Logo.json"
+    ]
+  },
   "menu/src/OverflowMenu.tsx": {
-    "hash": "72489aa68523320adcee54227e27b98a",
+    "hash": "b3f6ed0ef9e03624ab821ecc35045742",
     "outputs": [
       "OverflowMenu.json",
       "OverflowMenuItem.json",
@@ -624,7 +650,7 @@
     ]
   },
   "menu/src/Pagination.tsx": {
-    "hash": "2e714c012a442aad099f283de19163f4",
+    "hash": "072b16cca14477a8efb56a1c1e5bdfda",
     "outputs": [
       "Pagination.json"
     ]
@@ -654,7 +680,7 @@
     ]
   },
   "menu/src/SideNavigationItem.tsx": {
-    "hash": "280526cfea86790ec7a2b83e32131ac3",
+    "hash": "7176f2f9378a0b80fae018196352fb4e",
     "outputs": [
       "SideNavigationItem.json"
     ]
@@ -666,64 +692,106 @@
     ]
   },
   "menu/src/TopNavigationItem.tsx": {
-    "hash": "cc015eb43fe5aea084269f1a68e5af50",
+    "hash": "efae941298d1fd3f11d8c58d0d7692f7",
     "outputs": [
       "TopNavigationItem.json"
     ]
   },
+  "menu/src/beta/Footer/Footer.tsx": {
+    "hash": "8d856b2ca12b8f3edc5ea212ceb157a3",
+    "outputs": [
+      "FooterBrand.json",
+      "FooterLinkGroup.json",
+      "Footer.json"
+    ]
+  },
+  "menu/src/beta/SideNavigation/SideNavigation.tsx": {
+    "hash": "93dbaf58ad45b930463460ab2e5a21f7",
+    "outputs": [
+      "SideNavigationBeta.json"
+    ]
+  },
+  "menu/src/beta/SideNavigation/SideNavigationExpandableItem.tsx": {
+    "hash": "a54ca5f1939b0642caae9d25bac47e65",
+    "outputs": [
+      "SideNavigationBeta.ExpandableItem.json"
+    ]
+  },
+  "menu/src/beta/SideNavigation/SideNavigationGroup.tsx": {
+    "hash": "3b1754c5d86674683a7873f67b7f60b5",
+    "outputs": [
+      "SideNavigationBeta.Group.json"
+    ]
+  },
+  "menu/src/beta/SideNavigation/SideNavigationItem.tsx": {
+    "hash": "b79b1f1105bc768b8c2b6fa45f5e2e2d",
+    "outputs": [
+      "SideNavigationBeta.Item.json"
+    ]
+  },
+  "menu/src/beta/SideNavigation/SideNavigationItemContent.tsx": {
+    "hash": "c886416046368aef63aee8ee7b935275",
+    "outputs": [
+      "SideNavigationBeta.ItemContent.json"
+    ]
+  },
   "modal/src/Drawer.tsx": {
-    "hash": "452f58123c7627b933c2c96ac8c15ddb",
+    "hash": "a76741318540811317378e1919b4e610",
     "outputs": [
       "Drawer.json"
     ]
   },
   "modal/src/Modal.tsx": {
-    "hash": "92f3c041256f7f26be78a45a0a54c663",
+    "hash": "607bf4394901023416a14275fa95a4e9",
     "outputs": [
       "Modal.json"
     ]
   },
   "modal/src/ModalContent.tsx": {
-    "hash": "99d3fd61ba0e2bf4a0f60283e69f0c1f",
+    "hash": "514af18ada04853c392f6cd148a0bdc8",
     "outputs": [
       "ModalContent.json"
     ]
   },
   "modal/src/ModalOverlay.tsx": {
-    "hash": "003739c04ed64cad52ab6234a5bf89b5",
+    "hash": "b29a8eee18f1b1e5f5759f18c7d5eae0",
     "outputs": [
       "ModalOverlay.json"
     ]
   },
   "tab/src/Tab.tsx": {
-    "hash": "8f8ddaeb9140c4d69b2bd0496b9b7ad7",
+    "hash": "05cefc9ee7cc681e5f5878eeed439809",
     "outputs": [
       "Tab.json"
     ]
   },
   "tab/src/TabList.tsx": {
-    "hash": "11e1585f95720eceaba28b31f0786fed",
+    "hash": "476eb479933f9187efe8e03f9a66f38a",
     "outputs": [
       "TabList.json"
     ]
   },
   "tab/src/TabPanel.tsx": {
-    "hash": "a2fa74a20bea62d832da75e34849555a",
+    "hash": "7ba38b1652d69f3ef4339c5b79c62222",
     "outputs": [
       "TabPanel.json"
     ]
   },
   "tab/src/TabPanels.tsx": {
-    "hash": "ff820c25aeca3efb5831d242a484933e",
+    "hash": "0de2bf1ddb853dbac3253539f7527a63",
     "outputs": [
       "TabPanels.json"
     ]
   },
   "tab/src/Tabs.tsx": {
-    "hash": "9b42b5b4c5f5d79b9a9e844947e5856a",
+    "hash": "6d0ce92660e10e4f18677d079d8a4a55",
     "outputs": [
       "Tabs.json"
     ]
+  },
+  "tab/src/TabsContext.tsx": {
+    "hash": "07c14a92c97deccf0daff99c9bf5a2e8",
+    "outputs": []
   },
   "table/src/DataCell.tsx": {
     "hash": "b5a8ef53aafea36422b69a39f0e21517",
@@ -786,7 +854,7 @@
     ]
   },
   "tooltip/src/Popover.tsx": {
-    "hash": "fa5ad3d5a8daef2e412d2e5c194bbbb5",
+    "hash": "ceff1ecd1e9221d4014978b1cfd1eac9",
     "outputs": [
       "Popover.json",
       "PopoverTrigger.json",
@@ -795,7 +863,7 @@
     ]
   },
   "tooltip/src/Tooltip.tsx": {
-    "hash": "3acd9f04a6726e067c39e488f8f3296a",
+    "hash": "7ba1f0ec0dff5925c7b0cd0c09294266",
     "outputs": [
       "Tooltip.json"
     ]
@@ -825,192 +893,187 @@
     ]
   },
   "travel/src/TravelSwitch.tsx": {
-    "hash": "c4e329bed0fd9fd8239ae57277617666",
+    "hash": "9264fa907b8d525575096ccbd7aedc14",
     "outputs": [
       "TravelSwitch.json"
     ]
   },
   "travel/src/TravelTag.tsx": {
-    "hash": "d8457b505a420e9cac5461c8311b7bc2",
+    "hash": "c862460e014dc7b8293e7da77c39ce66",
     "outputs": [
       "TravelTag.json"
     ]
   },
-  "typography/src/BaseHeading.tsx": {
-    "hash": "d5eeb474d1ecc1b3877f75abf1922779",
-    "outputs": [
-      "BaseHeading.json"
-    ]
-  },
-  "typography/src/Blockquote.tsx": {
-    "hash": "b691784d7e82a157dfe256eb4e84e9df",
-    "outputs": [
-      "Blockquote.json",
-      "BlockquoteFooter.json"
-    ]
-  },
-  "typography/src/CodeText.tsx": {
-    "hash": "dea2bc525dea839a2f5cdbb21a62b679",
-    "outputs": [
-      "CodeText.json"
-    ]
-  },
-  "typography/src/EmphasizedText.tsx": {
-    "hash": "743bcf9e41faaf02c45928c8d4762d49",
-    "outputs": [
-      "EmphasizedText.json"
-    ]
-  },
-  "typography/src/Heading1.tsx": {
-    "hash": "b857d2871761b5bb1abd42a08f6a0142",
-    "outputs": [
-      "Heading1.json"
-    ]
-  },
-  "typography/src/Heading2.tsx": {
-    "hash": "2850ceaca808b7deb30ceecfc59b318f",
-    "outputs": [
-      "Heading2.json"
-    ]
-  },
-  "typography/src/Heading3.tsx": {
-    "hash": "f4d1dfa91d656eca60a8829407e1645d",
-    "outputs": [
-      "Heading3.json"
-    ]
-  },
-  "typography/src/Heading4.tsx": {
-    "hash": "9396af97432abfbd05735bbb7833aeee",
-    "outputs": [
-      "Heading4.json"
-    ]
-  },
-  "typography/src/Heading5.tsx": {
-    "hash": "6414f8808c4e50195573dbb1c33a9ab7",
-    "outputs": [
-      "Heading5.json"
-    ]
-  },
-  "typography/src/Heading6.tsx": {
-    "hash": "c9edf5033947bfa9edadb0e39deab1be",
-    "outputs": [
-      "Heading6.json"
-    ]
-  },
-  "typography/src/Label.tsx": {
-    "hash": "b215399f6fd37fb68f4840e54ced68b5",
-    "outputs": [
-      "Label.json"
-    ]
-  },
-  "typography/src/LeadParagraph.tsx": {
-    "hash": "dd5dd5041ef34e170357cac86e8bf3cc",
-    "outputs": [
-      "LeadParagraph.json"
-    ]
-  },
-  "typography/src/Link.tsx": {
-    "hash": "e7f0008fdc14bfe085b5f5cc04f0e5e0",
-    "outputs": [
-      "Link.json"
-    ]
-  },
-  "typography/src/ListItem.tsx": {
-    "hash": "79d53b0da6d4dd8e7fd3b16ed54959e5",
-    "outputs": [
-      "ListItem.json"
-    ]
-  },
-  "typography/src/NumberedList.tsx": {
-    "hash": "a4d0d2bd4ee3848392416bd544c51a4a",
-    "outputs": [
-      "NumberedList.json"
-    ]
-  },
-  "typography/src/Paragraph.tsx": {
-    "hash": "838ea02cb33d26394b1342694e6ea869",
-    "outputs": [
-      "Paragraph.json"
-    ]
-  },
-  "typography/src/PreformattedText.tsx": {
-    "hash": "3c59b3b2dd65a9845ea3ab2f76e2f05e",
-    "outputs": [
-      "PreformattedText.json"
-    ]
-  },
-  "typography/src/SmallText.tsx": {
-    "hash": "b66b42f035a564d900811d6add1256a0",
-    "outputs": [
-      "SmallText.json"
-    ]
-  },
-  "typography/src/StrongText.tsx": {
-    "hash": "3980363822ecdd830a21bd235d926e2c",
-    "outputs": [
-      "StrongText.json"
-    ]
-  },
-  "typography/src/SubLabel.tsx": {
-    "hash": "76e8489b534b276fcfd235d5fa4bdcb4",
-    "outputs": [
-      "SubLabel.json"
-    ]
-  },
-  "typography/src/SubParagraph.tsx": {
-    "hash": "dd73a539c6dc77a8e16b97947be1d107",
-    "outputs": [
-      "SubParagraph.json"
-    ]
-  },
-  "typography/src/UnorderedList.tsx": {
-    "hash": "3ac8ae832c948b0875e92828723a0f13",
-    "outputs": [
-      "UnorderedList.json"
-    ]
-  },
-  "typography/src/beta/components/Blockquote.tsx": {
-    "hash": "66d2bc869d35ca6da0886b0734a070f7",
-    "outputs": [
-      "Blockquote.json",
-      "BlockquoteFooter.json"
-    ]
-  },
-  "typography/src/beta/components/Heading.tsx": {
-    "hash": "63b1ed4a82bd624a40332a0bde821049",
+  "typography/src/components/Heading.tsx": {
+    "hash": "300ba81e9b20cb4bf2291cb4c6207350",
     "outputs": [
       "Heading.json"
     ]
   },
-  "typography/src/beta/components/Link.tsx": {
-    "hash": "5c571d9eadc661d02232c7a79e7ce392",
+  "typography/src/components/Label.tsx": {
+    "hash": "4fe07f92dcef9fcec5a46ca1af019824",
+    "outputs": [
+      "Label.json"
+    ]
+  },
+  "typography/src/components/Link.tsx": {
+    "hash": "04d617afb594858bc16b3e090dcb6b5d",
     "outputs": [
       "Link.json"
     ]
   },
-  "typography/src/beta/components/ListItem.tsx": {
-    "hash": "c81fb69f03495e72dd3ebde5bc38f40e",
+  "typography/src/components/ListItem.tsx": {
+    "hash": "576c14cc75aa20f7f42a91734c7c5027",
     "outputs": [
       "ListItem.json"
     ]
   },
-  "typography/src/beta/components/NumberedList.tsx": {
-    "hash": "9ac611d804832a7be126e40e9afdbec7",
+  "typography/src/components/NumberedList.tsx": {
+    "hash": "247195a9866bf0c85d885426051e9098",
     "outputs": [
       "NumberedList.json"
     ]
   },
-  "typography/src/beta/components/Text.tsx": {
-    "hash": "8cd39703952c87013f81e8ecf59a8eb3",
+  "typography/src/components/Text.tsx": {
+    "hash": "34a2a729c6aa82bfc7b19e8d78576d1e",
     "outputs": [
       "Text.json"
     ]
   },
-  "typography/src/beta/components/UnorderedList.tsx": {
-    "hash": "ba497f4d4aa308ceb6a881a8e5ef9c49",
+  "typography/src/components/TextContainer.tsx": {
+    "hash": "ec0174baf5d4214a12e770af40bcbb52",
+    "outputs": [
+      "TextContainer.json"
+    ]
+  },
+  "typography/src/components/UnorderedList.tsx": {
+    "hash": "e4ce637ce9204740f3ab45b2e0d7a7a6",
     "outputs": [
       "UnorderedList.json"
     ]
+  },
+  "typography/src/legacy/BaseHeading.tsx": {
+    "hash": "f07e664b5565ef93436f7eb0412724c5",
+    "outputs": [
+      "BaseHeading.json"
+    ]
+  },
+  "typography/src/legacy/Blockquote.tsx": {
+    "hash": "633729d2ed78be2bc9ab9676e371fec2",
+    "outputs": [
+      "Blockquote.json",
+      "BlockquoteFooter.json"
+    ]
+  },
+  "typography/src/legacy/CodeText.tsx": {
+    "hash": "90573c8cd741de43eef533e9e38723fb",
+    "outputs": [
+      "CodeText.json"
+    ]
+  },
+  "typography/src/legacy/EmphasizedText.tsx": {
+    "hash": "c13fa689bfdf6745207f0d325a9a19c4",
+    "outputs": [
+      "EmphasizedText.json"
+    ]
+  },
+  "typography/src/legacy/Heading1.tsx": {
+    "hash": "519cb9d29ca24b68012869fec40d826c",
+    "outputs": [
+      "Heading1.json"
+    ]
+  },
+  "typography/src/legacy/Heading2.tsx": {
+    "hash": "78468748da3e4c735eaed57aa1c5f9a9",
+    "outputs": [
+      "Heading2.json"
+    ]
+  },
+  "typography/src/legacy/Heading3.tsx": {
+    "hash": "c3af931aaf492c876cb13110d024f074",
+    "outputs": [
+      "Heading3.json"
+    ]
+  },
+  "typography/src/legacy/Heading4.tsx": {
+    "hash": "9ca5e90e82371a9948c42d07e8b08c20",
+    "outputs": [
+      "Heading4.json"
+    ]
+  },
+  "typography/src/legacy/Heading5.tsx": {
+    "hash": "ec5eb99c3adf8f1887ea0f7bf0f5d58d",
+    "outputs": [
+      "Heading5.json"
+    ]
+  },
+  "typography/src/legacy/Heading6.tsx": {
+    "hash": "98519b0350cce8306f69c59e4c25faeb",
+    "outputs": [
+      "Heading6.json"
+    ]
+  },
+  "typography/src/legacy/Label.tsx": {
+    "hash": "7aab86357bbca6d11cdf0512ad941db4",
+    "outputs": []
+  },
+  "typography/src/legacy/LeadParagraph.tsx": {
+    "hash": "2d88e4b215e357e890cafa9511fa8949",
+    "outputs": [
+      "LeadParagraph.json"
+    ]
+  },
+  "typography/src/legacy/Link.tsx": {
+    "hash": "c678f4b08388e93a846078e86e845ac4",
+    "outputs": []
+  },
+  "typography/src/legacy/ListItem.tsx": {
+    "hash": "4c24863f915ad36c357471dc37ce4804",
+    "outputs": []
+  },
+  "typography/src/legacy/NumberedList.tsx": {
+    "hash": "5ac26b74afd31d6a71ec2c8d8064be19",
+    "outputs": []
+  },
+  "typography/src/legacy/Paragraph.tsx": {
+    "hash": "15e25fac6602de10f5c6709ec31d4b05",
+    "outputs": [
+      "Paragraph.json"
+    ]
+  },
+  "typography/src/legacy/PreformattedText.tsx": {
+    "hash": "10c04a6f71ae956610776c8473dc1cce",
+    "outputs": [
+      "PreformattedText.json"
+    ]
+  },
+  "typography/src/legacy/SmallText.tsx": {
+    "hash": "f4d1fb9c9e845fd162cf2eb502cc3688",
+    "outputs": [
+      "SmallText.json"
+    ]
+  },
+  "typography/src/legacy/StrongText.tsx": {
+    "hash": "b1cf20c689155cf0ab919a9f087236c6",
+    "outputs": [
+      "StrongText.json"
+    ]
+  },
+  "typography/src/legacy/SubLabel.tsx": {
+    "hash": "100a869010dff8af7f6203f60837eba1",
+    "outputs": [
+      "SubLabel.json"
+    ]
+  },
+  "typography/src/legacy/SubParagraph.tsx": {
+    "hash": "6a9ac38a13c81640dc42eac00fc84586",
+    "outputs": [
+      "SubParagraph.json"
+    ]
+  },
+  "typography/src/legacy/UnorderedList.tsx": {
+    "hash": "d026f4d35e872a7eea5ee7f4e31c9457",
+    "outputs": []
   },
   "utils/src/ConditionalWrapper.tsx": {
     "hash": "c5a232b1a25f41b7ec21f9ee23daf2ee",
@@ -1019,93 +1082,9 @@
     ]
   },
   "utils/src/PolymorphicComponent.tsx": {
-    "hash": "c98a4c8755ceb1b523f93006e5d8039f",
-    "outputs": []
-  },
-  "menu/src/Logo.tsx": {
-    "hash": "172752e48291101e8bea678d53c97aeb",
+    "hash": "1eeaa5603144f2fa3a617d3fb692ab84",
     "outputs": [
-      "Logo.json"
-    ]
-  },
-  "datepicker/src/DatePicker/RangeCalendar.tsx": {
-    "hash": "37d71e60202548caa477f60ab820e18e",
-    "outputs": [
-      "RangeCalendar.json"
-    ]
-  },
-  "datepicker/src/DatePicker/RangeCalendarCell.tsx": {
-    "hash": "78028597a1b5a58cbdb00672075cfdf3",
-    "outputs": [
-      "RangeCalendarCell.json"
-    ]
-  },
-  "datepicker/src/DatePicker/CalendarBase.tsx": {
-    "hash": "b1efaa23aaaec28b5f4512c20ca08896",
-    "outputs": [
-      "CalendarBase.json"
-    ]
-  },
-  "tab/src/TabsContext.tsx": {
-    "hash": "07c14a92c97deccf0daff99c9bf5a2e8",
-    "outputs": []
-  },
-  "menu/src/beta/SideNavigation/SideNavigation.tsx": {
-    "hash": "93dbaf58ad45b930463460ab2e5a21f7",
-    "outputs": [
-      "SideNavigationBeta.json"
-    ]
-  },
-  "menu/src/beta/SideNavigation/SideNavigationExpandableItem.tsx": {
-    "hash": "a54ca5f1939b0642caae9d25bac47e65",
-    "outputs": [
-      "SideNavigationBeta.ExpandableItem.json"
-    ]
-  },
-  "menu/src/beta/SideNavigation/SideNavigationGroup.tsx": {
-    "hash": "3b1754c5d86674683a7873f67b7f60b5",
-    "outputs": [
-      "SideNavigationBeta.Group.json"
-    ]
-  },
-  "menu/src/beta/SideNavigation/SideNavigationItem.tsx": {
-    "hash": "4116c415fb61e4e19db1e3e04e56aad9",
-    "outputs": [
-      "SideNavigationBeta.Item.json"
-    ]
-  },
-  "menu/src/beta/SideNavigation/SideNavigationItemContent.tsx": {
-    "hash": "c886416046368aef63aee8ee7b935275",
-    "outputs": [
-      "SideNavigationBeta.ItemContent.json"
-    ]
-  },
-  "typography/src/beta/components/Label.tsx": {
-    "hash": "10a5ff61065062f94ed2383fc3228904",
-    "outputs": [
-      "Label.json"
-    ]
-  },
-  "typography/src/beta/components/TextContainer.tsx": {
-    "hash": "1e239e7be1bec1f1d8bfab545354d840",
-    "outputs": [
-      "TextContainer.json"
-    ]
-  },
-  "menu/src/beta/Footer/Footer.tsx": {
-    "hash": "d404121dca67985f585ef493a0e906a2",
-    "outputs": [
-      "FooterBrand.json",
-      "FooterLinkGroup.json",
-      "Footer.json"
-    ]
-  },
-  "layout/src/beta/templates/b2bapp/B2BApp.tsx": {
-    "hash": "ac678ffdd74133ed5b66a53bafda92d7",
-    "outputs": [
-      "Template.B2BApp.Main.json",
-      "Template.B2BApp.Sidebar.json",
-      "Template.B2BApp.json"
+      "forwardRefPolymorphic.json"
     ]
   }
 }

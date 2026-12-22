@@ -24,7 +24,7 @@ import {
   ValidationExclamationFilledIcon,
   ValidationSuccessFilledIcon,
 } from '@entur/icons';
-import { Heading } from '@entur/typography/beta';
+import { Heading } from '@entur/typography';
 import './ContrastChecker.scss';
 
 // Shows the colour next to its name in the dropdown list

@@ -12,7 +12,7 @@ import {
   Text,
   TextContainer,
   UnorderedList,
-} from '@entur/typography/beta';
+} from '@entur/typography';
 import { DocH2, DocH3, DocH4, DocH5 } from '@components/Common/DocHeadings';
 import * as icons from '@entur/icons';
 

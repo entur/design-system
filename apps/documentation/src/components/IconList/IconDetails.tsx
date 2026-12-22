@@ -7,7 +7,7 @@ import { ExpandableText } from '@entur/expand';
 import { Switch } from '@entur/form';
 import { DownloadIcon } from '@entur/icons';
 import { Modal } from '@entur/modal';
-import { Heading, Text } from '@entur/typography/beta';
+import { Heading, Text } from '@entur/typography';
 
 import { categoryLabel, categoryOf } from './iconCategories';
 import type { IconItem } from './IconList';

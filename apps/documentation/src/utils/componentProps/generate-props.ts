@@ -87,6 +87,25 @@ function generatePropFiles(): void {
 
   console.log('🕵🏻‍♂️ Checking if prop files are out of date …');
 
+  // Legacy components never overwrite a newer component with the same name
+  const isLegacy = (file: string) =>
+    file.replace(/\\/g, '/').includes('/legacy/');
+  componentFiles.sort((a, b) => Number(isLegacy(a)) - Number(isLegacy(b)));
+  const currentKeys = new Set(
+    componentFiles.map(f => path.relative(componentsRootDir, f)),
+  );
+  // Only current sources reserve names, so a moved file frees its old ones
+  for (const key of Object.keys(hashes)) {
+    if (currentKeys.has(key)) continue;
+    delete hashes[key];
+    hashesChanged = true;
+  }
+  const takenNames = new Set(
+    Object.entries(hashes)
+      .filter(([file]) => !isLegacy(file))
+      .flatMap(([, entry]) => entry.outputs),
+  );
+
   componentFiles.forEach(componentFile => {
     const componentFileHashKey = path.relative(
       componentsRootDir,
@@ -98,11 +117,17 @@ function generatePropFiles(): void {
       // Check if file is unchanged
       storedHash?.hash === currentHash &&
       // Check if all output props files exist
-      storedHash.outputs.every(o => fs.existsSync(path.join(outputDir, o)))
+      storedHash.outputs.every(o => fs.existsSync(path.join(outputDir, o))) &&
+      // A legacy file whose names were all taken may have freed some since
+      !(isLegacy(componentFile) && storedHash.outputs.length === 0)
     )
       return;
 
-    const { parsed, outputs } = generatePropFileForComponent(componentFile);
+    const { parsed, outputs } = generatePropFileForComponent(
+      componentFile,
+      isLegacy(componentFile) ? takenNames : new Set(),
+    );
+    if (!isLegacy(componentFile)) outputs.forEach(o => takenNames.add(o));
     if (parsed) {
       hashes[componentFileHashKey] = { hash: currentHash, outputs };
       hashesChanged = true;
@@ -116,7 +141,10 @@ function generatePropFiles(): void {
   }
 }
 
-function generatePropFileForComponent(componentFile: string): {
+function generatePropFileForComponent(
+  componentFile: string,
+  skipNames: Set<string>,
+): {
   parsed: boolean;
   outputs: string[];
 } {
@@ -129,6 +157,7 @@ function generatePropFileForComponent(componentFile: string): {
       normalizeFileNames(componentProps);
 
       const componentDisplayName = componentProps.displayName;
+      if (skipNames.has(`${componentDisplayName}.json`)) return;
       const outputFilePath = path.join(
         outputDir,
         `${componentDisplayName}.json`,

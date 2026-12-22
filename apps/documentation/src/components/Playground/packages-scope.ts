@@ -21,7 +21,7 @@ import * as tokens from '@entur/tokens';
 import * as tooltip from '@entur/tooltip';
 import * as travel from '@entur/travel';
 import * as typography from '@entur/typography/legacy';
-import * as typographyBeta from '@entur/typography/beta';
+import * as typographyNew from '@entur/typography';
 import * as utils from '@entur/utils';
 
 export const packages = {
@@ -50,19 +50,20 @@ export const packages = {
   ...tokens,
   ...tooltip,
   ...travel,
-  // Beta first so the legacy typography wins name clashes; clashing beta
-  // components are reachable through Beta-suffixed aliases.
-  ...typographyBeta,
+  // New typography first so the legacy typography wins name clashes in the
+  // existing examples; the clashing new components are reachable through
+  // Beta-suffixed aliases.
+  ...typographyNew,
   ...typography,
-  LinkBeta: typographyBeta.Link,
-  UnorderedListBeta: typographyBeta.UnorderedList,
-  NumberedListBeta: typographyBeta.NumberedList,
-  ListItemBeta: typographyBeta.ListItem,
+  LinkBeta: typographyNew.Link,
+  UnorderedListBeta: typographyNew.UnorderedList,
+  NumberedListBeta: typographyNew.NumberedList,
+  ListItemBeta: typographyNew.ListItem,
   ...utils,
 };
 
 // What a snippet's own imports resolve to, so `import { Link } from
-// '@entur/typography/beta'` runs the beta Link despite the clashes above.
+// '@entur/typography'` runs the new Link despite the clashes above.
 export const modules: Record<string, Record<string, unknown>> = {
   '@entur/a11y': a11y,
   '@entur/alert': alert,
@@ -86,8 +87,9 @@ export const modules: Record<string, Record<string, unknown>> = {
   '@entur/tokens': tokens,
   '@entur/tooltip': tooltip,
   '@entur/travel': travel,
-  '@entur/typography': typography,
+  // Old snippets may still import legacy names from the main entry
+  '@entur/typography': { ...typography, ...typographyNew },
   '@entur/typography/legacy': typography,
-  '@entur/typography/beta': typographyBeta,
+  '@entur/typography/beta': typographyNew,
   '@entur/utils': utils,
 };

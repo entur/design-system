@@ -12,7 +12,7 @@ import {
   TextField,
 } from '@entur/form';
 import { SearchIcon } from '@entur/icons';
-import { Heading, Link, Text } from '@entur/typography/beta';
+import { Heading, Link, Text } from '@entur/typography';
 
 import { IconDetails, IconPreview } from './IconDetails';
 import { useURLSearchParams } from './IconList.utils';

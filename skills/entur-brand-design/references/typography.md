@@ -35,16 +35,16 @@ Arial is the **support font** for all contexts where Nationale is not available 
 Use `@entur/typography` React components. They apply the correct font, weight, and size based on semantic role.
 
 ```tsx
-import { Heading1, Heading2, Paragraph, LeadParagraph, Label, SmallText, Link } from '@entur/typography';
+import { Heading, Text, Link } from '@entur/typography';
 
-<Heading1>Finn din neste reise</Heading1>
-<LeadParagraph>Søk blant tusenvis av avganger over hele landet.</LeadParagraph>
-<Paragraph>Reiseplanleggeren hjelper deg å finne beste rute.</Paragraph>
-<Label>Avreisestad</Label>
-<SmallText>* Avgangstider kan avvike fra planen</SmallText>
+<Heading as="h1" variant="title-1">Finn din neste reise</Heading>
+<Text variant="leading">Søk blant tusenvis av avganger over hele landet.</Text>
+<Text variant="paragraph">Reiseplanleggeren hjelper deg å finne beste rute.</Text>
+<Text variant="label">Avreisestad</Text>
+<Text variant="caption">* Avgangstider kan avvike fra planen</Text>
 ```
 
-Components: `Heading1`–`Heading6`, `Paragraph`, `LeadParagraph`, `SmallText`, `Label`, `SubLabel`, `Link`, `StrongText`, `EmphasizedText`, `Blockquote`, `ListItem`, `UnorderedList`, `NumberedList`, `CodeText`, `PreformattedText`, `SubParagraph`
+Components: `Heading` (`title-1`–`2`, `subtitle-1`–`2`, `section-1`–`2`), `Text` (`leading`, `paragraph`, `subparagraph`, `caption`, `label`, `sublabel`, `overline`, `quote`, `emphasized`, `code`, `preformatted`), `Label` for form fields, `Link`, `UnorderedList`, `NumberedList`, `ListItem` and `TextContainer` for running text.
 
 Full component docs: https://linje.entur.no/komponenter/ressurser/typography
 

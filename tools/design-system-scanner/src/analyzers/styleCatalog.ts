@@ -169,10 +169,19 @@ function buildClassNames(packagesRoot: string): CatalogClassName[] {
     const packageName = `@entur/${dir.name}`;
     const srcDir = path.join(packagesRoot, dir.name, 'src');
 
+    // A graduated package keeps its old styles under src/legacy, and the
+    // newer generation (still tagged 'beta' for continuity) in the rest of src.
+    const hasLegacyDir = fs.existsSync(path.join(srcDir, 'legacy'));
+
     for (const file of collectScssFiles(srcDir)) {
-      // The beta entry points live under src/beta, which is how the two
-      // generations of a package's styles are told apart.
-      const generation: ClassGeneration = file.split(path.sep).includes('beta')
+      // Otherwise the beta entry points live under src/beta, which is how the
+      // two generations of a package's styles are told apart.
+      const parts = file.split(path.sep);
+      const generation: ClassGeneration = hasLegacyDir
+        ? parts.includes('legacy')
+          ? 'legacy'
+          : 'beta'
+        : parts.includes('beta')
         ? 'beta'
         : 'legacy';
 

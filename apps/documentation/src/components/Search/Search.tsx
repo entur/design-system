@@ -25,7 +25,7 @@ import {
 } from '@entur/icons';
 import { Tag } from '@entur/layout';
 import { Flex } from '@entur/layout/beta';
-import { Heading, ListItem, Text, UnorderedList } from '@entur/typography/beta';
+import { Heading, ListItem, Text, UnorderedList } from '@entur/typography';
 import { useSearch } from './SearchContext';
 import { ArticleTag } from '../Common/ArticleTag';
 

@@ -6,7 +6,7 @@ import {
   sliceTokenKey,
 } from '../../utils/formatVariable';
 import { GridItem } from '@entur/grid';
-import { Heading } from '@entur/typography/beta';
+import { Heading } from '@entur/typography';
 import { useSettings } from '@providers/SettingsContext';
 import ColorToken from './ColorToken';
 

@@ -1,5 +1,7 @@
 {
-  "tags": {},
+  "tags": {
+    "deprecated": "Use `<Text variant=\"sublabel\" as=\"span\">` from `@entur/typography`. `@entur/typography/legacy` will be removed in a later major."
+  },
   "description": "",
   "displayName": "SubLabel",
   "methods": [],
@@ -12,7 +14,7 @@
       "name": "as",
       "declarations": [
         {
-          "fileName": "packages/typography/src/SubLabel.tsx",
+          "fileName": "packages/typography/src/legacy/SubLabel.tsx",
           "name": "TypeLiteral"
         },
         {
@@ -22,7 +24,7 @@
       ],
       "required": false,
       "type": {
-        "name": "(string & ElementType<any>) | (ComponentClass<any, any> & ElementType<any>) | (FunctionComponent<any> & ElementType<...>) | undefined"
+        "name": "(string & ElementType<any, keyof IntrinsicElements>) | (ComponentClass<any, any> & ElementType<any, keyof IntrinsicElements>) | (FunctionComponent<...> & ElementType<...>) | undefined"
       }
     },
     "className": {
@@ -31,7 +33,7 @@
       "name": "className",
       "declarations": [
         {
-          "fileName": "packages/typography/src/SubLabel.tsx",
+          "fileName": "packages/typography/src/legacy/SubLabel.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -46,7 +48,7 @@
       "name": "children",
       "declarations": [
         {
-          "fileName": "packages/typography/src/SubLabel.tsx",
+          "fileName": "packages/typography/src/legacy/SubLabel.tsx",
           "name": "TypeLiteral"
         }
       ],
@@ -63,7 +65,7 @@
       "name": "margin",
       "declarations": [
         {
-          "fileName": "packages/typography/src/SubLabel.tsx",
+          "fileName": "packages/typography/src/legacy/SubLabel.tsx",
           "name": "TypeLiteral"
         }
       ],

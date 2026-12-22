@@ -384,6 +384,12 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     toPath: '/komponenter/navigasjon/footer/beta',
   });
 
+  // The typography left beta in @entur/typography 4.0.
+  createRedirect({
+    fromPath: '/komponenter/ressurser/typography/beta',
+    toPath: '/komponenter/ressurser/typography',
+  });
+
   await createDocumentationPagesFromSanity(graphql, actions, reporter);
 };
 

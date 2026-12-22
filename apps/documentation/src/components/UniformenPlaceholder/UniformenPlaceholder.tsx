@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { IconButton } from '@entur/button';
 import { MenuIcon } from '@entur/icons';
 import { Contrast } from '@entur/layout';
-import { Paragraph } from '@entur/typography';
+import { Text } from '@entur/typography';
 import classNames from 'classnames';
 import './UniformenPlaceholder.scss';
 
@@ -41,7 +41,7 @@ export const UniformenPlaceholder: React.FC<UniformenPlaceholderProps> = ({
       >
         <MenuIcon />
       </IconButton>
-      <Paragraph margin="none">Topbar / Uniformen</Paragraph>
+      <Text>Topbar / Uniformen</Text>
     </Element>
   );
 };
