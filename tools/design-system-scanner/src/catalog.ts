@@ -28,13 +28,25 @@ export function buildEnumPropIndex(
   catalog: DesignSystemCatalog | null,
 ): EnumPropIndex {
   const index: EnumPropIndex = new Map();
+  const add = (key: string, props: string[]) => {
+    const existing = index.get(key) ?? new Set<string>();
+    props.forEach(prop => existing.add(prop));
+    index.set(key, existing);
+  };
   for (const pkg of catalog?.packages ?? []) {
     for (const symbol of pkg.symbols) {
       if (!symbol.enumProps?.length) continue;
-      index.set(
+      add(
         symbolKey(pkg.packageName, pkg.deepImportPath, symbol.symbolName),
-        new Set(symbol.enumProps),
+        symbol.enumProps,
       );
+      // Repos on the previous major still import these from the package root
+      if (pkg.deepImportPath === '/legacy') {
+        add(
+          symbolKey(pkg.packageName, undefined, symbol.symbolName),
+          symbol.enumProps,
+        );
+      }
     }
   }
   return index;
