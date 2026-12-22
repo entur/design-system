@@ -121,6 +121,7 @@ Where to put your own CSS:
 Until 4.0 the typography used the layer names `core.reset`, `core.base` and `components.primitives`, and `@entur/utils/styles/layers` declared an order with them. If your app copied those names into its own order, or imported Entur CSS with `layer(core.…)` or `layer(components.…)`:
 
 - add `eds` to your order, after your resets and base styles and before your component layers and utilities. Keep the names you have: `@layer core, third-party, components, utilities, app;` becomes `@layer core, third-party, eds, components, utilities, app;`
+- name every layer your imports use in the same order line. A `layer(core.reset)` import whose `core` is missing from the order line ends up above `eds` and `utilities`: `@layer base, theme, utilities;` with preflight in `layer(core.reset)` becomes `@layer core, eds, base, theme, utilities;`
 - rename your own layers if you like: the old names no longer mean anything to Entur's CSS
 - put the list at the very top of the first stylesheet your app loads
 

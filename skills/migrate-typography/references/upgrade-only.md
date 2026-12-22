@@ -64,10 +64,10 @@ grep -rnE "@layer[^;{]*[,;]|layer\((core|components)[.)]|@entur/utils/styles/lay
 
 - **An order line that names `core` or `components` but not `eds`:** add `eds` to it, after the resets and base styles and before the components and utilities, for example `@layer theme, core, eds, components, utilities, app;`. Without it, the browser puts `eds` above every layer, and the typography reset beats the app's layered CSS, Tailwind utilities included. Nothing fails, so don't skip this.
 - **`@entur/utils/styles/layers`:** it is deprecated. Its order already has `eds`, but replace it with the app's own order line.
-- **Imports with `layer(core.…)` or `layer(components.…)`:** the old names mean nothing to the 4.x typography. Keep them if the app uses them for its own CSS, and make sure its order line has `eds`.
+- **Imports with `layer(core.…)` or `layer(components.…)`:** the old names mean nothing to the 4.x typography. Keep them if the app uses them for its own CSS, and make sure the order line names both `eds` and every layer those imports use. A layer missing from the order line is added after the last one, above `eds` and `utilities`. For example, `@layer base, theme, utilities;` with Tailwind's preflight imported into `layer(core.reset)` becomes `@layer core, eds, base, theme, utilities;`. Without `core` there, preflight beats both the typography and the utilities: headings lose their size, lists their bullets and links their colour.
 - **A host or a micro frontend** (module federation, single-spa, scripts or styles loaded from other apps): 3.x and 4.x CSS on the same page break each other's components, depending on which loads first. Ask the user whether every app on the page moves to 4.x together. If not, the host must declare `@layer core, eds, components;` as its first CSS statement until they do.
 
-**Done when:** both tools read `exports`, the layer order names `eds` (or the target is 3.x), or the user knows what must change first.
+**Done when:** both tools read `exports`, the layer order names `eds` and every layer the app's imports use (or the target is 3.x), or the user knows what must change first.
 
 ## 3. Upgrade the packages
 
