@@ -132,7 +132,7 @@ SELECT repo_name, typography_major_version AS major,
        typography_old_instance_count AS old, typography_generation_unknown_count AS unknown
 FROM bigquery.repos
 WHERE scan_timestamp = (SELECT max(scan_timestamp) FROM bigquery.repos)
-  AND typography_uses_old
+  AND (typography_uses_old OR typography_generation_unknown_count > 0)
   AND NOT archived
   AND parseDateTimeBestEffortOrNull(pushed_at) > now() - INTERVAL 6 MONTH
 ORDER BY old DESC
@@ -140,7 +140,7 @@ ORDER BY old DESC
 
 - The generation columns (`typography_uses_old` and the counts next to it) exist only from the scan after they were added. Older rows have NULL, so trend them from that scan on.
 - `typography_uses_new`, `typography_uses_legacy` and `typography_new_share` classify by name only and feed the adoption KR. Don't mix them with the generation columns in one trend.
-- Report `unknown` next to `old`. It counts shared names from the main entry in repos whose major can't be read, such as `workspace:` ranges or a monorepo on both 3.x and 4.x.
+- Report `unknown` next to `old`, and count repos with only `unknown` as possible old use until someone has checked them. It counts shared names from the main entry in repos whose major can't be read, such as `workspace:` ranges or a monorepo on both 3.x and 4.x.
 
 ### Components nobody renders
 
