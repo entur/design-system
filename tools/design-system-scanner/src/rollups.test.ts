@@ -528,6 +528,20 @@ describe('buildTypographySummary: generation by import path and version', () => 
     expect(summary.usesOld).toBe(false);
   });
 
+  it('flags imports whose generation is unknown', () => {
+    const summary = buildTypographySummary({
+      designSystemPackages: [
+        pkg({ version: '^3.3.0', declaredVersions: ['^3.3.0', '^4.0.0'] }),
+      ],
+      componentUsage: [],
+      cssOverrides: [],
+      importUsage: [importOf({ symbolName: 'Link' })],
+    });
+
+    expect(summary.usesOld).toBe(false);
+    expect(summary.importsUnknownGeneration).toBe(true);
+  });
+
   it('ignores imports of types and helpers', () => {
     const summary = buildTypographySummary({
       designSystemPackages: [pkg({ version: '^3.3.0' })],

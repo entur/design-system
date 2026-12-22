@@ -200,18 +200,19 @@ export function buildTypographySummary({
     }
   }
 
-  const importsOld = importUsage.some(
-    entry =>
-      entry.packageName === TYPOGRAPHY_PACKAGE &&
-      // `import * as Typo` from the 3.x main entry reaches the old components
-      (entry.symbolName === '*' && !entry.deepImportPath
-        ? majorVersion !== null && majorVersion < 4
-        : entryGeneration(
-            entry.symbolName,
-            entry.deepImportPath,
-            majorVersion,
-          ) === 'old'),
-  );
+  const importGenerations = importUsage
+    .filter(entry => entry.packageName === TYPOGRAPHY_PACKAGE)
+    .map(entry =>
+      // `import * as Typo` from the main entry reaches the old components on 3.x
+      entry.symbolName === '*' && !entry.deepImportPath
+        ? majorVersion === null
+          ? 'unknown'
+          : majorVersion < 4
+          ? 'old'
+          : 'current'
+        : entryGeneration(entry.symbolName, entry.deepImportPath, majorVersion),
+    );
+  const importsOld = importGenerations.includes('old');
 
   let newInstanceCount = 0;
   let legacyInstanceCount = 0;
@@ -259,6 +260,7 @@ export function buildTypographySummary({
     ).length,
     majorVersion,
     usesOld: oldInstanceCount > 0 || importsOld,
+    importsUnknownGeneration: importGenerations.includes('unknown'),
     oldInstanceCount,
     currentInstanceCount,
     generationUnknownInstanceCount,
@@ -341,6 +343,7 @@ export function flattenTypographySummary(
     typography_class_override_unknown_count: summary.classOverrideUnknownCount,
     typography_major_version: summary.majorVersion,
     typography_uses_old: summary.usesOld,
+    typography_imports_unknown_generation: summary.importsUnknownGeneration,
     typography_old_instance_count: summary.oldInstanceCount,
     typography_current_instance_count: summary.currentInstanceCount,
     typography_generation_unknown_count: summary.generationUnknownInstanceCount,

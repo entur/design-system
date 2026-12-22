@@ -328,6 +328,12 @@ export interface TypographySummary {
    * imports too, so styled(Heading1) and components passed as values count.
    */
   usesOld: boolean;
+  /**
+   * Any import whose generation can't be told, because the major is unknown:
+   * a shared name or a namespace import from the main entry. Catches styled(Link)
+   * and other use that never renders as JSX.
+   */
+  importsUnknownGeneration: boolean;
   /** JSX instances of old components, classified by import path and version */
   oldInstanceCount: number;
   /** JSX instances of current components, classified by import path and version */
