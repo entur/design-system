@@ -26,7 +26,7 @@ export type Phase = {
   steps: Step[];
 };
 
-export const lastUpdated = '9. desember 2026';
+export const lastUpdated = '22. desember 2026';
 
 const branch = 'https://github.com/entur/design-system/blob/main';
 export const planUrl = `${branch}/doc/beta-graduation-plan.md`;
@@ -82,7 +82,7 @@ export const phases: Phase[] = [
         description:
           '@entur/typography 3.3 får @entur/typography/legacy. Hovedinngangen er uendret.',
         roles: ['utvikling'],
-        status: 'merget',
+        status: 'ferdig',
         jira: 'ETU-82105',
       },
       {
@@ -91,7 +91,7 @@ export const phases: Phase[] = [
         description:
           'Én linje per fil i komponentene våre. Ingen synlig endring.',
         roles: ['utvikling'],
-        status: 'merget',
+        status: 'ferdig',
         jira: 'ETU-82106',
       },
       {
@@ -100,7 +100,7 @@ export const phases: Phase[] = [
         description:
           'Gamle importer på dokumentasjonssiden og i kodelekeplassen flyttes.',
         roles: ['utvikling'],
-        status: 'ikke-startet',
+        status: 'ferdig',
         jira: 'ETU-82107',
       },
       {
@@ -109,7 +109,7 @@ export const phases: Phase[] = [
         description:
           '«Bare oppgrader» bytter importene uten synlig endring. Delvis migrering tar én mappe eller skjerm om gangen.',
         roles: ['utvikling'],
-        status: 'ikke-startet',
+        status: 'ferdig',
         jira: 'ETU-82108',
       },
       {
@@ -118,7 +118,7 @@ export const phases: Phase[] = [
         description:
           'Vi forteller hva som kommer, når, og at oppgraderingen kan gjøres allerede nå.',
         roles: ['produkt', 'utvikling'],
-        status: 'ikke-startet',
+        status: 'ferdig',
         jira: 'ETU-82109',
       },
     ],
@@ -135,8 +135,17 @@ export const phases: Phase[] = [
         description:
           'Hovedinngangen eksporterer bare ny typografi. /beta blir et alias, og gammel typografi ligger i /legacy.',
         roles: ['utvikling', 'design'],
-        status: 'ikke-startet',
+        status: 'merget',
         jira: 'ETU-82111',
+      },
+      {
+        id: 'b1-lag',
+        title: 'Typografien får sitt eget CSS-lag',
+        description:
+          'All typografi-CSS ligger i laget eds. Apper med egne lag eller Tailwind setter eds inn i rekkefølgen sin. @entur/utils/styles/layers utfases.',
+        roles: ['utvikling'],
+        status: 'merget',
+        jira: 'ETU-82227',
       },
       {
         id: 'b2',
@@ -144,7 +153,7 @@ export const phases: Phase[] = [
         description:
           'Typografidokumentasjonen skrives om, beta-merkene fjernes, og gamle adresser videresendes. Eksempler som gir Link eller Label props bare den gamle har, rettes før lansering.',
         roles: ['utvikling', 'design', 'produkt'],
-        status: 'ikke-startet',
+        status: 'merget',
         jira: 'ETU-82112',
       },
       {
@@ -163,7 +172,7 @@ export const phases: Phase[] = [
         description:
           'Skillsene anbefaler ny typografi, og migreringsskillen kommer i pluginen.',
         roles: ['utvikling'],
-        status: 'ikke-startet',
+        status: 'merget',
         jira: 'ETU-82113',
       },
       {
@@ -180,9 +189,9 @@ export const phases: Phase[] = [
         id: 'b5',
         title: 'Lansering',
         description:
-          'Vi tester lokalt med to ekte repoer, slipper stabilt og publiserer dokumentasjonen samme dag.',
+          'Testet lokalt med to ekte repoer. PR-ene er merget. Gjenstår: publisere 4.0, publisere dokumentasjonen i Sanity, flytte skills-pinnen og varsle på Slack.',
         roles: ['utvikling', 'produkt'],
-        status: 'ikke-startet',
+        status: 'pagar',
         jira: 'ETU-82115',
       },
     ],
@@ -206,7 +215,7 @@ export const phases: Phase[] = [
         id: 'c2',
         title: 'Åtte pakker til 1.0.0',
         description:
-          'a11y, alert, chip, fileupload, grid, loader, tab og utils. useRandomId fjernes. Variantene info og error i alert blir værende.',
+          'a11y, alert, chip, fileupload, grid, loader, tab og utils. useRandomId og @entur/utils/styles/layers fjernes. Variantene info og error i alert blir værende.',
         roles: ['utvikling'],
         status: 'ikke-startet',
         jira: 'ETU-82118',
@@ -274,7 +283,7 @@ export const phases: Phase[] = [
         id: 'e3',
         title: 'Følge med på bruken',
         description:
-          'Skanneren viser hvor mye /legacy som er igjen. Team med egne CSS-overstyringer får beskjed direkte.',
+          'Skanneren viser hvor mye /legacy som er igjen. Team med egne CSS-overstyringer eller egne lag-rekkefølger får beskjed når de oppgraderer.',
         roles: ['produkt', 'utvikling'],
         status: 'ikke-startet',
       },
@@ -282,7 +291,7 @@ export const phases: Phase[] = [
         id: 'e4',
         title: 'Fjerne /legacy og /beta',
         description:
-          'I neste hovedversjon, når færre enn seks aktive repoer bruker /legacy eller tolv måneder har gått.',
+          'I første hovedversjon etter at høyst fem aktive repoer bruker /legacy, eller 22. desember 2027, det som kommer først.',
         roles: ['utvikling', 'produkt'],
         status: 'ikke-startet',
       },
@@ -333,6 +342,14 @@ export const decisions: Decision[] = [
     source: {
       label: 'ADR 6',
       href: `${branch}/doc/adr/0006-beta-graduation.adoc`,
+    },
+  },
+  {
+    title: 'Typografien ligger i ett eget CSS-lag, eds',
+    why: 'Med generiske lagnavn blandet apper og Tailwind sin CSS inn i våre lag, og for eksempel weight på Text sluttet å virke.',
+    source: {
+      label: 'ADR 18',
+      href: `${branch}/doc/adr/0018-typography-eds-layer.adoc`,
     },
   },
   {
@@ -415,7 +432,7 @@ export type RoleInfo = { role: Role; next: string; points: string[] };
 export const roleInfo: RoleInfo[] = [
   {
     role: 'utvikling',
-    next: 'Flytte dokumentasjonssiden og kodelekeplassen over på /legacy. Avklaringen av 1.0.0 kan gå parallelt.',
+    next: 'Publisere 4.0, så Sanity-utkastene, flytte skills-pinnen og varsle på Slack. Deretter fase C.',
     points: [
       'Fase A: /legacy-inngangen, våre egne komponenter over på /legacy, og to nye moduser i migreringsskillen.',
       'Fase B (egen PR): hovedinngangen bytter til ny typografi, og skanneren og skillsene oppdateres.',
@@ -435,7 +452,7 @@ export const roleInfo: RoleInfo[] = [
   },
   {
     role: 'produkt',
-    next: 'Avtale datoer for fase A og 4.0, så Slack-varselet kan si når.',
+    next: '4.0 lanseres 22. desember 2026. /legacy og /beta kan fjernes tidligst etter 22. desember 2027.',
     points: [
       'Tre lanseringer: fase A uten brudd, så ny typografi (B) og 1.0.0 (C) hver for seg, i den rekkefølgen som passer.',
       'Varsel på Slack ved fase A, ved 4.0 og ved 1.0.0. Vi skriver utkastene.',
@@ -450,7 +467,8 @@ export const consumerExperience: string[] = [
   'Fase B: team som har byttet til /legacy, oppgraderer til 4.0 uten flere kodeendringer. Team på /beta merker ingenting.',
   'Team som ikke har byttet, må gjøre søk-og-erstatt når de oppgraderer. Migreringsskillen gjør det.',
   'Fase C: pakkene går fra 0.x til 1.0.0. Team må oppdatere versjonsområdet, men ingen kode endres utenom useRandomId, som ingen bruker.',
-  'Tester må kjøre på Jest 28 eller nyere, eller Vitest.',
+  'Tester må kjøre på Jest 28 eller nyere, eller Vitest, og TypeScript må bruke moduleResolution bundler, node16 eller nodenext.',
+  'Apper med egen @layer-rekkefølge setter eds inn i den. Globale stiler legges i et lag under eds.',
   'Migreringen til ny typografi kan tas én mappe eller skjerm om gangen.',
 ];
 
