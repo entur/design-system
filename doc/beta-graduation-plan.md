@@ -81,7 +81,8 @@ Scanner data from 2026-12-02 (130 repos scanned):
     - In 4.0, all typography CSS, new and legacy, sits in `eds.reset`, `eds.base` and
       `eds.components`. The app places it with one name, for example
       `@layer theme, base, eds, components, utilities;` with Tailwind v4.
-    - `@entur/utils/styles/layers` changes to the `eds` names.
+    - `@entur/utils/styles/layers` is deprecated. Its order gets `eds` until it is removed in
+      `@entur/utils` 1.0.0 (C2).
     - The other packages stay unlayered in this round (see "Afterwards").
     - 4.0 is a major anyway, so this adds no extra break.
 
@@ -175,10 +176,10 @@ Steps marked **non-blocking** run in parallel or after the release. They never h
   - Make the CSS self-contained (`beta/index.tsx:7-8`).
 - **Cascade layer (decision 13).** Wrap all typography CSS, legacy included, in `eds.reset`,
   `eds.base` and `eds.components`, and declare only that order. Token blocks stay unlayered.
-  - Drop `font-weight: inherit` from the `*` reset. Elements inherit the weight anyway, and
-    the rule beats `weight` on `Text` whenever the reset ends up above the components.
-  - Update the layer names in `@entur/utils/styles/layers` and in the message of
-    `warnAboutGlobalStyles.ts`.
+  - Keep `font-weight: inherit` in the `*` reset. An app's element styles below `eds`, such
+    as `h2 { font-weight: 700 }`, lose to it and need a class (ADR 18).
+  - Deprecate `@entur/utils/styles/layers` with a Sass warning and add `eds` to its order.
+    Update the layer names in the message of `warnAboutGlobalStyles.ts`.
 - **Paths.** Keep `./fonts/*`, `./dist/styles.css` and `./dist/styles.no-base-tokens.css`.
 - **Cleanup.** Remove `@beta Experimental`. `lint:styles` covers only the new SCSS.
 - **menu.** `src/beta/Footer/Footer.tsx:4` imports `Link` from `/beta`; switch it to the main
@@ -284,7 +285,8 @@ One PR with one commit per package. It can be released before or after phase B.
 
 ### C2. 0.x to 1.0.0
 
-- **utils.** Remove `useRandomId`.
+- **utils.** Remove `useRandomId` and `@entur/utils/styles/layers` (deprecated in phase B: the
+  `DEPRECATED` footer promises removal in 1.0.0). Remove the `./styles/layers` export too.
 - **a11y, alert, chip, fileupload, loader, tab.** One commit per package, each with a `BREAKING
 CHANGE` footer and a file change in the package (for example its README: "Stable API from
   1.0.0").
@@ -314,7 +316,8 @@ Drafts are written in Norwegian (Bokmål).
   - a host and its micro frontends move to 4.0 together
   - internal libraries that peer on `@entur/typography` first
   - Jest 28+ or Vitest, and `moduleResolution` `bundler`, `node16` or `nodenext`
-- **With 1.0.0:** no packages are left on 0.x, and `useRandomId` is gone.
+- **With 1.0.0:** no packages are left on 0.x, and `useRandomId` and
+  `@entur/utils/styles/layers` are gone.
 
 ## Figma (non-blocking, each change approved first)
 
