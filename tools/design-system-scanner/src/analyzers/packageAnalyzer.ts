@@ -507,11 +507,20 @@ function matchUILibrary(name: string): string | undefined {
  */
 function deduplicatePackages(packages: PackageUsage[]): PackageUsage[] {
   const map = new Map<string, PackageUsage>();
+  const versions = new Map<string, Set<string>>();
   for (const pkg of packages) {
+    const seen = versions.get(pkg.name) ?? new Set<string>();
+    seen.add(pkg.version);
+    versions.set(pkg.name, seen);
     const existing = map.get(pkg.name);
     if (!existing || (!pkg.isDev && existing.isDev)) {
       map.set(pkg.name, pkg);
     }
+  }
+  // Keep every declared range, so a monorepo on two majors is not read as one
+  for (const pkg of map.values()) {
+    const seen = versions.get(pkg.name);
+    if (seen && seen.size > 1) pkg.declaredVersions = [...seen];
   }
   return Array.from(map.values());
 }

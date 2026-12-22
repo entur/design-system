@@ -109,6 +109,8 @@ export interface PackageUsage {
   version: string;
   /** Resolved version from lockfile (e.g., "4.0.5") */
   resolvedVersion?: string;
+  /** Every declared range across the repo's package.json files, when there are several */
+  declaredVersions?: string[];
   /** Whether this is a devDependency */
   isDev: boolean;
   /** Whether any symbol from this package is imported in source code */
@@ -314,6 +316,28 @@ export interface TypographySummary {
    * add up to classOverrideCount instead of leaving an unexplained remainder.
    */
   classOverrideUnknownCount: number;
+  /**
+   * The installed major of @entur/typography, or null when it is unknown or the
+   * repo has more than one. Decides the generation of the shared names
+   * imported from the main entry.
+   */
+  majorVersion: number | null;
+  /**
+   * Any import or JSX instance of an old component: from /legacy, a name only
+   * the old typography has, or a shared name from the 3.x main entry. Counts
+   * imports too, so styled(Heading1) and components passed as values count.
+   */
+  usesOld: boolean;
+  /** JSX instances of old components, classified by import path and version */
+  oldInstanceCount: number;
+  /** JSX instances of current components, classified by import path and version */
+  currentInstanceCount: number;
+  /** JSX instances of shared names from the main entry when the major is unknown */
+  generationUnknownInstanceCount: number;
+  /** JSX instances imported from @entur/typography/legacy */
+  legacyEntryInstanceCount: number;
+  /** JSX instances imported from @entur/typography/beta */
+  betaEntryInstanceCount: number;
 }
 
 /** Per-repo colour token summary. */

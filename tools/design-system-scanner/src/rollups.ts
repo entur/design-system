@@ -4,6 +4,7 @@ import type {
   ComponentUsage,
   CssOverrideFinding,
   HardcodedColorFinding,
+  ImportUsage,
   PackageUsage,
   TypographySummary,
 } from './types';
@@ -64,6 +65,94 @@ export interface TypographySummaryInput {
   designSystemPackages: PackageUsage[];
   componentUsage: ComponentUsage[];
   cssOverrides: CssOverrideFinding[];
+  importUsage?: ImportUsage[];
+}
+
+/** Names only the old typography exports. In 4.x they are only in /legacy. */
+const OLD_ONLY_COMPONENTS = new Set([
+  ...[...LEGACY_TYPOGRAPHY_COMPONENTS].filter(name => name !== 'Label'),
+  'Blockquote',
+  'BlockquoteFooter',
+]);
+
+/** Names only the current typography exports. */
+const CURRENT_ONLY_COMPONENTS = new Set(['Heading', 'Text', 'TextContainer']);
+
+/** Names both generations export, with different components behind them. */
+const SHARED_COMPONENTS = new Set([
+  'Label',
+  'Link',
+  'ListItem',
+  'UnorderedList',
+  'NumberedList',
+]);
+
+type EntryGeneration = 'old' | 'current' | 'unknown';
+
+/**
+ * Majors a version range allows, or null when it can't be read (workspace:,
+ * catalog:, dist tags, git and file specs). `^3.0.0 || ^4.0.0` gives [3, 4].
+ */
+export function majorsOfRange(range: string): number[] | null {
+  const trimmed = range.trim();
+  if (
+    /^(workspace:|catalog:|link:|file:|portal:|git|github:|https?:)/.test(
+      trimmed,
+    )
+  ) {
+    return null;
+  }
+  const majors: number[] = [];
+  for (const alternative of trimmed.split('||')) {
+    const part = alternative.trim().replace(/^npm:@entur\/typography@/, '');
+    if (part.startsWith('<')) return null;
+    const match = /^[\^~>=v\s]*(\d+)(?:[.\s-]|$)/.exec(part);
+    if (!match) return null;
+    majors.push(Number(match[1]));
+  }
+  return majors.length ? majors : null;
+}
+
+/**
+ * The installed major of @entur/typography, or null when it is unknown or the
+ * repo declares more than one. The lockfile version is matched to one range
+ * only, so every declared range must agree with it.
+ */
+export function typographyMajor(pkg: PackageUsage | undefined): number | null {
+  if (!pkg) return null;
+  const majors = new Set<number>();
+  for (const range of pkg.declaredVersions ?? [pkg.version]) {
+    const found = majorsOfRange(range);
+    if (!found) return null;
+    found.forEach(major => majors.add(major));
+  }
+  if (pkg.resolvedVersion) {
+    const resolved = majorsOfRange(pkg.resolvedVersion);
+    if (!resolved) return null;
+    resolved.forEach(major => majors.add(major));
+  }
+  return majors.size === 1 ? [...majors][0] : null;
+}
+
+/**
+ * Which generation a typography import or instance is, from its name, import
+ * path and the installed major. Only the shared names need the path and the
+ * major. Returns undefined for names that aren't components of either
+ * generation, such as types and hooks.
+ */
+export function entryGeneration(
+  name: string,
+  deepImportPath: string | undefined,
+  major: number | null,
+): EntryGeneration | undefined {
+  if (deepImportPath === '/legacy') return 'old';
+  if (OLD_ONLY_COMPONENTS.has(name)) return 'old';
+  if (CURRENT_ONLY_COMPONENTS.has(name)) return 'current';
+  if (!SHARED_COMPONENTS.has(name)) return undefined;
+  if (deepImportPath === '/beta') return 'current';
+  if (deepImportPath) return undefined;
+  if (major === null) return 'unknown';
+  return major >= 4 ? 'current' : 'old';
 }
 
 /**
@@ -80,8 +169,43 @@ export function buildTypographySummary({
   designSystemPackages,
   componentUsage,
   cssOverrides,
+  importUsage = [],
 }: TypographySummaryInput): TypographySummary {
   const pkg = designSystemPackages.find(p => p.name === TYPOGRAPHY_PACKAGE);
+  const majorVersion = typographyMajor(pkg);
+
+  let oldInstanceCount = 0;
+  let currentInstanceCount = 0;
+  let generationUnknownInstanceCount = 0;
+  let legacyEntryInstanceCount = 0;
+  let betaEntryInstanceCount = 0;
+
+  for (const component of componentUsage) {
+    if (component.packageName !== TYPOGRAPHY_PACKAGE) continue;
+    if (component.deepImportPath === '/legacy') {
+      legacyEntryInstanceCount += component.instanceCount;
+    } else if (component.deepImportPath === '/beta') {
+      betaEntryInstanceCount += component.instanceCount;
+    }
+    const generation = entryGeneration(
+      component.componentName,
+      component.deepImportPath,
+      majorVersion,
+    );
+    if (generation === 'old') oldInstanceCount += component.instanceCount;
+    else if (generation === 'current') {
+      currentInstanceCount += component.instanceCount;
+    } else if (generation === 'unknown') {
+      generationUnknownInstanceCount += component.instanceCount;
+    }
+  }
+
+  const importsOld = importUsage.some(
+    entry =>
+      entry.packageName === TYPOGRAPHY_PACKAGE &&
+      entryGeneration(entry.symbolName, entry.deepImportPath, majorVersion) ===
+        'old',
+  );
 
   let newInstanceCount = 0;
   let legacyInstanceCount = 0;
@@ -127,6 +251,13 @@ export function buildTypographySummary({
     classOverrideUnknownCount: typographyOverrides.filter(
       o => o.classGeneration === 'unknown',
     ).length,
+    majorVersion,
+    usesOld: oldInstanceCount > 0 || importsOld,
+    oldInstanceCount,
+    currentInstanceCount,
+    generationUnknownInstanceCount,
+    legacyEntryInstanceCount,
+    betaEntryInstanceCount,
   };
 }
 
@@ -202,6 +333,13 @@ export function flattenTypographySummary(
     typography_class_override_legacy_count: summary.classOverrideLegacyCount,
     typography_class_override_beta_count: summary.classOverrideBetaCount,
     typography_class_override_unknown_count: summary.classOverrideUnknownCount,
+    typography_major_version: summary.majorVersion,
+    typography_uses_old: summary.usesOld,
+    typography_old_instance_count: summary.oldInstanceCount,
+    typography_current_instance_count: summary.currentInstanceCount,
+    typography_generation_unknown_count: summary.generationUnknownInstanceCount,
+    typography_legacy_entry_instance_count: summary.legacyEntryInstanceCount,
+    typography_beta_entry_instance_count: summary.betaEntryInstanceCount,
   };
 }
 

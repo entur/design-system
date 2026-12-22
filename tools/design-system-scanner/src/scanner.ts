@@ -231,6 +231,7 @@ export async function scanRepository(
       designSystemPackages,
       componentUsage,
       cssOverrides,
+      importUsage,
     }),
     colorTokenSummary,
   };

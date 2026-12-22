@@ -1,9 +1,15 @@
-import { buildColorTokenSummary, buildTypographySummary } from './rollups';
+import {
+  buildColorTokenSummary,
+  buildTypographySummary,
+  majorsOfRange,
+  typographyMajor,
+} from './rollups';
 import type {
   ColorTokenFinding,
   ComponentUsage,
   CssOverrideFinding,
   HardcodedColorFinding,
+  ImportUsage,
   PackageUsage,
 } from './types';
 
@@ -122,7 +128,16 @@ describe('buildTypographySummary', () => {
       cssOverrides: [],
     });
 
-    expect(fraBeta).toEqual(fraRot);
+    // Only the KR fields; the generation fields use the subpath on purpose
+    const krFields = (summary: typeof fraBeta) => ({
+      usesNewTypography: summary.usesNewTypography,
+      usesLegacyTypography: summary.usesLegacyTypography,
+      newInstanceCount: summary.newInstanceCount,
+      legacyInstanceCount: summary.legacyInstanceCount,
+      sharedInstanceCount: summary.sharedInstanceCount,
+      newShare: summary.newShare,
+    });
+    expect(krFields(fraBeta)).toEqual(krFields(fraRot));
     expect(fraBeta.usesNewTypography).toBe(false);
     expect(fraBeta.sharedInstanceCount).toBe(4);
   });
@@ -311,5 +326,202 @@ describe('buildColorTokenSummary', () => {
 
     expect(summary.analysisComplete).toBe(false);
     expect(summary.usageCount).toBe(0);
+  });
+});
+
+function importOf(overrides: Partial<ImportUsage> = {}): ImportUsage {
+  return {
+    packageName: '@entur/typography',
+    symbolName: 'Heading1',
+    symbolType: 'component',
+    importStyle: 'named',
+    isAliased: false,
+    referenceCount: 1,
+    filesUsedIn: 1,
+    ...overrides,
+  };
+}
+
+describe('majorsOfRange', () => {
+  it.each([
+    ['^3.0.4', [3]],
+    ['~4.0.0', [4]],
+    ['>=3.2.0', [3]],
+    ['4.0.0', [4]],
+    ['v4.1.0', [4]],
+    ['^3.0.0 || ^4.0.0', [3, 4]],
+  ])('reads %s', (range, majors) => {
+    expect(majorsOfRange(range)).toEqual(majors);
+  });
+
+  it.each([
+    'workspace:*',
+    'catalog:',
+    '*',
+    'latest',
+    'next',
+    '<4.0.0',
+    'github:entur/x',
+  ])('gives up on %s', range => {
+    expect(majorsOfRange(range)).toBeNull();
+  });
+});
+
+describe('typographyMajor', () => {
+  it('prefers agreement between the range and the lockfile', () => {
+    expect(
+      typographyMajor(pkg({ version: '^4.0.0', resolvedVersion: '4.0.0' })),
+    ).toBe(4);
+  });
+
+  it('is unknown when the workspaces declare different majors', () => {
+    expect(
+      typographyMajor(
+        pkg({ version: '^3.3.0', declaredVersions: ['^3.3.0', '^4.0.0'] }),
+      ),
+    ).toBeNull();
+  });
+
+  it('is unknown when the range allows two majors', () => {
+    expect(typographyMajor(pkg({ version: '^3.0.0 || ^4.0.0' }))).toBeNull();
+  });
+});
+
+describe('buildTypographySummary: generation by import path and version', () => {
+  it('counts shared names from the 3.x main entry as old', () => {
+    const summary = buildTypographySummary({
+      designSystemPackages: [pkg({ version: '^3.3.0' })],
+      componentUsage: [
+        component({ componentName: 'Link', instanceCount: 2 }),
+        component({ componentName: 'Label', instanceCount: 1 }),
+      ],
+      cssOverrides: [],
+    });
+
+    expect(summary.majorVersion).toBe(3);
+    expect(summary.oldInstanceCount).toBe(3);
+    expect(summary.currentInstanceCount).toBe(0);
+    expect(summary.usesOld).toBe(true);
+  });
+
+  it('counts shared names from the 4.x main entry and /beta as current', () => {
+    const summary = buildTypographySummary({
+      designSystemPackages: [pkg({ version: '^4.0.0' })],
+      componentUsage: [
+        component({ componentName: 'Link', instanceCount: 2 }),
+        component({
+          componentName: 'Label',
+          instanceCount: 1,
+          deepImportPath: '/beta',
+        }),
+        component({ componentName: 'Heading', instanceCount: 5 }),
+      ],
+      cssOverrides: [],
+    });
+
+    expect(summary.currentInstanceCount).toBe(8);
+    expect(summary.betaEntryInstanceCount).toBe(1);
+    expect(summary.usesOld).toBe(false);
+  });
+
+  it('counts everything from /legacy as old', () => {
+    const summary = buildTypographySummary({
+      designSystemPackages: [pkg({ version: '^4.0.0' })],
+      componentUsage: [
+        component({
+          componentName: 'Link',
+          instanceCount: 2,
+          deepImportPath: '/legacy',
+        }),
+        component({
+          componentName: 'Heading1',
+          instanceCount: 3,
+          deepImportPath: '/legacy',
+        }),
+      ],
+      cssOverrides: [],
+    });
+
+    expect(summary.oldInstanceCount).toBe(5);
+    expect(summary.legacyEntryInstanceCount).toBe(5);
+    expect(summary.usesOld).toBe(true);
+  });
+
+  it('counts names only the old typography has as old, whatever the version', () => {
+    const summary = buildTypographySummary({
+      designSystemPackages: [pkg({ version: '^4.0.0' })],
+      componentUsage: [
+        component({ componentName: 'Heading1', instanceCount: 1 }),
+        component({ componentName: 'Blockquote', instanceCount: 1 }),
+      ],
+      cssOverrides: [],
+    });
+
+    expect(summary.oldInstanceCount).toBe(2);
+  });
+
+  it('leaves shared names from the main entry unknown when the major is unknown', () => {
+    const summary = buildTypographySummary({
+      designSystemPackages: [
+        pkg({ version: '^3.3.0', declaredVersions: ['^3.3.0', '^4.0.0'] }),
+      ],
+      componentUsage: [
+        component({ componentName: 'Link', instanceCount: 2 }),
+        component({ componentName: 'Paragraph', instanceCount: 1 }),
+      ],
+      cssOverrides: [],
+    });
+
+    expect(summary.majorVersion).toBeNull();
+    expect(summary.generationUnknownInstanceCount).toBe(2);
+    expect(summary.oldInstanceCount).toBe(1);
+  });
+
+  it('flags old usage that never renders as JSX', () => {
+    const summary = buildTypographySummary({
+      designSystemPackages: [pkg({ version: '^4.0.0' })],
+      componentUsage: [],
+      cssOverrides: [],
+      importUsage: [
+        importOf({ symbolName: 'Heading2', deepImportPath: '/legacy' }),
+      ],
+    });
+
+    expect(summary.oldInstanceCount).toBe(0);
+    expect(summary.usesOld).toBe(true);
+  });
+
+  it('ignores imports of types and helpers', () => {
+    const summary = buildTypographySummary({
+      designSystemPackages: [pkg({ version: '^3.3.0' })],
+      componentUsage: [],
+      cssOverrides: [],
+      importUsage: [
+        importOf({
+          symbolName: 'TypographyTextVariant',
+          symbolType: 'unknown',
+        }),
+      ],
+    });
+
+    expect(summary.usesOld).toBe(false);
+  });
+
+  it('leaves the existing fields unchanged', () => {
+    const input = {
+      designSystemPackages: [pkg({ version: '^4.0.0' })],
+      componentUsage: [
+        component({ componentName: 'Label', instanceCount: 2 }),
+        component({ componentName: 'Link', instanceCount: 3 }),
+        component({ componentName: 'Heading', instanceCount: 5 }),
+      ],
+      cssOverrides: [],
+    };
+    const summary = buildTypographySummary(input);
+
+    expect(summary.legacyInstanceCount).toBe(2);
+    expect(summary.sharedInstanceCount).toBe(3);
+    expect(summary.newInstanceCount).toBe(5);
+    expect(summary.newShare).toBe(5 / 7);
   });
 });
