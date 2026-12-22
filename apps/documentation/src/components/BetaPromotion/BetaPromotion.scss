@@ -1,0 +1,49 @@
+// Layout only; the parts come from @entur/* components
+.beta-promotion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3xl);
+  max-width: 60rem;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: var(--spacing-3xl) var(--spacing-lg);
+  background: var(--basecolors-frame-default);
+
+  > section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-m);
+  }
+
+  // The role choice stays in reach while scrolling, since it filters the whole page
+  &__filter {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: var(--spacing-s);
+    background: var(--basecolors-frame-default);
+  }
+
+  &__phase {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-lg);
+  }
+
+  // Tables scroll sideways on narrow screens instead of the page
+  &__scroll {
+    overflow-x: auto;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--spacing-lg);
+    margin: 0;
+
+    dd {
+      margin: 0;
+    }
+  }
+}
