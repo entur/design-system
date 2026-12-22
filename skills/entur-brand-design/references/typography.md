@@ -64,7 +64,7 @@ Good typographic hierarchy makes content scannable:
 2. Lead paragraph introduces the section if needed
 3. Body text is the default — avoid unnecessary size variation
 4. Labels and small text for metadata, captions, form labels
-5. Use `StrongText` and `EmphasizedText` sparingly for inline emphasis
+5. Use `<Text as="strong" weight="bold">` and `<Text variant="emphasized">` sparingly for inline emphasis
 
 Don't create hierarchy through color alone — combine size, weight, and spacing.
 

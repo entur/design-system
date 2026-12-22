@@ -4,30 +4,30 @@ Full API docs: https://linje.entur.no/komponenter
 
 ## Quick lookup — package → components
 
-| Package                  | Key exports                                                                                                                                                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@entur/button`          | `PrimaryButton`, `SecondaryButton`, `NegativeButton`, `SuccessButton`, `IconButton`, `ButtonGroup`, `FloatingButton`, `SecondarySquareButton`, `SuccessSquareButton` — plus deprecated `TertiaryButton`, `TertiarySquareButton`          |
-| `@entur/typography`      | `Heading1`–`Heading6`, `Paragraph`, `LeadParagraph`, `SubParagraph`, `SmallText`, `Label`, `SubLabel`, `Link`, `StrongText`, `EmphasizedText`, `Blockquote`, `CodeText`, `PreformattedText`, `ListItem`, `UnorderedList`, `NumberedList` |
-| `@entur/form`            | `TextField`, `TextArea`, `Checkbox`, `Radio`, `RadioGroup`, `RadioPanel`, `CheckboxPanel`, `Switch`, `Fieldset`, `FeedbackText`, `InputGroupLabel`, `SegmentedControl`                                                                   |
-| `@entur/alert`           | `BannerAlertBox`, `SmallAlertBox`, `ToastAlertBox`, `BannerExpandableAlertBox`, `SmallExpandableAlertBox`, `CopyableText`, `ToastProvider`, `useToast`                                                                                   |
-| `@entur/menu`            | `SideNavigation`, `SideNavigationItem`, `SideNavigationGroup`, `CollapsibleSideNavigation`, `TopNavigationItem`, `BreadcrumbNavigation`, `BreadcrumbItem`, `OverflowMenu`, `Pagination`, `Stepper`                                       |
-| `@entur/layout`          | `Contrast`, `NavigationCard`, `MediaCard`, `Badge`, `BulletBadge`, `NotificationBadge`, `StatusBadge`, `Tag`                                                                                                                             |
-| `@entur/layout/beta`     | `Grid`, `GridItem`, `Flex`, `FlexSpacer`, `Template` (`Template.Portal` app shell) — **beta, API may change**                                                                                                                            |
-| `@entur/typography/beta` | `Heading`, `Text`, `TextContainer`, `Link`, `Label`, `UnorderedList`, `NumberedList`, `ListItem` — **beta, API may change**                                                                                                              |
-| `@entur/menu/beta`       | `SideNavigation` (`SideNavigation.Group`, `.Item`, `.ExpandableItem`) — supersedes the stable `SideNavigation`; `Footer` (`Footer.Brand`, `.LinkGroup`). **beta, API may change**                                                        |
-| `@entur/grid`            | `GridContainer`, `GridItem`                                                                                                                                                                                                              |
-| `@entur/modal`           | `Modal`, `Drawer`                                                                                                                                                                                                                        |
-| `@entur/tooltip`         | `Tooltip`, `Popover`                                                                                                                                                                                                                     |
-| `@entur/table`           | `Table`, `TableHead`, `TableBody`, `TableFooter`, `TableRow`, `HeaderCell`, `DataCell`, `EditableCell`, `ExpandableRow`, `ExpandRowButton`, `useSortableData`, `useTableKeyboardNavigation`                                              |
-| `@entur/expand`          | `Accordion`, `AccordionItem`, `ExpandablePanel`, `ExpandableText`, `ExpandableTextButton`, `ExpandArrow`                                                                                                                                 |
-| `@entur/tab`             | `Tabs`, `TabList`, `Tab`, `TabPanels`, `TabPanel`                                                                                                                                                                                        |
-| `@entur/travel`          | `TravelHeader`, `TravelTag`, `LegLine`, `TravelLeg`, `TravelSwitch`                                                                                                                                                                      |
-| `@entur/loader`          | `Loader`, `Spinner`, `LoadingDots`, `SkeletonRectangle`, `SkeletonCircle`, `SkeletonWrapper`                                                                                                                                             |
-| `@entur/chip`            | `ChoiceChip`, `ChoiceChipGroup`, `FilterChip`, `ActionChip`, `TagChip`                                                                                                                                                                   |
-| `@entur/dropdown`        | `Dropdown`, `SearchableDropdown`, `MultiSelect`, `NativeDropdown`                                                                                                                                                                        |
-| `@entur/datepicker`      | `DatePicker`, `TimePicker`                                                                                                                                                                                                               |
-| `@entur/fileupload`      | `FileUpload`                                                                                                                                                                                                                             |
-| `@entur/a11y`            | `SkipToContent`, `VisuallyHidden`                                                                                                                                                                                                        |
+| Package                    | Key exports                                                                                                                                                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@entur/button`            | `PrimaryButton`, `SecondaryButton`, `NegativeButton`, `SuccessButton`, `IconButton`, `ButtonGroup`, `FloatingButton`, `SecondarySquareButton`, `SuccessSquareButton` — plus deprecated `TertiaryButton`, `TertiarySquareButton` |
+| `@entur/typography`        | `Heading`, `Text`, `TextContainer`, `Link`, `Label`, `UnorderedList`, `NumberedList`, `ListItem` — from 4.0; on 3.x import them from `@entur/typography/beta`                                                                   |
+| `@entur/form`              | `TextField`, `TextArea`, `Checkbox`, `Radio`, `RadioGroup`, `RadioPanel`, `CheckboxPanel`, `Switch`, `Fieldset`, `FeedbackText`, `InputGroupLabel`, `SegmentedControl`                                                          |
+| `@entur/alert`             | `BannerAlertBox`, `SmallAlertBox`, `ToastAlertBox`, `BannerExpandableAlertBox`, `SmallExpandableAlertBox`, `CopyableText`, `ToastProvider`, `useToast`                                                                          |
+| `@entur/menu`              | `SideNavigation`, `SideNavigationItem`, `SideNavigationGroup`, `CollapsibleSideNavigation`, `TopNavigationItem`, `BreadcrumbNavigation`, `BreadcrumbItem`, `OverflowMenu`, `Pagination`, `Stepper`                              |
+| `@entur/layout`            | `Contrast`, `NavigationCard`, `MediaCard`, `Badge`, `BulletBadge`, `NotificationBadge`, `StatusBadge`, `Tag`                                                                                                                    |
+| `@entur/layout/beta`       | `Grid`, `GridItem`, `Flex`, `FlexSpacer`, `Template` (`Template.Portal` app shell) — **beta, API may change**                                                                                                                   |
+| `@entur/menu/beta`         | `SideNavigation` (`SideNavigation.Group`, `.Item`, `.ExpandableItem`) — supersedes the stable `SideNavigation`; `Footer` (`Footer.Brand`, `.LinkGroup`). **beta, API may change**                                               |
+| `@entur/typography/legacy` | The old typography (`Heading1`–`Heading6`, `Paragraph`, `SmallText` …) — **deprecated**, only for code not yet migrated                                                                                                         |
+| `@entur/grid`              | `GridContainer`, `GridItem`                                                                                                                                                                                                     |
+| `@entur/modal`             | `Modal`, `Drawer`                                                                                                                                                                                                               |
+| `@entur/tooltip`           | `Tooltip`, `Popover`                                                                                                                                                                                                            |
+| `@entur/table`             | `Table`, `TableHead`, `TableBody`, `TableFooter`, `TableRow`, `HeaderCell`, `DataCell`, `EditableCell`, `ExpandableRow`, `ExpandRowButton`, `useSortableData`, `useTableKeyboardNavigation`                                     |
+| `@entur/expand`            | `Accordion`, `AccordionItem`, `ExpandablePanel`, `ExpandableText`, `ExpandableTextButton`, `ExpandArrow`                                                                                                                        |
+| `@entur/tab`               | `Tabs`, `TabList`, `Tab`, `TabPanels`, `TabPanel`                                                                                                                                                                               |
+| `@entur/travel`            | `TravelHeader`, `TravelTag`, `LegLine`, `TravelLeg`, `TravelSwitch`                                                                                                                                                             |
+| `@entur/loader`            | `Loader`, `Spinner`, `LoadingDots`, `SkeletonRectangle`, `SkeletonCircle`, `SkeletonWrapper`                                                                                                                                    |
+| `@entur/chip`              | `ChoiceChip`, `ChoiceChipGroup`, `FilterChip`, `ActionChip`, `TagChip`                                                                                                                                                          |
+| `@entur/dropdown`          | `Dropdown`, `SearchableDropdown`, `MultiSelect`, `NativeDropdown`                                                                                                                                                               |
+| `@entur/datepicker`        | `DatePicker`, `TimePicker`                                                                                                                                                                                                      |
+| `@entur/fileupload`        | `FileUpload`                                                                                                                                                                                                                    |
+| `@entur/a11y`              | `SkipToContent`, `VisuallyHidden`                                                                                                                                                                                               |
 
 Common patterns: all imports are named exports. Buttons are polymorphic (`as="a"`). TextField variants: `"success"` | `"information"` | `"warning"` | `"negative"` (omit for default). Alert variants: `"information"` | `"success"` | `"warning"` | `"negative"`. Transport modes: `"rail"` | `"bus"` | `"metro"` | `"tram"` | `"ferry"` | `"plane"` | `"bicycle"` | `"walk"` + others.
 
@@ -263,7 +263,7 @@ Footer for Entur products: sites for travellers, documentation and simpler tools
 
 ```tsx
 import { Footer } from '@entur/menu/beta';
-import { Link } from '@entur/typography/beta';
+import { Link } from '@entur/typography';
 
 <Footer>
   <Footer.Brand productName="Navn">
@@ -282,7 +282,7 @@ import { Link } from '@entur/typography/beta';
 </Footer>;
 ```
 
-- Load both `@entur/menu/styles` (the logo lives there) and `@entur/menu/beta/styles`, plus the styles of `@entur/button` and `@entur/typography/beta`.
+- Load both `@entur/menu/styles` (the logo lives there) and `@entur/menu/beta/styles`, plus the styles of `@entur/button` and `@entur/typography`.
 - `Footer.Brand` renders the Entur logo with `productName`; the text under it goes in `children` (no default, write it yourself). Put an address or org number in an `<address>` there if needed.
 - At most three `Footer.LinkGroup`s, with «Om nettstedet» on the far right. More groups fit but every column gets narrower.
 - The subfooter (copyright, entur.no) is built in and can't be changed. Add Entur's social media with `showSocialMedia` only in services for travellers and other private individuals (B2C), not in B2B. Translate their list name with `socialMediaLabel`.
@@ -303,7 +303,7 @@ import { GridContainer, GridItem } from '@entur/grid';
 
 // Contrast section (dark background using Entur brand colors)
 <Contrast>
-  <Heading1>Planlegg reisen din</Heading1>
+  <Heading as="h1" variant="title-1">Planlegg reisen din</Heading>
 </Contrast>
 
 // Responsive grid

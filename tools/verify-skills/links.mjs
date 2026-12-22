@@ -12,6 +12,9 @@ const SKILLS_DIR = path.join(REPO, 'skills');
 // Files on GitHub at a ref: only a full commit sha is pinned.
 const CONTENT_PATH = /^\/[^/]+\/[^/]+\/(?:blob|tree)\/([^/]+)/;
 const COMMIT_SHA = /^[0-9a-f]{40}$/;
+// The version check reads the pin itself, so it must read the newest marketplace.
+const MARKETPLACE =
+  'https://raw.githubusercontent.com/entur/ai/main/.claude-plugin/marketplace.json';
 
 /** Why a URL leaves the pinned plugin, or null. */
 function bannedUrl(href) {
@@ -21,7 +24,8 @@ function bannedUrl(href) {
   } catch {
     return null;
   }
-  if (url.hostname === 'raw.githubusercontent.com') return 'raw GitHub URL';
+  if (url.hostname === 'raw.githubusercontent.com' && href !== MARKETPLACE)
+    return 'raw GitHub URL';
   const ref =
     url.hostname === 'github.com' && CONTENT_PATH.exec(url.pathname)?.[1];
   if (ref && !COMMIT_SHA.test(ref)) {

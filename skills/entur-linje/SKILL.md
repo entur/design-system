@@ -31,17 +31,17 @@ Any `references/<file>` path you meet inside a sub-skill resolves against **that
 
 The migration skills change a lot of code, so the user starts them. Do not read them yourself: tell the user which command to run.
 
-| Task                                                                                           | Sub-skill SKILL.md to read                                                                                          |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Building React UI, adding components, writing JSX                                              | [entur-web-development](../entur-web-development/SKILL.md) + [entur-accessibility](../entur-accessibility/SKILL.md) |
-| Upgrading `@entur/*` packages, fixing breakage or deprecation warnings after a dependency bump | [entur-web-development](../entur-web-development/SKILL.md) — then its `migration-guide` reference                   |
-| Upgrading from `@entur/*` versions whose `peerDependencies` still accept React 16 or 17        | Ask the user to run `/entur-linje:migrate-react-18` — a step-by-step upgrade procedure                              |
-| Moving to the new typography (`@entur/typography/beta`) or the new layout beta `gap` values    | Ask the user to run `/entur-linje:migrate-typography` — a step-by-step migration procedure                          |
-| Making a presentation, creating slides                                                         | [entur-brand-design](../entur-brand-design/SKILL.md)                                                                |
-| Creating charts, graphs, data visualizations                                                   | [entur-brand-design](../entur-brand-design/SKILL.md)                                                                |
-| Auditing accessibility, WCAG compliance, "is this accessible"                                  | [entur-accessibility](../entur-accessibility/SKILL.md)                                                              |
-| Colors, branding, visual identity questions                                                    | [entur-brand-design](../entur-brand-design/SKILL.md)                                                                |
-| Tokens, CSS variables, dark mode                                                               | [entur-web-development](../entur-web-development/SKILL.md)                                                          |
+| Task                                                                                                     | Sub-skill SKILL.md to read                                                                                          |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Building React UI, adding components, writing JSX                                                        | [entur-web-development](../entur-web-development/SKILL.md) + [entur-accessibility](../entur-accessibility/SKILL.md) |
+| Upgrading `@entur/*` packages, fixing breakage or deprecation warnings after a dependency bump           | [entur-web-development](../entur-web-development/SKILL.md) — then its `migration-guide` reference                   |
+| Upgrading from `@entur/*` versions whose `peerDependencies` still accept React 16 or 17                  | Ask the user to run `/entur-linje:migrate-react-18` — a step-by-step upgrade procedure                              |
+| Upgrading to `@entur/typography` 4.0, moving off the old typography, or the new layout beta `gap` values | Ask the user to run `/entur-linje:migrate-typography` — a step-by-step migration procedure                          |
+| Making a presentation, creating slides                                                                   | [entur-brand-design](../entur-brand-design/SKILL.md)                                                                |
+| Creating charts, graphs, data visualizations                                                             | [entur-brand-design](../entur-brand-design/SKILL.md)                                                                |
+| Auditing accessibility, WCAG compliance, "is this accessible"                                            | [entur-accessibility](../entur-accessibility/SKILL.md)                                                              |
+| Colors, branding, visual identity questions                                                              | [entur-brand-design](../entur-brand-design/SKILL.md)                                                                |
+| Tokens, CSS variables, dark mode                                                                         | [entur-web-development](../entur-web-development/SKILL.md)                                                          |
 
 **Fallback** — if the task doesn't match above:
 

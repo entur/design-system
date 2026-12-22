@@ -31,7 +31,7 @@ Components need their CSS to render correctly. Import globally in `App.tsx`, `in
 @import '@entur/icons/dist/styles.css';
 @import '@entur/tab/dist/styles.css';
 @import '@entur/typography/dist/styles.css';
-@import '@entur/typography/beta/styles'; /* only with @entur/typography/beta */
+@import '@entur/typography/beta/styles'; /* only on 3.x with @entur/typography/beta */
 @import '@entur/layout/dist/styles.css';
 @import '@entur/loader/dist/styles.css';
 @import '@entur/expand/dist/styles.css';
@@ -87,7 +87,7 @@ In SCSS, use `@use` with a namespace alias instead of `@import` (Sass `@import` 
 
 Import only the component styles you actually use — but keep the order. That includes the `@entur/*` packages your components depend on: `@entur/button` needs `@entur/loader`, and `@entur/form` needs `@entur/a11y`, `@entur/icons`, `@entur/tooltip` and `@entur/typography`. `npm ls @entur/` lists them.
 
-With `@entur/typography/beta`, add `@entur/typography/beta/styles` right after the stable typography stylesheet and keep the stable one: other `@entur/*` packages still use it.
+On `@entur/typography` 3.x with `@entur/typography/beta`, add `@entur/typography/beta/styles` right after the typography stylesheet. From 4.0, `@entur/typography/styles` holds both the new and the old typography, and `beta/styles` is an empty file you can remove.
 
 ### Load base tokens only once (optional)
 

@@ -104,12 +104,15 @@ Component-specific checklists and code examples. The component handles interacti
 ```
 
 ```tsx
+// typography 4.x. On 3.x: '@entur/typography/beta', and load '@entur/typography/beta/styles'
+import { Text } from '@entur/typography';
+
 // Good — async results announced when they arrive
 <div aria-live="polite" aria-atomic="false">
   {results.map(r => (
-    <Paragraph key={r.id}>{r.label}</Paragraph>
+    <Text key={r.id}>{r.label}</Text>
   ))}
-</div>
+</div>;
 ```
 
 ---

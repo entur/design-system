@@ -16,6 +16,39 @@ The component library solves three things at once: components look right (Entur 
 
 ---
 
+## Check that this skill is current
+
+Before you start, compare the installed plugin with the newest version in Entur's marketplace:
+
+```bash
+node -e '
+const { execSync } = require("child_process");
+let installed = "";
+try {
+  installed = JSON.parse(execSync("claude plugin list --json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))
+    .find(p => p.id === "entur-linje@entur")?.version.slice(0, 12) ?? "";
+} catch {}
+fetch("https://raw.githubusercontent.com/entur/ai/main/.claude-plugin/marketplace.json", { signal: AbortSignal.timeout(5000) })
+  .then(r => r.json())
+  .then(m => {
+    const latest = m.plugins.find(p => p.name === "entur-linje")?.source?.sha?.slice(0, 12) ?? "";
+    console.log(!installed || !latest ? "unknown" : installed === latest ? "current" : "outdated");
+  })
+  .catch(() => console.log("unknown"));
+'
+```
+
+- **outdated:** tell the user that a newer version of this skill exists, and that this one may give outdated advice. Give them these commands to run in a terminal, then `/reload-plugins` in Claude Code. Ask whether to go on with this version or stop while they update.
+
+  ```bash
+  claude plugin marketplace update entur
+  claude plugin update entur-linje@entur
+  ```
+
+- **current** or **unknown:** go on without saying anything. `unknown` means the plugin isn't installed through Claude Code, or the marketplace can't be reached.
+
+---
+
 ## Core rules
 
 1. **Prefer `@entur/*` components** before building custom UI. Covers buttons, forms, navigation, modals, tables, accordions, tabs, alerts, chips, dropdowns, loaders, travel, and layout. Check `references/packages-overview.md` before building anything custom.
@@ -55,10 +88,15 @@ Every published package. Reach for one of these before writing custom UI.
 | `@entur/tokens`     | Design tokens as CSS variables and JS exports                           |
 | `@entur/tooltip`    | Tooltips and popovers                                                   |
 | `@entur/travel`     | Travel headers, transport tags, journey legs                            |
-| `@entur/typography` | Headings, paragraphs, labels, links, lists, code                        |
+| `@entur/typography` | `Heading`, `Text`, `Link`, `Label`, lists and `TextContainer`           |
 | `@entur/utils`      | Shared utilities and types                                              |
 
-Two packages also ship a `beta` subpath — `@entur/layout/beta` (`Grid`, `Flex`, `Template.Portal` app shell) and `@entur/typography/beta` (`Heading`, `Text`). Beta APIs can change between minors, so reach for them when you need what the stable package lacks — a CSS-grid layout primitive or a portal shell — and stay on the stable exports otherwise.
+`@entur/layout` and `@entur/menu` also ship a `beta` subpath — `@entur/layout/beta` (`Grid`, `Flex`, `Template.Portal` app shell) and `@entur/menu/beta` (`SideNavigation`, `Footer`). Beta APIs can change between minors, so reach for them when you need what the stable package lacks — a CSS-grid layout primitive or a portal shell — and stay on the stable exports otherwise.
+
+Check the installed version of `@entur/typography` before you import from it:
+
+- **4.x:** the main entry is the new typography. `@entur/typography/legacy` holds the old typography (`Heading1`–`Heading6`, `Paragraph` …) for code that is not migrated yet; never use it in new code. `@entur/typography/beta` is a deprecated alias of the main entry, so import from `@entur/typography`.
+- **3.x:** the main entry is the old typography. Import the new typography from `@entur/typography/beta`, and load `@entur/typography/beta/styles` too. Leave existing `/beta` imports as they are until the project is on 4.x.
 
 Every export of every package: `references/packages-overview.md`
 
@@ -102,7 +140,7 @@ Read these when you need specifics:
 
 Two migrations have their own skill, which the user starts because it changes a lot of code. If the user asks for one, tell them to run the command and don't do the migration without it:
 
-- Moving to the new typography (`@entur/typography/beta`) or the layout beta spacing scale → `/entur-linje:migrate-typography`
+- Upgrading to `@entur/typography` 4.0 (the old components moved to `@entur/typography/legacy`), moving off the old components to the new typography, or the layout beta spacing scale → `/entur-linje:migrate-typography`
 - Upgrading from `@entur/*` versions that still accept React 16 or 17 → `/entur-linje:migrate-react-18`
 
 ## Beyond Entur

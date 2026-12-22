@@ -63,11 +63,14 @@ Skillene støttes i Claude Code. De er publisert som plugin i Enturs plugin-mark
 /plugin install entur-linje@entur
 ```
 
-Marketplacet låser pluginen til en gjennomgått commit i design-system-repoet. En ny versjon kommer når låsen flyttes i entur/ai. Kjør denne kommandoen for å hente den:
+Marketplacet låser pluginen til en gjennomgått commit i design-system-repoet. En ny versjon kommer når låsen flyttes i entur/ai. Kjør disse kommandoene i terminalen for å hente den:
 
 ```bash
 claude plugin marketplace update entur
+claude plugin update entur-linje@entur
 ```
+
+Den første henter listen over versjoner, den andre oppdaterer pluginen. Er Claude Code åpen, kjør `/reload-plugins` etterpå.
 
 Agenten skal i prinsippet bruke skills automatisk når de er relevante, men du kan også tvinge den til å bruke den med `/entur-linje`-kommandoen inne i Claude.
 
