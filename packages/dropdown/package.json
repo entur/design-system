@@ -1,6 +1,6 @@
 {
   "name": "@entur/dropdown",
-  "version": "9.4.4",
+  "version": "9.4.5",
   "license": "EUPL-1.2",
   "main": "dist/dropdown.cjs",
   "module": "dist/dropdown.mjs",

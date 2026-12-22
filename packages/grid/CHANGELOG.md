@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.5.4](https://github.com/entur/design-system/compare/@entur/grid@0.5.3...@entur/grid@0.5.4) (2026-12-22)
+
+### Entur Dependency Updates
+
+- **@entur/utils:** `^0.17.0` → `^0.17.1` ([changelog](https://github.com/entur/design-system/blob/main/packages/utils/CHANGELOG.md#0171-2026-12-22))
+
 ## [0.5.3](https://github.com/entur/design-system/compare/@entur/grid@0.5.2...@entur/grid@0.5.3) (2026-11-27)
 
 ### Entur Dependency Updates

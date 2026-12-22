@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.0.0](https://github.com/entur/design-system/compare/@entur/typography@3.3.0...@entur/typography@4.0.0) (2026-12-22)
+
+### BREAKING CHANGES
+
+- **typography:** The typography CSS now sits in its own cascade layer, `eds`, instead of the `core` and `components` layers. Most apps need to do nothing. If your app uses `@layer` in its own CSS, or uses Tailwind 4, add `eds` to your list of layers, and put that list at the very top of the first stylesheet your app loads, for example `@layer theme, base, eds, components, utilities;`. Without it, the typography can lose to your CSS (headings lose their size, links their underline), or its reset can override your styles. If your order line names `core` or `components` from 3.x without `eds`, the browser adds `eds` above all your layers, and the reset (modern-normalize and `* { font-weight: inherit }`) beats your layered CSS, Tailwind utilities such as `font-bold` included. It still builds, so search your CSS for `@layer` lines with `core` or `components`. See https://github.com/entur/design-system/tree/main/skills/entur-web-development/references/css-layers.md
+- **typography:** `@entur/typography` 3.x and 4.x CSS on the same page, such as a host and its micro frontends, sort their layers by whichever CSS loads first, and the reset of one version beats the components of the other: `weight` on `Text` stops working, depending on the order the user visits the pages in. Upgrade the host and all its micro frontends to 4.0 together. Until they are, declare `@layer core, eds, components;` as the host's first CSS statement.
+- **typography:** The main entry `@entur/typography` no longer exports the old components (`Heading1`–`Heading6`, `Paragraph`, `LeadParagraph`, `SubParagraph`, `SmallText`, `Label`, `SubLabel`, `Link`, `StrongText`, `EmphasizedText`, `CodeText`, `PreformattedText`, `Blockquote`, `BlockquoteFooter`, `UnorderedList`, `NumberedList`, `ListItem`). Import them from `@entur/typography/legacy` to keep the same look. `Label`, `Link` and the lists now give the new components from the main entry. Code that uses them without `margin`, `external`, or `as` on `Label`, still type-checks and builds, but looks different, so move those imports to `@entur/typography/legacy` too. The same goes for the types: the old components' prop types (`Heading1Props`, `ParagraphProps`, `BlockquoteProps` and the rest) are only in `@entur/typography/legacy`, and `LinkProps`, `LinkOwnProps`, `LabelProps`, `LabelOwnProps`, `ListItemProps`, `UnorderedListProps` and `NumberedListProps` from the main entry now describe the new components. Import the old types from `@entur/typography/legacy` too. `@entur/typography/beta/styles` is now empty: remove the import, `@entur/typography/styles` holds all the typography styles. The migrate-typography skill moves the imports for you in its upgrade-only mode, and checks the tools and libraries above: https://github.com/entur/design-system/tree/main/skills/migrate-typography
+
+### Deprecations
+
+- **typography:** `@entur/typography/legacy`, `@entur/typography/beta` and `@entur/typography/beta/styles` will be removed in 5.0.0 at the earliest. Use the new components from `@entur/typography`, one page at a time with the migrate-typography skill: https://github.com/entur/design-system/tree/main/skills/migrate-typography
+
+### Features
+
+- **typography:** make the new typography the main entry ([d0a8e0f](https://github.com/entur/design-system/commit/d0a8e0f7d23394e570a1319c50468b66530eef32)) ([#611](https://github.com/entur/design-system/pull/611))
+
+  Heading, Text, Link, Label, the lists and TextContainer are now imported
+  from @entur/typography. @entur/typography/styles holds the styles for both
+  the new and the old components.
+
+  Before you upgrade, check three things. `@entur/typography/legacy` is a subpath in `exports`, so TypeScript needs `moduleResolution` `bundler`, `node16` or `nodenext`, and tests need Jest 28 or newer, or Vitest. Upgrade every `@entur/*` package in the same step, so only one copy of `@entur/typography` is installed. Libraries in your app that list `@entur/typography` as a peer dependency must be on a version that imports the old components from `@entur/typography/legacy`: an older version fails to build, or renders the new `Label`, `Link` and lists without any error.
+
+- **typography:** put the typography in its own eds cascade layer ([3c22f16](https://github.com/entur/design-system/commit/3c22f1606acbc2d768f2cd3cd1742053b65002db)) ([#612](https://github.com/entur/design-system/pull/612))
+
+  The typography styles now sit in eds.reset, eds.base and eds.components
+  instead of the generic core and components layers, so they no longer merge
+  with layers of the same name in your app or in Tailwind 4. The old
+  components in @entur/typography/legacy stay outside any layer and look the
+  same.
+
 # [3.3.0](https://github.com/entur/design-system/compare/@entur/typography@3.2.2...@entur/typography@3.3.0) (2026-12-11)
 
 ### Deprecations

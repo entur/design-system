@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [12.3.7](https://github.com/entur/design-system/compare/@entur/datepicker@12.3.6...@entur/datepicker@12.3.7) (2026-12-22)
+
+### Bug Fixes
+
+- **datepicker:** set the weight of the weekday and week number headers ([6c2cb16](https://github.com/entur/design-system/commit/6c2cb16b9bed655e403873670a98d02a8f780bf6)) ([#612](https://github.com/entur/design-system/pull/612))
+
+  They looked right only because the typography reset cancels the browser's bold on th. They now keep the same weight without it.
+
 ## [12.3.6](https://github.com/entur/design-system/compare/@entur/datepicker@12.3.5...@entur/datepicker@12.3.6) (2026-12-15)
 
 ### Entur Dependency Updates

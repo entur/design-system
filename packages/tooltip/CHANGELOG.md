@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.1.7](https://github.com/entur/design-system/compare/@entur/tooltip@6.1.6...@entur/tooltip@6.1.7) (2026-12-22)
+
+### Bug Fixes
+
+- **tooltip/popover:** name the popover dialog after its trigger ([99242ca](https://github.com/entur/design-system/commit/99242ca5dee25725d1eb96385c113fe113d7f0a1)) ([#566](https://github.com/entur/design-system/pull/566))
+
+  The popover's `dialog` had no accessible name. It is now named by the trigger button. Pass `aria-label` or `aria-labelledby` to PopoverContent to give it a different name; PopoverContent now accepts other HTML attributes as well.
+
 ## [6.1.6](https://github.com/entur/design-system/compare/@entur/tooltip@6.1.5...@entur/tooltip@6.1.6) (2026-12-15)
 
 ### Entur Dependency Updates

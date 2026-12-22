@@ -3,6 +3,34 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.9.0](https://github.com/entur/design-system/compare/@entur/fileupload@0.8.2...@entur/fileupload@0.9.0) (2026-12-22)
+
+### Bug Fixes
+
+- **fileupload:** announce upload status and keep focus after removing a file ([3295156](https://github.com/entur/design-system/commit/3295156691c6db22943240d495eb57ff66c54c23)) ([#565](https://github.com/entur/design-system/pull/565))
+
+  Screen readers now hear the names of the uploaded files, for example "Opplasting fullført: route.txt", and the error text when `errorUpload` is set. Removing a file keeps focus on one of the remaining remove buttons, or moves it back to the upload area when no files are left. The file icon is no longer read as "File icon".
+
+  `style` is now applied to the wrapper. If you pass `style`, check your layout, since it was ignored before.
+
+- **fileupload:** show and announce an upload error even when files are already listed ([2e862d8](https://github.com/entur/design-system/commit/2e862d80e199bbae949b40b164482cbf7b4ade15)) ([#565](https://github.com/entur/design-system/pull/565))
+
+  When `errorUpload` is set, the upload area now shows `errorText` instead of `successText`, also when files are already listed, and screen readers announce the error. Before, the area kept saying "Opplasting fullført" with only a red border to signal the error. The green success border is no longer shown together with the error border.
+
+  Reset `errorUpload` after a successful upload, otherwise the error stays visible.
+
+- **fileupload:** stop screen readers from finding an unlabelled file button inside FileUpload ([eaeab0f](https://github.com/entur/design-system/commit/eaeab0f88dfc39bb7499003e57908230332bf3a5)) ([#565](https://github.com/entur/design-system/pull/565))
+
+  Screen readers found the hidden native file input as an extra button without a label, and its text was added to the name of the upload area. Users now only meet the upload area, named by its label and status text.
+
+### Features
+
+- **fileupload:** announce removed files to screen readers with fileRemovedText ([2f0adf8](https://github.com/entur/design-system/commit/2f0adf8d71924f8b3334f089018c30a14c34db52)) ([#565](https://github.com/entur/design-system/pull/565))
+
+  Screen readers now hear "Fil fjernet: route.txt" when the user removes a file. Use the new `fileRemovedText` prop to change the text, for example in English solutions; the file name is added after it.
+
+  Only files the user uploads or removes are announced. Files your code adds or clears on its own, for example when a form is reset or files are loaded from a server, are not.
+
 ## [0.8.2](https://github.com/entur/design-system/compare/@entur/fileupload@0.8.1...@entur/fileupload@0.8.2) (2026-12-11)
 
 ### Entur Dependency Updates

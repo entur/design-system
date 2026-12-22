@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.3.1](https://github.com/entur/design-system/compare/@entur/layout@5.3.0...@entur/layout@5.3.1) (2026-12-22)
+
+### Entur Dependency Updates
+
+- **@entur/typography:** `^3.3.0` → `^4.0.0` ([changelog](https://github.com/entur/design-system/blob/main/packages/typography/CHANGELOG.md#400-2026-12-22))
+- **@entur/utils:** `^0.17.0` → `^0.17.1` ([changelog](https://github.com/entur/design-system/blob/main/packages/utils/CHANGELOG.md#0171-2026-12-22))
+
 # [5.3.0](https://github.com/entur/design-system/compare/@entur/layout@5.2.0...@entur/layout@5.3.0) (2026-12-15)
 
 ### Features (beta)

@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.5.6](https://github.com/entur/design-system/compare/@entur/menu@7.5.5...@entur/menu@7.5.6) (2026-12-22)
+
+### Bug Fixes
+
+- **menu/collapsible side navigation:** give the collapse button a name and valid list markup ([4104a4a](https://github.com/entur/design-system/commit/4104a4aa0410184e9b0138d6f4f263af78f4574d)) ([#562](https://github.com/entur/design-system/pull/562))
+
+  The collapse button is now named by `openSideMenuAriaLabel`/`closeSideMenuAriaLabel` itself, its icon is hidden from screen readers so it is no longer read as an image, and it sits in an `<li>`, since a `<ul>` can only contain list items. The `<li>` has `role="none"`, so screen readers still count only the navigation items in the list.
+
+  The button moves from `ul > button` to `ul > li.eds-side-navigation__collapse-item > button`. Overrides that select the button as a direct child of the list must select it inside the `<li>`.
+
+- **menu/overflow menu:** drop aria-selected from menu items ([304f7d2](https://github.com/entur/design-system/commit/304f7d27326a627cc5e239d35a4cfcb811121853)) ([#562](https://github.com/entur/design-system/pull/562))
+
+  `aria-selected` is not valid on `menuitem` and could make screen readers announce items as selected. Keyboard focus already shows which item is highlighted.
+
+- **menu/pagination:** keep the current page in the tab order ([d189089](https://github.com/entur/design-system/commit/d189089649decc64149c66211d0c39ec09beed1f)) ([#562](https://github.com/entur/design-system/pull/562))
+
+  The current page button was disabled, so keyboard users could not reach it and screen readers skipped it. It is now focusable and announced as the current page, and activating it still does nothing.
+
+- **menu/top navigation item:** mark the active item as the current page ([c635eee](https://github.com/entur/design-system/commit/c635eeeef861670340a9bb7ff0ea82e3c20a8937)) ([#562](https://github.com/entur/design-system/pull/562))
+
+  `active` now also sets `aria-current="page"`, like SideNavigationItem, so screen readers announce which page the user is on. You no longer need to set it yourself. If `active` marks a section rather than the page the user is on, pass `aria-current="true"` as well; it overrides the default.
+
 ## [7.5.5](https://github.com/entur/design-system/compare/@entur/menu@7.5.4...@entur/menu@7.5.5) (2026-12-15)
 
 ### Entur Dependency Updates

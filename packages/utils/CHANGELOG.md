@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.17.1](https://github.com/entur/design-system/compare/@entur/utils@0.17.0...@entur/utils@0.17.1) (2026-12-22)
+
+### Deprecations
+
+- **utils:** `@entur/utils/styles/layers` will be removed in 1.0.0 of `@entur/utils`. Declare your own `@layer` order as the first statement of your first stylesheet, with `eds` above your resets and base styles and below your components and utilities, for example `@layer reset, base, eds, components, utilities;`. See https://github.com/entur/design-system/tree/main/skills/entur-web-development/references/css-layers.md
+
+### Bug Fixes
+
+- **utils:** put eds in the order of the deprecated styles/layers ([d3b6204](https://github.com/entur/design-system/commit/d3b6204e4a8e4697529ad101ee2a00b37769fdee)) ([#612](https://github.com/entur/design-system/pull/612))
+
+  `@entur/utils/styles/layers` now has `eds` between `core` and
+  `components`, so the typography 4.0 reset stays below your components.
+  Sass prints a deprecation warning when you load it.
+
 # [0.17.0](https://github.com/entur/design-system/compare/@entur/utils@0.16.0...@entur/utils@0.17.0) (2026-11-27)
 
 ### Features
